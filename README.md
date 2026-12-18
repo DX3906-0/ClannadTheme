@@ -64,37 +64,32 @@ Clannad Theme 是一套面向 AI 工作台的《CLANNAD》角色主题。它不�
 
 ### DeepSeek Harness（DSH）
 
-DSH 版没有照搬 WorkBuddy 的全屏玻璃布局，而是把同一位角色交给 DSH 自己的界面语言：原生设置页里的角色卡、低透明铺开的壁纸、停在右下角的立绘，以及落在界面上的花瓣、雨和雪。
+DSH 版把角色主题做成一本安静的 **Routes · 路线手帐**：空白新会话是一张带壁纸、立绘、路线编号与母题的 **Route Cover**；进入对话后，装饰自动退场，只留下清晰的纸面色板、卡片、边框与代码底色。设置页则是一张紧凑的 **Route Index**——左边是当前路线预览，右边是两列路线卡，下方是插画、粒子与随机轮播控制。
 
 <p align="center">
-  <img src="docs/dsh/settings.png" alt="DSH 通用设置中的 Clannad · 角色主题面板" width="820">
+  <img src="docs/dsh/settings.png" alt="DSH 通用设置中的 Clannad · 角色主题 Route Index" width="820">
 </p>
 
 <table>
 <tr>
-<td width="33%" align="center">
-<img src="docs/dsh/nagisa.png" alt="DSH 中的古河渚主题"><br>
-<b>古河渚</b><br>
-<sub>暖粉纸张色 · 花瓣</sub>
+<td width="50%" align="center">
+<img src="docs/dsh/nagisa.png" alt="DSH 中的古河渚 Route Cover"><br>
+<b>古河渚 · 暖阳与团子</b><br>
+<sub>暖粉纸张色、花瓣与圆形母题；正文区域保持干净纸面。</sub>
 </td>
-<td width="33%" align="center">
-<img src="docs/dsh/kyou.png" alt="DSH 中的藤林杏主题"><br>
-<b>藤林杏</b><br>
-<sub>浅紫纸张色 · 细雨</sub>
-</td>
-<td width="33%" align="center">
-<img src="docs/dsh/tomoyo.png" alt="DSH 中的坂上智代主题"><br>
-<b>坂上智代</b><br>
-<sub>灰蓝纸张色 · 雪</sub>
+<td width="50%" align="center">
+<img src="docs/dsh/kyou.png" alt="DSH 中的藤林杏 Route Cover"><br>
+<b>藤林杏 · 紫藤与斜雨</b><br>
+<sub>淡紫纸张色、斜线母题与细雨；进入对话后不保留全屏覆盖。</sub>
 </td>
 </tr>
 </table>
 
-<sub>截图来自实际 DSH 界面，已隐藏个人工作区信息。</sub>
+<sub>截图来自实际 DSH 界面，已隐藏个人工作区与会话信息。</sub>
 
 ## 亮点
 
-- **不只是换色** — 配色、壁纸、立绘、粒子一起构成角色的完整氛围；浅色与深色模式分别调校，跟着系统外观切换。
+- **不只是换色** — 六条路线各有完整纸面色板、母题、壁纸、立绘与粒子；DSH 版的 Route Cover 与 Route Index 把角色做成可翻阅的路线手帐，而不是给界面盖一张背景图。
 - **原生融入 DSH** — 作为 DSH 本地插件安装，设置项出现在原生 **Settings → General** 中，主题色通过宿主主题层应用，不覆盖界面布局。
 - **可以很安静** — 壁纸与立绘、粒子动效都能单独关闭；尊重系统的「减少动态效果」设置。
 - **随心轮播** — 在 DSH 版中开启随机轮播，可选 **30 分钟** 或 **1 小时** 切换一次。洗牌式抽取保证一轮内每位角色都会出场且不重复，设置页会显示下次切换时间。
@@ -107,7 +102,7 @@ DSH 版没有照搬 WorkBuddy 的全屏玻璃布局，而是把同一位角色�
 | 适用 | Windows 桌面端 WorkBuddy | DeepSeek Harness（DSH） |
 | 安装方式 | 控制台注入 / 脚本守护 | 本地插件 |
 | 配色 | 六套角色浅色体系 | 六套角色浅 / 深色 token，跟随 DSH 主题 |
-| 视觉 | 全屏壁纸、侧栏立绘、中心阅读列 | 低透明壁纸、右下立绘、原生界面 |
+| 视觉 | 全屏壁纸、侧栏立绘、中心阅读列 | 纸面色板、新会话 Route Cover、设置页 Route Index |
 | 粒子 | 花瓣 / 雨滴 / 光点 / 雪 / 光玉 | 同左，轻量实现 |
 | 切换 | 右上角主题切换器 | 设置页角色卡片 |
 | 随机轮播 | 30 / 45 / 60 分钟或自定义 | 30 分钟 / 1 小时 |
