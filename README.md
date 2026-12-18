@@ -105,7 +105,7 @@ Clannad Theme 是一套面向 AI 工作台的《CLANNAD》角色主题。它不�
 **注入运行**：
 
 ```bash
-git clone https://github.com/DX3906-0/clannad-theme-v10-for-Work-Buddy.git ~/.workbuddy/skills/clannad-theme-v10
+git clone https://github.com/DX3906-0/ClannadTheme.git ~/.workbuddy/skills/clannad-theme-v10
 cp ~/.workbuddy/skills/clannad-theme-v10/runtime/wb-cdp.py ~/.workbuddy/
 
 python ~/.workbuddy/skills/clannad-theme-v10/runtime/wb-cdp.py \
