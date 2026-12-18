@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
   factory(require) {
     const React = require('react');
     const h = React.createElement;
-    const namespace = 'dsh-clannad-theme';
+    const namespace = 'dsh-clannad-routes';
     const source = '@local/dsh-clannad-theme';
     const storageKey = 'dsh.clannad-theme.preferences';
     const changeEvent = 'dsh-clannad-theme:change';
@@ -228,11 +228,11 @@ window.__ModuleLoader__.load({
     const labels = {
       zh: {
         group: 'Clannad · 角色主题',
-        hint: '选一条路线。正文始终使用不透明纸面，只有新会话扉页展示角色画面。',
+        hint: '选一条路线。正文保持干净纸面；角色书边与画框常驻在两侧留白中。',
         current: '当前路线', catalog: '路线目录', native: '还原 DSH 原生主题',
         nativeName: 'DSH 原生主题', nativeTag: '干净、中性的默认外观', nativeHint: '选择任意路线即可换上角色纸面。',
         art: '壁纸与插画', motion: '粒子动效', rotation: '随机轮播',
-        enabled: '已开启', disabled: '已关闭', minutes30: '30 分钟', hour1: '1 小时', nextSwitch: '下次切换', routeLabel: '路线',
+        enabled: '已开启', disabled: '已关闭', minutes30: '30 分钟', hour1: '1 小时', nextSwitch: '下次切换', routeLabel: '路线', switchRoute: '切换到下一条路线：',
         nagisa: '古河渚', kyou: '藤林杏', ryou: '藤林椋', tomoyo: '坂上智代', fuko: '伊吹风子', sakura: '樱花坡道',
         route_nagisa: '暖阳与团子', route_kyou: '紫藤与斜雨', route_ryou: '晴空与星语',
         route_tomoyo: '雪与冰晶', route_fuko: '海星与光玉', route_sakura: '樱坡与风',
@@ -241,11 +241,11 @@ window.__ModuleLoader__.load({
       },
       en: {
         group: 'Clannad · character routes',
-        hint: 'Pick a route. Reading surfaces stay opaque and quiet; character artwork belongs to the blank-session cover.',
+        hint: 'Pick a route. Reading surfaces stay clean; the character spine and art plate live in the side margins.',
         current: 'Current route', catalog: 'Routes', native: 'Restore DSH theme',
         nativeName: 'DSH native', nativeTag: 'Clean, neutral default', nativeHint: 'Choose any route to bring back the paper palette.',
         art: 'Wallpaper & illustration', motion: 'Soft particles', rotation: 'Random rotation',
-        enabled: 'On', disabled: 'Off', minutes30: '30 min', hour1: '1 hour', nextSwitch: 'Next switch', routeLabel: 'Route',
+        enabled: 'On', disabled: 'Off', minutes30: '30 min', hour1: '1 hour', nextSwitch: 'Next switch', routeLabel: 'Route', switchRoute: 'Switch to next route: ',
         nagisa: 'Nagisa', kyou: 'Kyou', ryou: 'Ryou', tomoyo: 'Tomoyo', fuko: 'Fuko', sakura: 'Sakura slope',
         route_nagisa: 'Warm sun & dango', route_kyou: 'Violet & rain', route_ryou: 'Clear-sky notes',
         route_tomoyo: 'Snow & ice crystal', route_fuko: 'Starfish & glimmer', route_sakura: 'Sakura slope',
@@ -267,7 +267,7 @@ window.__ModuleLoader__.load({
       .dct-current-name { margin:0; font-family:var(--dct-font-display); font-size:1.6em; font-weight:600; line-height:1.25; color:var(--dsw-alias-label-primary); }
       .dct-current-title { font-family:var(--dct-font-display); font-size:.92em; color:var(--dsw-alias-label-secondary); line-height:1.4; }
       .dct-current-motif { width:96px; color:var(--dct-route); opacity:.9; margin:2px 0; }
-      .dct-current-motif svg, .dct-cover-rule svg { display:block; width:100%; height:auto; }
+      .dct-current-motif svg { display:block; width:100%; height:auto; }
       .dct-current-tag { margin:0; font-size:.78em; line-height:1.45; color:var(--dsw-alias-label-tertiary); }
       .dct-routes { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; align-content:start; }
       .dct-route { position:relative; display:flex; align-items:center; gap:7px; min-height:58px; padding:5px 8px 5px 10px; overflow:hidden; border:1px solid var(--dsw-alias-border-l1); border-radius:11px; background:var(--dsw-alias-bg-layer-1); color:var(--dsw-alias-label-primary); font:inherit; text-align:left; cursor:pointer; transition:background-color .16s ease, border-color .16s ease, transform .16s ease; }
@@ -299,19 +299,49 @@ window.__ModuleLoader__.load({
       .dct-native:hover { color:var(--dsw-alias-brand-primary); }
       .dct-route-chip { display:inline-flex; align-items:center; gap:6px; padding:3px 9px; border:1px solid var(--dsw-alias-border-l2); border-radius:999px; background:var(--dsw-alias-bg-layer-1); color:var(--dsw-alias-label-secondary); font-size:.78em; line-height:1.4; white-space:nowrap; }
       .dct-route-chip svg { width:24px; height:10px; color:var(--dct-route); flex:none; }
-      .dct-cover { position:absolute; inset:0; z-index:-1; overflow:hidden; border-radius:inherit; pointer-events:none; }
-      .dct-cover::before { content:""; position:absolute; inset:0; background-image:repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 5px), radial-gradient(circle at 78% 24%, rgba(255,255,255,.16), transparent 46%); }
-      .dct-cover-art { position:absolute; top:0; right:0; width:min(62%, 900px); height:100%; object-fit:cover; object-position:center; opacity:var(--dct-art-opacity); -webkit-mask-image:linear-gradient(to left, #000 0%, rgba(0,0,0,.72) 46%, transparent 100%); mask-image:linear-gradient(to left, #000 0%, rgba(0,0,0,.72) 46%, transparent 100%); }
-      .dct-cover-portrait { position:absolute; right:max(16px, 5vw); bottom:0; width:auto; height:min(58vh, 460px); max-width:min(28vw, 300px); object-fit:contain; object-position:bottom right; opacity:var(--dct-portrait-opacity); -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 16%, #000 100%); mask-image:linear-gradient(to bottom, transparent 0%, #000 16%, #000 100%); }
-      .dct-cover-no { position:absolute; right:32px; top:54px; font-family:var(--dct-font-display); font-size:clamp(64px, 9vw, 128px); font-weight:600; line-height:1; letter-spacing:-.04em; color:var(--dsw-alias-brand-primary); opacity:.10; }
-      .dct-cover-rule { position:absolute; right:32px; top:36px; width:150px; color:var(--dsw-alias-brand-primary); opacity:.55; }
-      .dct-cover-particles { position:absolute; inset:0; overflow:hidden; }
+      .dct-folio { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+      .dct-folio .dct-rail { position:absolute; top:0; bottom:0; display:flex; align-items:center; justify-content:center; overflow:hidden; visibility:visible; }
+      .dct-folio .dct-rail-left { left:12px; right:calc(50% + var(--dsh-chat-end-inset, 0px) / 2 + var(--dsh-chat-content-width, 760px) / 2 + 26px); }
+      .dct-folio .dct-rail-right { right:12px; left:calc(50% - var(--dsh-chat-end-inset, 0px) / 2 + var(--dsh-chat-content-width, 760px) / 2 + 26px); }
+      .dct-folio[data-compact="1"] .dct-rail { visibility:hidden; opacity:0; }
+      .dct-rail::before { content:""; position:absolute; inset:0; z-index:0; background:linear-gradient(180deg, color-mix(in srgb, var(--dsw-alias-bg-base) 45%, transparent) 0%, color-mix(in srgb, var(--dsw-alias-bg-base) 12%, transparent) 26%, color-mix(in srgb, var(--dsw-alias-bg-base) 12%, transparent) 74%, color-mix(in srgb, var(--dsw-alias-bg-base) 55%, transparent) 100%); }
+      .dct-rail-left::after { content:""; position:absolute; top:9%; bottom:9%; right:0; width:1px; z-index:2; background:linear-gradient(180deg, transparent, color-mix(in srgb, var(--dsw-alias-brand-primary) 35%, transparent) 24%, color-mix(in srgb, var(--dsw-alias-brand-primary) 35%, transparent) 76%, transparent); }
+      .dct-rail-right::after { content:""; position:absolute; top:9%; bottom:9%; left:0; width:1px; z-index:2; background:linear-gradient(180deg, transparent, color-mix(in srgb, var(--dsw-alias-brand-primary) 35%, transparent) 24%, color-mix(in srgb, var(--dsw-alias-brand-primary) 35%, transparent) 76%, transparent); }
+      .dct-rail-bg { position:absolute; inset:0; z-index:0; width:100%; height:100%; object-fit:cover; object-position:center; opacity:var(--dct-art-opacity, .24); -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%); mask-image:linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%); }
+      .dct-rail-left .dct-rail-bg { opacity:calc(var(--dct-art-opacity, .24) * .62); }
+      .dct-rail-particles { position:absolute; inset:0; z-index:0; overflow:hidden; }
+      .dct-spine { position:relative; z-index:1; display:flex; flex-direction:column; align-items:flex-start; gap:8px; width:100%; padding:0 4px; box-sizing:border-box; color:var(--dsw-alias-label-primary); }
+      .dct-spine-kicker { color:var(--dsw-alias-brand-primary); font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+      .dct-spine-name { margin:0; font-family:var(--dct-font-display); font-size:clamp(18px, 1.5vw, 24px); font-weight:600; line-height:1.22; white-space:nowrap; color:var(--dsw-alias-label-primary); text-shadow:0 1px 0 color-mix(in srgb, var(--dsw-alias-bg-base) 70%, transparent); }
+      .dct-spine-title { font-family:var(--dct-font-display); font-size:clamp(12px, 1vw, 15px); font-weight:500; letter-spacing:.06em; line-height:1.4; color:var(--dsw-alias-label-secondary); }
+      .dct-spine-motif { display:block; width:96px; height:auto; color:var(--dct-decor); opacity:.9; margin:2px 0; }
+      .dct-spine-tag { margin:0; max-width:100%; color:var(--dsw-alias-label-tertiary); font-size:11px; line-height:1.55; }
+      .dct-rail-no { position:absolute; left:0; bottom:18px; z-index:0; font-family:var(--dct-font-display); font-size:clamp(56px, 7vw, 112px); font-weight:600; line-height:.8; letter-spacing:-.04em; color:var(--dsw-alias-brand-primary); opacity:.11; }
+      .dct-folio[data-hero="1"] .dct-spine-name { font-size:clamp(22px, 1.9vw, 28px); }
+      .dct-folio[data-hero="1"] .dct-rail-no { opacity:.17; }
+      .dct-folio[data-hero="1"] .dct-rail-bg { opacity:calc(var(--dct-art-opacity, .24) * 1.45); }
+      .dct-plate { position:relative; z-index:1; box-sizing:border-box; width:100%; max-width:220px; padding:9px 9px 11px; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 30%, var(--dsw-alias-border-l2)); border-radius:14px; background:color-mix(in srgb, var(--dsw-alias-bg-layer-2) 92%, transparent); box-shadow:0 18px 34px -24px color-mix(in srgb, var(--dsw-alias-brand-primary) 42%, transparent), inset 0 1px 0 rgba(255,255,255,.35); }
+      .dct-plate::before { content:""; position:absolute; top:-1px; left:18px; width:34px; height:4px; border-radius:0 0 3px 3px; background:var(--dsw-alias-brand-primary); opacity:.8; }
+      .dct-plate-head { display:flex; align-items:center; justify-content:space-between; margin:2px 0 5px; color:var(--dsw-alias-brand-primary); font-size:9px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+      .dct-plate-art-wrap { display:flex; align-items:flex-end; justify-content:center; overflow:hidden; border-radius:9px; background:linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, transparent) 100%); }
+      .dct-plate-art { display:block; width:100%; height:auto; max-height:min(46vh, 390px); object-fit:contain; object-position:center bottom; }
+      .dct-plate-motif { display:block; width:100%; height:auto; margin-top:6px; color:var(--dct-decor); opacity:.82; }
+      .dct-plate-caption { margin-top:5px; color:var(--dsw-alias-label-secondary); font-family:var(--dct-font-display); font-size:13px; line-height:1.4; text-align:center; }
+      .dct-sidebar-bookmark { display:inline-flex; align-items:center; justify-content:center; gap:6px; width:30px; height:30px; padding:0; border:1px solid var(--dsw-alias-border-l2); border-radius:999px; background:var(--dsw-alias-bg-layer-1); color:var(--dct-route); font:inherit; cursor:pointer; }
+      .dct-sidebar-bookmark.is-wide { width:auto; padding:0 9px; border-radius:999px; }
+      .dct-sidebar-bookmark:hover { border-color:var(--dsw-alias-brand-primary); background:var(--dsw-alias-card-fill-hover); }
+      .dct-sidebar-bookmark:focus-visible, .dct-compact-bookmark:focus-visible { outline:2px solid var(--dsw-alias-state-business-primary); outline-offset:2px; }
+      .dct-sidebar-bookmark svg { display:block; width:26px; height:11px; flex:none; color:currentColor; }
+      .dct-sidebar-bookmark-label { color:var(--dsw-alias-label-secondary); font-size:11px; font-weight:500; white-space:nowrap; }
+      .dct-compact-bookmark { display:flex; align-items:center; gap:6px; margin:2px auto 0; padding:3px 10px; border:1px solid var(--dsw-alias-border-l2); border-radius:999px; background:var(--dsw-alias-bg-layer-1); color:var(--dsw-alias-label-secondary); font:inherit; font-size:11px; line-height:1.4; white-space:nowrap; cursor:pointer; }
+      .dct-compact-bookmark svg { display:block; width:24px; height:10px; flex:none; color:var(--dct-route); }
+      .dct-compact-bookmark:hover { border-color:var(--dsw-alias-brand-primary); color:var(--dsw-alias-label-primary); }
       .dct-particle { position:absolute; display:block; pointer-events:none; opacity:0; animation-iteration-count:infinite; animation-timing-function:linear; will-change:transform, opacity; }
       .dct-particle.petal { border-radius:80% 0 80% 0; background:var(--dct-decor); animation-name:dct-fall; }
       .dct-particle.snow { border-radius:50%; background:var(--dct-decor); animation-name:dct-fall; }
       .dct-particle.rain { border-radius:99px; background:linear-gradient(180deg, transparent, var(--dct-decor)); animation-name:dct-rain; }
       .dct-particle.orb, .dct-particle.light { border-radius:50%; background:radial-gradient(circle, var(--dct-decor) 0%, transparent 72%); animation-name:dct-float; animation-timing-function:ease-in-out; }
-      .dct-cover-particles.is-paused .dct-particle { animation-play-state:paused; }
+      .dct-folio[data-paused="1"] .dct-particle { animation-play-state:paused; }
       @keyframes dct-fall { 0% { transform:translate3d(0,-10vh,0) rotate(0deg); opacity:0; } 10% { opacity:.38; } 85% { opacity:.32; } 100% { transform:translate3d(var(--dct-drift,0px),110vh,0) rotate(240deg); opacity:0; } }
       @keyframes dct-rain { 0% { transform:translate3d(0,-10vh,0); opacity:0; } 12% { opacity:.28; } 88% { opacity:.28; } 100% { transform:translate3d(-10vw,110vh,0); opacity:0; } }
       @keyframes dct-float { 0%, 100% { transform:translate3d(0,16px,0) scale(.8); opacity:0; } 50% { transform:translate3d(0,-26px,0) scale(1); opacity:.26; } }
@@ -324,8 +354,6 @@ window.__ModuleLoader__.load({
       @media (max-width:640px) {
         .dct-routes { grid-template-columns:repeat(2, minmax(0, 1fr)); }
         .dct-row { grid-template-columns:1fr; }
-        .dct-cover-portrait, .dct-cover-no { display:none; }
-        .dct-cover-art { width:80%; opacity:calc(var(--dct-art-opacity) * .65); }
       }
       @media (prefers-reduced-motion:reduce) {
         .dct-particle { display:none !important; animation:none !important; }
@@ -356,6 +384,7 @@ window.__ModuleLoader__.load({
 
     const defaultPreferences = { theme: 'nagisa', art: true, motion: true, rotate: false, interval: 30, rotateNextAt: 0 };
     let ctxRef;
+    let localeT = (key) => key;
     let activeDisposer = null;
     let activeThemeId = null;
     let rotateTimer = null;
@@ -375,6 +404,23 @@ window.__ModuleLoader__.load({
       window.dispatchEvent(new Event(changeEvent));
     }
     function findRoute(id) { return routes.find((item) => item.id === id) || null; }
+    function routeAfter(id) {
+      const index = routes.findIndex((item) => item.id === id);
+      return routes[index >= 0 ? (index + 1) % routes.length : 0];
+    }
+    function chooseRoute(id, base) {
+      const prefs = base || readPreferences();
+      const native = id === 'native';
+      const next = {
+        ...prefs,
+        theme: id,
+        rotate: native ? false : prefs.rotate,
+        rotateNextAt: native ? 0 : Date.now() + prefs.interval * 60000,
+      };
+      applySelection(id);
+      writePreferences(next);
+      return next;
+    }
     function applySelection(value) {
       if (activeThemeId === value) return;
       if (value === 'native') {
@@ -451,22 +497,38 @@ window.__ModuleLoader__.load({
       return [preferences, setPreferences];
     }
 
+    let folioCompact = true;
+    const folioLayoutListeners = new Set();
+    function setFolioCompact(value) {
+      if (folioCompact === value) return;
+      folioCompact = value;
+      for (const listener of [...folioLayoutListeners]) listener();
+    }
+    function useFolioCompact() {
+      const [compact, setCompact] = React.useState(folioCompact);
+      React.useEffect(() => {
+        const update = () => setCompact(folioCompact);
+        folioLayoutListeners.add(update);
+        update();
+        return () => folioLayoutListeners.delete(update);
+      }, []);
+      return compact;
+    }
+    function useLocaleT() {
+      const [, setTick] = React.useState(0);
+      React.useEffect(() => {
+        const locale = ctxRef && ctxRef.locale;
+        if (!locale || typeof locale.subscribe !== 'function') return;
+        return locale.subscribe(() => setTick((value) => value + 1));
+      }, []);
+      return localeT;
+    }
+
     function RouteIndex(props) {
       const [preferences, setPreferences] = usePreferences();
       const scheme = props.useTheme((snapshot) => snapshot.active.colorScheme);
       const current = findRoute(preferences.theme);
-      const chooseTheme = (id) => {
-        const native = id === 'native';
-        const next = {
-          ...preferences,
-          theme: id,
-          rotate: native ? false : preferences.rotate,
-          rotateNextAt: native ? 0 : Date.now() + preferences.interval * 60000,
-        };
-        setPreferences(next);
-        applySelection(id);
-        writePreferences(next);
-      };
+      const chooseTheme = (id) => { setPreferences(chooseRoute(id, preferences)); };
       const toggle = (key) => {
         const next = { ...preferences, [key]: !preferences[key] };
         setPreferences(next);
@@ -555,57 +617,137 @@ window.__ModuleLoader__.load({
         h('span', null, props.t('routeLabel') + ' ' + route.no + ' · ' + props.t(route.themeKey)));
     }
 
-    function RouteCover(props) {
+    function railParticles(route, start, count) {
+      const isFloat = route.particle === 'orb' || route.particle === 'light';
+      return Array.from({ length: count }, (_, offset) => {
+        const index = start + offset;
+        const size = 4 + (index % 3) * 2;
+        return h('span', {
+          key: index, className: 'dct-particle ' + route.particle,
+          style: {
+            left: `${((index * 37 + 13) % 74) + 12}%`,
+            top: isFloat ? `${((index * 29 + 18) % 68) + 10}%` : '-10vh',
+            width: route.particle === 'rain' ? '2px' : `${size}px`,
+            height: route.particle === 'rain' ? `${14 + (index % 4) * 5}px` : `${size + (route.particle === 'petal' ? 4 : 0)}px`,
+            animationDuration: `${18 + (index % 5) * 3}s`,
+            animationDelay: `${-((index * 7) % 21)}s`,
+            '--dct-drift': `${((index % 3) - 1) * 16}px`,
+          },
+        });
+      });
+    }
+
+    function FolioLayer(props) {
       const [preferences] = usePreferences();
       const [hidden, setHidden] = React.useState(() => (typeof document !== 'undefined' && document.visibilityState === 'hidden'));
+      const layerRef = React.useRef(null);
       const colorScheme = props.useTheme((snapshot) => snapshot.active.colorScheme);
+      const compact = useFolioCompact();
+      const tr = useLocaleT();
+      const route = findRoute(preferences.theme);
       React.useEffect(() => {
         const onVisibility = () => setHidden(document.visibilityState === 'hidden');
         document.addEventListener('visibilitychange', onVisibility);
         return () => document.removeEventListener('visibilitychange', onVisibility);
       }, []);
-      const route = findRoute(preferences.theme);
-      if (!props.hero || !route) return props.children;
+      React.useEffect(() => {
+        const node = layerRef.current;
+        if (!route || !node) { setFolioCompact(true); return; }
+        const update = () => {
+          const rail = node.querySelector('.dct-rail-right');
+          const width = rail ? rail.getBoundingClientRect().width : 0;
+          setFolioCompact(width < 88);
+        };
+        update();
+        const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+        if (observer) {
+          observer.observe(node);
+          const rail = node.querySelector('.dct-rail-right');
+          if (rail) observer.observe(rail);
+        }
+        window.addEventListener('resize', update);
+        return () => {
+          if (observer) observer.disconnect();
+          window.removeEventListener('resize', update);
+        };
+      }, [preferences.theme]);
+      if (!route) return props.children;
+      const hero = props.hero === true;
       const showArt = preferences.art !== false;
       const showMotion = preferences.motion !== false;
-      const particles = showMotion ? Array.from({ length: 6 }, (_, index) => {
-        const size = 4 + (index % 3) * 2;
-        const isFloat = route.particle === 'orb' || route.particle === 'light';
-        return h('span', {
-          key: index, className: 'dct-particle ' + route.particle,
-          style: {
-            left: `${(index * 37 + 11) % 94}%`,
-            top: isFloat ? `${(index * 29 + 16) % 76}%` : '-8vh',
-            width: route.particle === 'rain' ? '2px' : `${size}px`,
-            height: route.particle === 'rain' ? `${14 + (index % 4) * 5}px` : `${size + (route.particle === 'petal' ? 4 : 0)}px`,
-            animationDuration: `${18 + (index % 5) * 3}s`,
-            animationDelay: `${-((index * 7) % 21)}s`,
-            '--dct-drift': `${((index % 3) - 1) * 10}vw`,
-          },
-        });
-      }) : null;
+      const kicker = tr('routeLabel') + ' ' + route.no;
       return h(React.Fragment, null,
         h('div', {
-          className: 'dct-cover', 'aria-hidden': true, 'data-route': route.id,
+          ref: layerRef, className: 'dct-folio', 'aria-hidden': true, 'data-route': route.id,
+          'data-hero': hero ? '1' : '0', 'data-compact': compact ? '1' : '0', 'data-paused': hidden ? '1' : '0',
           style: {
             '--dct-font-display': '"Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif',
-            '--dct-art-opacity': colorScheme === 'dark' ? '.15' : '.22',
-            '--dct-portrait-opacity': colorScheme === 'dark' ? '.74' : '.86',
             '--dct-decor': route.decor[colorScheme] || route.decor.light,
+            '--dct-art-opacity': colorScheme === 'dark' ? '.24' : '.28',
           },
         },
-        showArt && h('img', { className: 'dct-cover-art', src: route.wallpaper, alt: '', loading: 'eager', decoding: 'async' }),
-        showArt && h('img', { className: 'dct-cover-portrait', src: route.portrait, alt: '', loading: 'eager', decoding: 'async' }),
-        h('div', { className: 'dct-cover-rule' }, h(Motif, { kind: route.motif })),
-        h('div', { className: 'dct-cover-no' }, route.no),
-        showMotion && h('div', { className: 'dct-cover-particles' + (hidden ? ' is-paused' : '') }, particles)),
+        h('div', { className: 'dct-rail dct-rail-left' },
+          showArt && h('img', { className: 'dct-rail-bg', src: route.wallpaper, alt: '', loading: 'eager', decoding: 'async' }),
+          showMotion && h('div', { className: 'dct-rail-particles' }, railParticles(route, 0, 3)),
+          h('div', { className: 'dct-spine' },
+            h('span', { className: 'dct-spine-kicker' }, kicker),
+            h('h3', { className: 'dct-spine-name' }, tr(route.labelKey)),
+            h('div', { className: 'dct-spine-title' }, tr(route.themeKey)),
+            h(Motif, { className: 'dct-spine-motif', kind: route.motif }),
+            h('p', { className: 'dct-spine-tag' }, tr(route.tagKey))),
+          h('span', { className: 'dct-rail-no' }, route.no)),
+        h('div', { className: 'dct-rail dct-rail-right' },
+          showArt && h('img', { className: 'dct-rail-bg', src: route.wallpaper, alt: '', loading: 'eager', decoding: 'async' }),
+          showMotion && h('div', { className: 'dct-rail-particles' }, railParticles(route, 3, 3)),
+          h('div', { className: 'dct-plate' },
+            h('div', { className: 'dct-plate-head' }, h('span', { className: 'dct-plate-kicker' }, kicker)),
+            showArt && h('div', { className: 'dct-plate-art-wrap' },
+              h('img', { className: 'dct-plate-art', src: route.portrait, alt: '', loading: 'eager', decoding: 'async' })),
+            h(Motif, { className: 'dct-plate-motif', kind: route.motif }),
+            h('div', { className: 'dct-plate-caption' }, tr(route.themeKey))))),
         props.children);
+    }
+
+    function SidebarRouteBookmark(props) {
+      const [preferences] = usePreferences();
+      const colorScheme = props.useTheme((snapshot) => snapshot.active.colorScheme);
+      const tr = useLocaleT();
+      const route = findRoute(preferences.theme);
+      if (!route) return null;
+      const next = routeAfter(route.id);
+      const label = tr('switchRoute') + tr(next.labelKey);
+      return h('button', {
+        type: 'button', className: 'dct-sidebar-bookmark' + (props.wide ? ' is-wide' : ''),
+        title: label, 'aria-label': label, style: { '--dct-route': route.decor[colorScheme] || route.decor.light },
+        onClick: () => chooseRoute(next.id),
+      },
+      h(Motif, { kind: route.motif }),
+      props.wide && h('span', { className: 'dct-sidebar-bookmark-label' }, tr(route.labelKey)));
+    }
+
+    function CompactRouteBookmark(props) {
+      const [preferences] = usePreferences();
+      const compact = useFolioCompact();
+      const colorScheme = props.useTheme((snapshot) => snapshot.active.colorScheme);
+      const tr = useLocaleT();
+      const route = findRoute(preferences.theme);
+      if (!compact || !route) return null;
+      const next = routeAfter(route.id);
+      const label = tr('switchRoute') + tr(next.labelKey);
+      return h('button', {
+        type: 'button', className: 'dct-compact-bookmark',
+        title: label, 'aria-label': label, style: { '--dct-route': route.decor[colorScheme] || route.decor.light },
+        onClick: () => chooseRoute(next.id),
+      },
+      h(Motif, { kind: route.motif }),
+      h('span', null, tr('routeLabel') + ' ' + route.no + ' · ' + tr(route.themeKey)));
     }
 
     return {
       inject: ['theme', 'slots', 'locale'],
       apply(ctx) {
         ctxRef = ctx;
+        try {
         ctx.effect(() => {
           const cleanups = [];
           const styleEl = document.createElement('style');
@@ -614,9 +756,12 @@ window.__ModuleLoader__.load({
           document.head.appendChild(styleEl);
           cleanups.push(() => styleEl.remove());
           for (const [locale, dictionary] of Object.entries(labels)) {
-            cleanups.push(ctx.locale.register(namespace, locale, dictionary));
+            try {
+              cleanups.push(ctx.locale.register(namespace, locale, dictionary));
+            } catch (error) { /* a stale language pack must not disable the theme */ }
           }
           const t = ctx.locale.bind(namespace);
+          localeT = t;
           const initial = readPreferences();
           applySelection(initial.theme);
           const onPreferencesChanged = () => {
@@ -635,30 +780,37 @@ window.__ModuleLoader__.load({
           window.addEventListener('storage', onPreferencesChanged);
           document.addEventListener('visibilitychange', onVisible);
           scheduleRotation();
-          cleanups.push(ctx.slots.inject('settings.general.group', () => ctx.slots.register({
-            name: 'settings.general.group', id: 'clannad-theme-palette', order: 15,
-            label: () => t('group'), locale: namespace,
-          }, RouteIndex)));
-          cleanups.push(ctx.slots.inject('conversation.hero.frame', () => ctx.slots.register({
-            name: 'conversation.hero.frame', id: 'clannad-theme-cover', order: 10,
-          }, RouteCover)));
-          cleanups.push(ctx.slots.inject('conversation.hero.options', () => ctx.slots.register({
-            name: 'conversation.hero.options', id: 'clannad-theme-route-chip', order: 5,
-            label: () => t('group'), locale: namespace,
-          }, RouteChip)));
+          const registerSlot = (name, options, component) => {
+            try {
+              cleanups.push(ctx.slots.inject(name, () => ctx.slots.register({ name, ...options }, component)));
+            } catch (error) {
+              console.error('[dsh-clannad-theme] slot registration failed:', name, error);
+            }
+          };
+          registerSlot('settings.general.group', { id: 'clannad-theme-palette', order: 15, label: () => t('group'), locale: namespace }, RouteIndex);
+          registerSlot('conversation.hero.frame', { id: 'clannad-theme-cover', order: 10 }, FolioLayer);
+          registerSlot('conversation.hero.options', { id: 'clannad-theme-route-chip', order: 5, label: () => t('group'), locale: namespace }, RouteChip);
+          registerSlot('sidebar.footer.action', { id: 'clannad-route-bookmark', order: 65 }, SidebarRouteBookmark);
+          registerSlot('conversation.composer.dock', { id: 'clannad-compact-bookmark', order: 10 }, CompactRouteBookmark);
           return () => {
             for (let i = cleanups.length - 1; i >= 0; i--) cleanups[i]();
             clearRotationTimer();
             rotateBag = [];
+            setFolioCompact(true);
             window.removeEventListener(changeEvent, onPreferencesChanged);
             window.removeEventListener('storage', onPreferencesChanged);
             document.removeEventListener('visibilitychange', onVisible);
             if (activeDisposer) activeDisposer();
             activeDisposer = null;
             activeThemeId = null;
+            localeT = (key) => key;
             ctxRef = undefined;
           };
         });
+        } catch (error) {
+          console.error('[dsh-clannad-theme] initialisation failed:', error);
+          throw error;
+        }
       },
     };
   },

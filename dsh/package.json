@@ -1,9 +1,9 @@
 {
   "name": "@local/dsh-clannad-theme",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "Routes: six Clannad character themes with paper palettes, hero artwork, particles and rotation for DSH.",
+  "description": "Open Folio: six Clannad character routes with persistent side rails, framed character art, paper palettes and rotation for DSH.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
