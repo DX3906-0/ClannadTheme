@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-clannad-theme
+      name: '@local/dsh-clannad-theme'
+      config: {}

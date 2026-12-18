@@ -1,172 +1,145 @@
-# Clannad Theme for WorkBuddy
+<div align="center">
 
-![Clannad](https://img.shields.io/badge/theme-Clannad-ff9ec4) ![platform](https://img.shields.io/badge/platform-Windows-lightgrey) ![python](https://img.shields.io/badge/python-3.8%2B%20stdlib-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+# Clannad Theme
 
-把 WorkBuddy 变成《CLANNAD》的坂道。
+**把《CLANNAD》的坂道，搬进你的工作台。**
 
-6 个角色主题，每个都有自己的壁纸、磨砂玻璃、角色立绘和粒子动效。切换器在右上角，随时换，也能一键还原回原生界面。
+六位角色 · 六套配色 · 壁纸、立绘与专属粒子  
+同时支持 **WorkBuddy** 与 **DeepSeek Harness（DSH）**
+
+![Theme](https://img.shields.io/badge/theme-Clannad-ff9ec4?style=flat-square)
+![Platform](https://img.shields.io/badge/platform-WorkBuddy%20%7C%20DSH-9a6ab8?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-4a9a6a?style=flat-square)
+
+</div>
+
+---
+
+Clannad Theme 是一套面向 AI 工作台的《CLANNAD》角色主题。它不止换一张背景图：每一位角色都有自己的光线、配色、壁纸、立绘和天气——花瓣、细雨、光点、雪，或者一颗安静的光玉。
+
+现在这套主题同时属于两个工作台：原有的 **WorkBuddy** 版保留了完整注入体验，新增的 **DSH** 版则以原生插件形式融入 DeepSeek Harness。
+
+## 六位角色，六种天气
 
 <table>
 <tr>
 <td width="33%" align="center">
 <img src="docs/themes/nagisa.jpg" alt="古河渚"><br>
 <b>古河渚</b><br>
-<sub>花瓣飘落</sub>
+<sub>团子大家族，一起走吧 · 花瓣</sub>
 </td>
 <td width="33%" align="center">
 <img src="docs/themes/kyou.jpg" alt="藤林杏"><br>
 <b>藤林杏</b><br>
-<sub>雨滴</sub>
+<sub>樱花树下的午后 · 细雨</sub>
 </td>
 <td width="33%" align="center">
 <img src="docs/themes/ryou.jpg" alt="藤林椋"><br>
 <b>藤林椋</b><br>
-<sub>光点浮动</sub>
+<sub>温柔的预言，晴空的蓝 · 光点</sub>
 </td>
 </tr>
 <tr>
 <td align="center">
 <img src="docs/themes/tomoyo.jpg" alt="坂上智代"><br>
 <b>坂上智代</b><br>
-<sub>雪花</sub>
+<sub>学生会长的静静时光 · 雪</sub>
 </td>
 <td align="center">
 <img src="docs/themes/fuko.jpg" alt="伊吹风子"><br>
 <b>伊吹风子</b><br>
-<sub>光玉</sub>
+<sub>海星与祝福的雕刻 · 光玉</sub>
 </td>
 <td align="center">
 <img src="docs/themes/sakura.jpg" alt="樱花坡道"><br>
 <b>樱花坡道</b><br>
-<sub>花瓣飘落</sub>
+<sub>名场面里的春天 · 花瓣</sub>
 </td>
 </tr>
 </table>
 
-<sub>以上按真实界面比例合成：左侧栏立绘（`object-fit: cover` 撑满，顶部对齐）、中间阅读列磨砂玻璃、整窗壁纸、粒子层叠加。</sub>
+## 亮点
 
----
+- **不只是换色** — 配色、壁纸、立绘、粒子一起构成角色的完整氛围；浅色与深色模式分别调校，跟着系统外观切换。
+- **原生融入 DSH** — 作为 DSH 本地插件安装，设置项出现在原生 **Settings → General** 中，主题色通过宿主主题层应用，不覆盖界面布局。
+- **可以很安静** — 壁纸与立绘、粒子动效都能单独关闭；尊重系统的「减少动态效果」设置。
+- **随心轮播** — 在 DSH 版中开启随机轮播，可选 **30 分钟** 或 **1 小时** 切换一次。洗牌式抽取保证一轮内每位角色都会出场且不重复，设置页会显示下次切换时间。
+- **轻量且本地** — 图片按需加载，没有后台守护、 canvas 或无障碍扫描；不发起网络请求，也不收集任何数据。
 
-## 怎么用
+## 两个平台，各自的原生体验
 
-需要 Windows + WorkBuddy 桌面客户端，Python 3（只用标准库，装了 pip 之外什么都不用）。
+| | WorkBuddy 版 | DSH 版 |
+| --- | --- | --- |
+| 适用 | Windows 桌面端 WorkBuddy | DeepSeek Harness（DSH） |
+| 安装方式 | 控制台注入 / 脚本守护 | 本地插件 |
+| 配色 | 六套角色浅色体系 | 六套角色浅 / 深色 token，跟随 DSH 主题 |
+| 视觉 | 全屏壁纸、侧栏立绘、中心阅读列 | 低透明壁纸、右下立绘、原生界面 |
+| 粒子 | 花瓣 / 雨滴 / 光点 / 雪 / 光玉 | 同左，轻量实现 |
+| 切换 | 右上角主题切换器 | 设置页角色卡片 |
+| 随机轮播 | 30 / 45 / 60 分钟或自定义 | 30 分钟 / 1 小时 |
+| 还原 | 切换器 ↺ 或 `__wbxRestore()` | 设置页「还原 DSH 原生主题」 |
 
-因为主题是通过 CDP 注入到 Electron 渲染进程的，所以第一步得让客户端**开启远程调试**，这一步不做后面都无从谈起。不会的话可以让 AI 帮你改启动参数。
+## 安装与使用
 
-### 三步上手
+### DeepSeek Harness（DSH）
+
+1. 获取本仓库。
+2. 在 DSH 插件管理中选择 **添加插件**，指向仓库里的 `dsh/` 目录（本地插件目录）。
+3. 打开 **Settings → General → Clannad · 角色主题**，选择喜欢的角色。
+
+设置页里可以调整：
+
+- **壁纸与立绘**：显示或隐藏当前角色的插画；
+- **轻量粒子动效**：开关花瓣、雨、雪等动效；
+- **随机轮播**：开启后选择 30 分钟或 1 小时间隔；
+- **还原 DSH 原生主题**：回到 DSH 默认外观。
+
+也可以随时在 DSH 插件管理中禁用或移除插件，原生主题会自动恢复。选择会记在当前浏览器，刷新或重启后仍保留。
+
+### WorkBuddy
+
+需要 Windows、WorkBuddy 桌面客户端、Python 3（仅用标准库），并让客户端开启远程调试（CDP）。
+
+**快速试用**：打开 WorkBuddy 任意对话页 → 开发者工具 Console → 粘贴 `clannad-theme-console.js` 全部内容并回车。右上角出现切换器即表示生效。
+
+**注入运行**：
 
 ```bash
-# 1. 克隆到 WorkBuddy 的技能目录
-git clone <repo-url> ~/.workbuddy/skills/clannad-theme-v10
-
-# 2. 把 CDP 客户端放到用户目录（注入脚本依赖它）
+git clone https://github.com/DX3906-0/clannad-theme-v10-for-Work-Buddy.git ~/.workbuddy/skills/clannad-theme-v10
 cp ~/.workbuddy/skills/clannad-theme-v10/runtime/wb-cdp.py ~/.workbuddy/
 
-# 3. 注入
 python ~/.workbuddy/skills/clannad-theme-v10/runtime/wb-cdp.py \
-       inject-all ~/.workbuddy/skills/clannad-theme-v10/clannad-theme-console.js
+  inject-all ~/.workbuddy/skills/clannad-theme-v10/clannad-theme-console.js
 ```
 
-右上角出现切换器，就成了。
+**常驻生效**：把 `runtime/ClannadSkin.vbs` 复制到 Windows 启动文件夹，守护会在主题丢失时自动恢复；或用 `runtime/start-wb-with-skin.py` 创建快捷方式启动 WorkBuddy。
 
-> 路径不用手动改。三个脚本都会自己推导 `~/.workbuddy`，也支持 `WBX_ROOT` 等环境变量覆盖，装在别处也能跑。
+日常使用中，右上角切换器可切换六位角色、一键还原原生主题，并设置自动轮播。手动选择会停止轮播；还原后会保持原生状态，不会被守护再次注入。
 
-### 让它一直生效
+还原命令（任选其一）：点击切换器里的 ↺，或在控制台执行 `window.__wbxRestore()`。
 
-手动注入只在当前会话有效，客户端一重启就没了。想长期保持，二选一：
-
-**开机常驻自愈（推荐）** —— 把 `runtime/ClannadSkin.vbs` 复制到启动文件夹：
+## 项目结构
 
 ```
-%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\
+.
+├── clannad-theme-console.js   WorkBuddy 主题脚本（单文件，资源内嵌）
+├── runtime/                   WorkBuddy 注入器与恢复守护
+├── assets/                    壁纸与立绘原图
+├── docs/                      主题预览与设计备忘
+└── dsh/                       DSH 本地插件包
+    ├── client.js              主题、设置页与轮播逻辑
+    ├── lib/assets/            优化后的 WebP 壁纸与立绘
+    └── ...
 ```
 
-守护进程每 15 秒看一眼，皮肤丢了自动补回来，不管是重启客户端还是切页面。
+## 小设计
 
-**跟随客户端启动** —— 把 `runtime/start-wb-with-skin.py` 做成快捷方式，以后从这里启动 WorkBuddy，它会等 CDP 就绪后注入。
+- **角色先行**：先决定“这位角色应该是什么感觉”，再让颜色、边框、材质和动效都服务于它。
+- **克制装饰**：界面仍然是工作的界面；插画与粒子是陪伴，不是噪音。
+- **轻一点**：能关掉的动效、按需加载的图片、没有后台任务的空闲状态——漂亮不应该以卡顿为代价。
 
-### 日常
+## 许可与素材声明
 
-- 右上角切换器：6 个主题随时切，↺ 一键还原原生
-- 选择会记住（存 `localStorage`），重启后还是你上次选的那个
-- 还原之后它就真的不动了 —— 守护不会强行注回来。想再开，重新选个主题就行
-- 日志：守护写 `~/.workbuddy/skin-watchdog.log`，启动器写 `~/.workbuddy/scripts/inject.log`
+代码采用 MIT 许可。
 
-### 让它自己换主题
-
-切换器面板底部有一排轮播按钮，开了之后按间隔随机切换，一轮内不会重复，切完重新洗牌。
-
-```
-🎲30分  🎲45分  🎲60分  ⏸关        − 25 分 +  设定
-```
-
-左边三档是快捷值，右边可以填任意分钟数（1~1440），按 `Enter` 或点「设定」即刻生效。`±` 以 5 分钟步进。
-
-两个贴心的地方：**你手动点了某个主题，轮播会自动关掉**（否则刚选好就被换走）；自定义的值同样存在 `localStorage` 里，重启后接着用。
-
-### 出问题了
-
-**切换器没出现** → CDP 没连上。确认端口文件 `~/.workbuddy/app/session/DevToolsActivePort` 存在，第一行就是当前端口。客户端没开远程调试的话不会有这个文件。
-
-**皮肤过一会儿自己消失** → 守护没在跑，或者注入被页面导航清掉了。检查 watchdog 日志。
-
-**想彻底干净地还原** → 点 ↺ 即可。如果还有残留，`window.__wbxRestore()` 兜底。
-
----
-
-## 文件都在哪
-
-```
-clannad-theme-console.js     主脚本，单文件（壁纸/立绘全部 base64 内嵌，方便直接注入）
-SKILL.md                     WorkBuddy Skill 描述
-runtime/
-  ├── wb-cdp.py              零依赖 CDP 客户端（stdlib only）
-  ├── wb-skin-watchdog.py    自愈守护，单例锁，轮询端口
-  ├── start-wb-with-skin.py  启动器：拉起客户端 → 等 CDP → 注入
-  ├── ClannadSkin.vbs        开机自启入口（无窗口）
-  └── restart-inject-guard.vbs  改了守护代码后用它重启
-assets/                      从主脚本里提取出的原始素材，仅供取用
-docs/ARCHITECTURE.md         实现机制 + 踩坑记录
-docs/themes/                 README 顶部的主题预览图（JPEG，6 张共 265KB）
-docs/make-theme-cards.py     重新生成预览图的脚本
-```
-
-`runtime/` 里是副本，实际生效的位置在 `~/.workbuddy/`。改完记得同步过去（两边我都保持一致的）。
-
-主脚本单文件 6.5MB，因为壁纸和立绘全都 base64 内嵌 —— 这样 CDP 注入一条命令就够了，不用管资源加载顺序。想单独拿素材的话看 `assets/`，那里是提取好的原图。
-
----
-
-## 改代码之前
-
-主题逻辑比看上去绕：三个引擎在不同 tick 上跑，会互相覆盖对方写的 inline 样式；应用本身还在持续改类名和 DOM 结构，每版更新都可能让某条规则失效。
-
-**`docs/ARCHITECTURE.md` 里记了所有踩过的坑**，包括：
-
-- 为什么产物面板必须整树禁磨砂
-- 为什么壁纸层的 `z-index:-1` 会被一个改名的祖先壳盖死
-- 为什么流式输出会让长会话卡死，以及不能删的那三处性能短路
-- 哪些现象其实是应用原生问题，主题改不了只能绕
-
-改之前花十分钟读一遍，能省掉不少来回。
-
----
-
-## 已知限制
-
-- **只支持 Windows**。脚本用了 VBS 和 Windows 路径约定，macOS 要自己改
-- **客户端更新可能打破主题**。WorkBuddy 改 DOM 结构或类名时，某些规则会失效。主题对主要容器做了语义兜底（按尺寸和不透明度判断，不认类名），但不是万能的
-- **和原生功能有轻微打架**。后台任务条会压住排队消息条、小宠物会挡按钮 —— 这些都是客户端自己的层叠问题，主题只能靠位移避让绕过去
-- **注入依赖 CDP**。如果哪天客户端关掉了远程调试，主题就注不进去了
-
----
-
-## 素材来源
-
-壁纸与角色立绘版权归 © Visual Arts / Key 所有，仅用于个人学习与美化，请勿商用。
-
----
-
-## License
-
-MIT
+壁纸与角色立绘为《CLANNAD》同人衍生作品，原作角色设计及相关版权归 **Key / VisualArt's** 所有，素材仅供个人、非商业用途。完整许可与声明见 [LICENSE](LICENSE)。
