@@ -19,7 +19,11 @@ Clannad Theme 是一套面向 AI 工作台的《CLANNAD》角色主题。它不�
 
 现在这套主题同时属于两个工作台：原有的 **WorkBuddy** 版保留了完整注入体验，新增的 **DSH** 版则以原生插件形式融入 DeepSeek Harness。
 
-## 六位角色，六种天气
+## 预览
+
+### WorkBuddy
+
+六位角色，六种天气。
 
 <table>
 <tr>
@@ -57,6 +61,36 @@ Clannad Theme 是一套面向 AI 工作台的《CLANNAD》角色主题。它不�
 </td>
 </tr>
 </table>
+
+### DeepSeek Harness（DSH）
+
+DSH 版没有照搬 WorkBuddy 的全屏玻璃布局，而是把同一位角色交给 DSH 自己的界面语言：原生设置页里的角色卡、低透明铺开的壁纸、停在右下角的立绘，以及落在界面上的花瓣、雨和雪。
+
+<p align="center">
+  <img src="docs/dsh/settings.png" alt="DSH 通用设置中的 Clannad · 角色主题面板" width="820">
+</p>
+
+<table>
+<tr>
+<td width="33%" align="center">
+<img src="docs/dsh/nagisa.png" alt="DSH 中的古河渚主题"><br>
+<b>古河渚</b><br>
+<sub>暖粉纸张色 · 花瓣</sub>
+</td>
+<td width="33%" align="center">
+<img src="docs/dsh/kyou.png" alt="DSH 中的藤林杏主题"><br>
+<b>藤林杏</b><br>
+<sub>浅紫纸张色 · 细雨</sub>
+</td>
+<td width="33%" align="center">
+<img src="docs/dsh/tomoyo.png" alt="DSH 中的坂上智代主题"><br>
+<b>坂上智代</b><br>
+<sub>灰蓝纸张色 · 雪</sub>
+</td>
+</tr>
+</table>
+
+<sub>截图来自实际 DSH 界面，已隐藏个人工作区信息。</sub>
 
 ## 亮点
 

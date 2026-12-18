@@ -121,7 +121,7 @@ window.__ModuleLoader__.load({
     ];
 
     const labels = {
-      'zh-CN': {
+      zh: {
         group: 'Clannad · 角色主题',
         hint: '选一位角色。配色会即时应用；壁纸与立绘轻柔铺在界面上，动效可独立关闭。',
         native: '还原 DSH 原生主题',
