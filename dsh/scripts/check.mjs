@@ -76,7 +76,7 @@ function applyPlugin(env, onTokens) {
 // Asset budget and references check
 const assetDir = path.join(root, 'lib', 'assets');
 const sourceAssetRefs = [...clientSource.matchAll(/asset\('([^']+)'\)/g)].map((m) => m[1]);
-assert(sourceAssetRefs.length === 19, `expected 19 asset refs, got ${sourceAssetRefs.length}`);
+assert(sourceAssetRefs.length === 20, `expected 20 asset refs, got ${sourceAssetRefs.length}`);
 for (const rel of sourceAssetRefs) {
   const file = path.join(assetDir, rel);
   assert(fs.existsSync(file), `missing asset ${rel}`);
@@ -93,6 +93,7 @@ for (const file of fontFiles.filter((f) => f.endsWith('.woff2'))) {
   const size = fs.statSync(path.join(fontDir, file)).size;
   assert(size <= 45000, `font subset too large: ${file} ${size}`);
 }
+assert(sumDir(fontDir, '.woff2') <= 65000, 'font total budget exceeded');
 assert(!fs.existsSync(path.join(assetDir, 'hero')) && !fs.existsSync(path.join(assetDir, 'portraits')), 'obsolete hero/portraits assets should be removed');
 for (const key of routes) {
   for (const dir of Object.keys(budgets)) {

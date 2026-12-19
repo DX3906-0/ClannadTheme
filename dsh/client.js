@@ -260,9 +260,20 @@ window.__ModuleLoader__.load({
       },
     };
 
+    const gardens = {
+      nagisa: { leaf: '#8fb689', leaf2: '#b8d4a8', bloom: '#ef9fb8', bloom2: '#fff1e9', center: '#f2d070', lights: ['#f2b1c4', '#fff1e5', '#b5d6a6'], scraps: ['团子', '暖阳', '一家人'] },
+      kyou: { leaf: '#8d97bb', leaf2: '#afbaDD', bloom: '#a47dc6', bloom2: '#dac5ee', center: '#f0d18a', lights: ['#b18fd3', '#efc58c'], scraps: ['紫藤', '雨后', '春雷'] },
+      ryou: { leaf: '#89b0c7', leaf2: '#b5d2e5', bloom: '#83b5e8', bloom2: '#d9eafa', center: '#f3d47c', lights: ['#9bc5ee', '#f5dd91'], scraps: ['星语', '占卜', '晴空'] },
+      tomoyo: { leaf: '#93adbf', leaf2: '#b9cfdf', bloom: '#e8f2fb', bloom2: '#c2daf0', center: '#eed48a', lights: ['#f6faff', '#aed0ed'], scraps: ['听雪', '冬晨', '直行'] },
+      fuko: { leaf: '#86b596', leaf2: '#b1d2b4', bloom: '#f2dfaa', bloom2: '#c4e1c0', center: '#f0b97e', lights: ['#f1e0b5', '#b4dbc5', '#f4c58e'], scraps: ['海星', '愿望', '光玉'] },
+      sakura: { leaf: '#9bbe97', leaf2: '#c0d8b4', bloom: '#f0a2ba', bloom2: '#f9dbe4', center: '#f2d075', lights: ['#f1b0c3', '#f7de9d'], scraps: ['樱花', '坡道', '春风'] },
+    };
+
     const fontDisplay = asset('fonts/shiori-title-600.woff2');
+    const fontScrap = asset('fonts/shiori-brush-scraps.woff2');
     const themeCss = `
       @font-face { font-family:"DCT Shiori Display"; src:url("${fontDisplay}") format("woff2"); font-style:normal; font-weight:600; font-display:swap; }
+      @font-face { font-family:"DCT Shiori Brush"; src:url("${fontScrap}") format("woff2"); font-style:normal; font-weight:400; font-display:swap; }
       .dct-root { --dct-font-display: "DCT Shiori Display", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif; display:flex; flex-direction:column; gap:10px; }
       .dct-hint { margin:0; color:var(--dsw-alias-label-secondary); line-height:1.5; font-size:.9em; }
       .dct-shelf { display:grid; grid-template-columns:minmax(200px, 232px) minmax(0, 1fr); gap:10px; align-items:stretch; }
@@ -283,7 +294,8 @@ window.__ModuleLoader__.load({
       .dct-index-stamps { display:flex; align-items:center; gap:5px; margin:-2px 0 1px; }
       .dct-index-stamp { display:block; width:19px; height:19px; flex:none; color:var(--dsw-alias-label-tertiary); opacity:.46; }
       .dct-index-stamp.is-on { color:var(--dsw-alias-brand-primary); opacity:1; }
-      .dct-header-seal { display:inline-flex; align-items:center; justify-content:center; flex:none; width:30px; height:30px; margin-right:5px; padding:0; border:1px solid color-mix(in srgb, var(--dct-route) 42%, var(--dsw-alias-border-l2)); border-radius:50%; background:radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--dsw-alias-bg-layer-2) 96%, var(--dct-route)), var(--dsw-alias-bg-layer-1)); color:var(--dct-route); cursor:pointer; box-shadow:inset 0 0 0 2px color-mix(in srgb, var(--dct-route) 9%, transparent); }
+      .dct-header-seal { position:relative; display:inline-flex; align-items:center; justify-content:center; flex:none; width:30px; height:30px; margin-right:5px; padding:0; border:1px solid color-mix(in srgb, var(--dct-route) 42%, var(--dsw-alias-border-l2)); border-radius:50%; background:radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--dsw-alias-bg-layer-2) 96%, var(--dct-route)), var(--dsw-alias-bg-layer-1)); color:var(--dct-route); cursor:pointer; box-shadow:inset 0 0 0 2px color-mix(in srgb, var(--dct-route) 9%, transparent); }
+      .dct-header-seal::after { content:""; position:absolute; right:-4px; top:-4px; width:10px; height:10px; border-radius:50% 0 50% 50%; background:color-mix(in srgb, var(--dct-route) 48%, transparent); transform:rotate(25deg); pointer-events:none; }
       .dct-header-seal:hover { border-color:var(--dct-route); background:var(--dsw-alias-card-fill-hover); }
       .dct-header-seal:focus-visible { outline:2px solid var(--dsw-alias-state-business-primary); outline-offset:2px; }
       .dct-header-seal svg { display:block; width:19px; height:19px; }
@@ -291,8 +303,8 @@ window.__ModuleLoader__.load({
       .dct-hero-mark svg { display:block; width:72%; height:72%; }
       .dct-composer-tag { display:flex; align-items:center; justify-content:center; gap:6px; max-width:100%; margin:0 auto; padding:1px 8px 0; color:var(--dsw-alias-label-tertiary); font-family:var(--dct-font-display); font-size:9px; letter-spacing:.08em; line-height:1.4; white-space:nowrap; opacity:.82; pointer-events:none; }
       .dct-composer-tag-icon { display:block; flex:none; width:17px; height:17px; color:var(--dsw-alias-brand-primary); }
-      .dct-composer-tag-rule { display:block; width:20px; height:1px; flex:none; background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--dsw-alias-brand-primary) 48%, transparent)); }
-      .dct-composer-tag-rule.is-reverse { transform:scaleX(-1); }
+      .dct-composer-tag-rule { display:block; width:14px; height:7px; flex:none; border-radius:100% 0 100% 0; background:color-mix(in srgb, var(--dsw-alias-brand-primary) 44%, transparent); transform:rotate(-18deg); }
+      .dct-composer-tag-rule.is-reverse { transform:rotate(198deg); }
       .dct-shell-decor { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
       .dct-shell-decor * { pointer-events:none; }
       .dct-shell-edge { position:absolute; top:0; bottom:0; width:5px; opacity:.72; background:linear-gradient(180deg, color-mix(in srgb, var(--dct-route) 34%, var(--dsw-alias-bg-layer-2)) 0%, color-mix(in srgb, var(--dct-route) 15%, var(--dsw-alias-bg-layer-2)) 48%, color-mix(in srgb, var(--dct-route) 28%, var(--dsw-alias-bg-layer-2)) 100%), repeating-linear-gradient(180deg, transparent 0 33px, color-mix(in srgb, var(--dsw-alias-bg-base) 62%, transparent) 33px 34px); background-size:auto, 100% 100%; }
@@ -341,13 +353,30 @@ window.__ModuleLoader__.load({
       .dct-folio { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
       .dct-folio .dct-rail { position:absolute; top:0; bottom:0; overflow:hidden; visibility:visible; }
       .dct-folio[data-compact="1"] .dct-rail { visibility:hidden; opacity:0; }
-      .dct-folio .dct-rail-left { left:44px; right:calc(50% + var(--dsh-chat-end-inset, 0px) / 2 + var(--dsh-chat-content-width, 760px) / 2 + 26px); top:50%; bottom:auto; transform:translateY(-50%); display:flex; align-items:center; justify-content:center; overflow:visible; }
+      .dct-folio .dct-rail-left { left:44px; right:calc(50% + var(--dsh-chat-end-inset, 0px) / 2 + var(--dsh-chat-content-width, 760px) / 2 + 26px); top:0; bottom:0; transform:none; display:flex; align-items:center; justify-content:center; overflow:visible; }
       .dct-folio .dct-rail-right { right:12px; left:calc(50% - var(--dsh-chat-end-inset, 0px) / 2 + var(--dsh-chat-content-width, 760px) / 2 + 26px); display:flex; align-items:center; justify-content:center; }
       .dct-rail-right::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg, color-mix(in srgb, var(--dsw-alias-bg-base) 78%, transparent) 0%, transparent 24%), linear-gradient(180deg, color-mix(in srgb, var(--dsw-alias-bg-base) 46%, transparent) 0%, color-mix(in srgb, var(--dsw-alias-bg-base) 10%, transparent) 24%, color-mix(in srgb, var(--dsw-alias-bg-base) 10%, transparent) 76%, color-mix(in srgb, var(--dsw-alias-bg-base) 52%, transparent) 100%); }
       .dct-rail-bg { position:absolute; inset:0; z-index:0; width:100%; height:100%; object-fit:cover; object-position:center; opacity:var(--dct-bg-opacity, .46); -webkit-mask-image:radial-gradient(ellipse 92% 82% at 55% 50%, #000 32%, transparent 86%); mask-image:radial-gradient(ellipse 92% 82% at 55% 50%, #000 32%, transparent 86%); -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }
       .dct-rail-left .dct-rail-bg { opacity:calc(var(--dct-bg-opacity, .46) * .46); }
       .dct-rail-no { position:absolute; right:10px; bottom:20px; z-index:0; font-family:var(--dct-font-display); font-size:clamp(42px, 4.4vw, 68px); font-weight:600; line-height:1; letter-spacing:-.04em; color:var(--dsw-alias-brand-primary); opacity:.085; }
-      .dct-rail-glyph { position:absolute; left:50%; top:-64px; z-index:0; transform:translateX(-50%); font-family:var(--dct-font-display); font-size:58px; font-weight:600; line-height:1; color:var(--dsw-alias-brand-primary); opacity:.11; pointer-events:none; }
+      .dct-rail-glyph { position:absolute; left:50%; top:calc(50% - 178px); z-index:0; transform:translateX(-50%); font-family:var(--dct-font-display); font-size:58px; font-weight:600; line-height:1; color:var(--dsw-alias-brand-primary); opacity:.11; pointer-events:none; }
+      .dct-garden { position:absolute; left:0; width:100%; z-index:1; pointer-events:none; }
+      .dct-garden-top { top:0; height:min(24vh, 178px); }
+      .dct-garden-bottom { bottom:0; height:min(21vh, 150px); }
+      .dct-rail-right .dct-garden-bottom { width:82%; }
+      .dct-garden-svg { display:block; width:100%; height:100%; overflow:visible; }
+      .dct-sway { transform-box:fill-box; transform-origin:50% 100%; animation:dct-sway 7.5s ease-in-out infinite alternate; }
+      .dct-light { transform-box:fill-box; transform-origin:center; animation:dct-twinkle 4.1s ease-in-out infinite alternate; }
+      .dct-paper-scrap { position:absolute; z-index:2; display:flex; align-items:center; justify-content:center; padding:4px 7px 3px; max-width:76px; color:var(--dsw-alias-label-primary); font-family:"DCT Shiori Brush","DCT Shiori Display","Noto Serif SC",serif; font-size:16px; line-height:1.05; letter-spacing:.02em; white-space:nowrap; background:linear-gradient(135deg, var(--dsw-alias-bg-layer-2) 0%, color-mix(in srgb, var(--dsw-alias-bg-layer-2) 82%, var(--dct-route)) 100%); border:1px solid color-mix(in srgb, var(--dct-route) 26%, var(--dsw-alias-border-l2)); box-shadow:0 3px 6px -5px rgba(30,20,35,.42); clip-path:polygon(0 7%, 94% 0, 100% 16%, 97% 82%, 100% 100%, 5% 96%, 0 82%, 2% 20%); transform:rotate(var(--dct-rot, -4deg)); transform-origin:50% -4px; animation:dct-scrap-sway 6.8s ease-in-out infinite alternate; }
+      .dct-paper-scrap::before { content:""; position:absolute; top:-4px; left:50%; width:22px; height:7px; transform:translateX(-50%) rotate(2deg); background:color-mix(in srgb, var(--dct-route) 32%, var(--dsw-alias-bg-layer-2)); opacity:.8; }
+      .dct-scrap-left-top { left:2px; top:11%; --dct-rot:-5deg; }
+      .dct-scrap-right-top { right:4px; top:17%; --dct-rot:4deg; }
+      .dct-scrap-right-bottom { right:8px; bottom:15%; --dct-rot:-3deg; }
+      @keyframes dct-sway { from { rotate:-2.2deg; } to { rotate:2.2deg; } }
+      @keyframes dct-twinkle { from { opacity:.5; scale:.94; } to { opacity:1; scale:1.06; } }
+      @keyframes dct-scrap-sway { from { rotate:-1.5deg; } to { rotate:1.5deg; } }
+      .dct-folio[data-paused="1"] .dct-sway, .dct-folio[data-paused="1"] .dct-light, .dct-folio[data-paused="1"] .dct-paper-scrap { animation-play-state:paused; }
+      @media (prefers-reduced-motion: reduce) { .dct-sway, .dct-light, .dct-paper-scrap { animation:none; } }
       .dct-rail-emblem-watermark { position:absolute; right:-30px; bottom:11%; z-index:0; width:168px; height:168px; transform:rotate(-8deg); color:var(--dsw-alias-brand-primary); opacity:.16; pointer-events:none; }
       .dct-rail-particles { position:absolute; inset:0; z-index:1; overflow:hidden; }
       .dct-ribbon { position:relative; z-index:1; isolation:isolate; display:flex; flex-direction:column; align-items:center; gap:5px; width:80px; max-width:100%; box-sizing:border-box; padding:15px 6px 29px 7px; color:var(--dsw-alias-label-primary); }
@@ -383,7 +412,9 @@ window.__ModuleLoader__.load({
       .dct-tanzaku-slip { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; gap:2px; box-sizing:border-box; width:100%; max-width:100%; margin-top:7px; padding:4px 8px 3px; border-top:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 30%, transparent); border-bottom:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 30%, transparent); background:color-mix(in srgb, var(--dsw-alias-bg-layer-2) 76%, transparent); color:var(--dsw-alias-label-secondary); font-family:var(--dct-font-display); transform:rotate(-1.2deg); }
       .dct-slip-name { font-size:8px; font-weight:600; letter-spacing:.1em; line-height:1.3; text-transform:uppercase; white-space:nowrap; }
       .dct-slip-route { font-size:6.8px; letter-spacing:.14em; line-height:1.3; text-transform:uppercase; opacity:.74; white-space:nowrap; }
-      .dct-sidebar-bookmark { display:inline-flex; align-items:center; justify-content:center; gap:6px; width:32px; height:32px; padding:0; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 45%, var(--dsw-alias-border-l2)); border-radius:50%; background:var(--dsw-alias-bg-layer-1); color:var(--dct-route); font:inherit; cursor:pointer; }
+      .dct-sidebar-bookmark { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:6px; width:32px; height:32px; padding:0; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 45%, var(--dsw-alias-border-l2)); border-radius:50%; background:var(--dsw-alias-bg-layer-1); color:var(--dct-route); font:inherit; cursor:pointer; overflow:visible; }
+      .dct-sidebar-bookmark::before { content:""; position:absolute; right:-5px; top:-5px; width:11px; height:6px; border-radius:100% 0 100% 0; background:var(--dct-route); opacity:.58; transform:rotate(-30deg); pointer-events:none; }
+      .dct-sidebar-bookmark::after { content:""; position:absolute; left:-4px; bottom:-4px; width:8px; height:5px; border-radius:100% 0 100% 0; background:var(--dct-route); opacity:.42; transform:rotate(35deg); pointer-events:none; }
       .dct-sidebar-bookmark.is-wide { width:auto; padding:0 9px 0 6px; border-radius:2px 12px 12px 2px; border-left:3px solid var(--dct-route); }
       .dct-sidebar-bookmark:hover { border-color:var(--dsw-alias-brand-primary); background:var(--dsw-alias-card-fill-hover); }
       .dct-sidebar-bookmark:focus-visible, .dct-compact-bookmark:focus-visible { outline:2px solid var(--dsw-alias-state-business-primary); outline-offset:2px; }
@@ -492,6 +523,168 @@ window.__ModuleLoader__.load({
         h('circle', { cx: 21, cy: 28, r: 8, fill: '#f2a9bd', opacity: .8, stroke: 'none' }),
         h('circle', { cx: 32, cy: 32, r: 4.5, fill: '#f4d574', stroke: 'none' }),
         h('path', { d: 'M12 16c3-4 7-3 6 1M50 48c4-2 7 1 4 4', opacity: .6 }));
+    }
+
+    function gardenStarD(cx, cy, radius, inner = .44) {
+      const pts = [];
+      for (let i = 0; i < 10; i++) {
+        const angle = -Math.PI / 2 + i * Math.PI / 5;
+        const rr = i % 2 ? radius * inner : radius;
+        pts.push((cx + Math.cos(angle) * rr).toFixed(1) + ',' + (cy + Math.sin(angle) * rr).toFixed(1));
+      }
+      return 'M' + pts.join('L') + 'Z';
+    }
+    function gardenFlower(cx, cy, radius, petal, centerColor, delay = '0s', duration = '8.5s') {
+      const petals = [];
+      for (let i = 0; i < 5; i++) {
+        const a = -Math.PI / 2 + i * 2 * Math.PI / 5;
+        petals.push(h('circle', {
+          key: i, cx: +(cx + Math.cos(a) * radius * .58).toFixed(1), cy: +(cy + Math.sin(a) * radius * .58).toFixed(1),
+          r: +(radius * .48).toFixed(1), fill: petal, opacity: .9,
+        }));
+      }
+      return h('g', { className: 'dct-sway', style: { animationDelay: delay, animationDuration: duration } },
+        ...petals, h('circle', { cx, cy, r: +(radius * .24).toFixed(1), fill: centerColor, opacity: .96 }));
+    }
+    function gardenLeaf(cx, cy, rx, ry, rot, fill, delay = '0s', duration = '9.5s') {
+      return h('g', { transform: `rotate(${rot} ${cx} ${cy})` },
+        h('ellipse', { cx, cy, rx, ry, fill, opacity: .8, className: 'dct-sway', style: { animationDelay: delay, animationDuration: duration } }));
+    }
+    function gardenLight(cx, cy, radius, color, delay = '0s', duration = '4.2s') {
+      return h('g', null,
+        h('circle', { cx, cy, r: radius * 2.1, fill: color, opacity: .17, className: 'dct-light', style: { animationDelay: delay, animationDuration: duration } }),
+        h('circle', { cx, cy, r: radius, fill: color, opacity: .92, className: 'dct-light', style: { animationDelay: delay, animationDuration: duration } }),
+        h('circle', { cx: cx - radius * .3, cy: cy - radius * .32, r: radius * .3, fill: '#ffffff', opacity: .55 }));
+    }
+
+    function GardenTop(props) {
+      const id = props.id;
+      const g = gardens[id] || gardens.nagisa;
+      const ch = [];
+      if (id === 'nagisa') {
+        ch.push(h('g', { key: 'vine' },
+          h('path', { d: 'M18 0C26 28 38 48 30 88', fill: 'none', stroke: g.leaf, strokeWidth: 1.5, opacity: .7 }),
+          gardenLeaf(27, 24, 10, 4.4, -28, g.leaf, '-1s'), gardenLeaf(37, 44, 9, 4, 24, g.leaf2, '-2s'),
+          gardenLeaf(28, 65, 9, 4, -35, g.leaf, '-3s'), gardenLeaf(36, 80, 8, 3.6, 30, g.leaf2, '-4s'),
+          gardenFlower(22, 44, 8, g.bloom2, g.center, '-2s'), gardenFlower(38, 70, 11, g.bloom, g.center, '-3s'),
+          gardenFlower(20, 86, 7, g.bloom2, g.center, '-4s')));
+        ch.push(h('g', { key: 'dango-string' },
+          h('path', { d: 'M86 0C86 24 89 40 87 58', stroke: g.leaf2, strokeWidth: 1, fill: 'none', opacity: .55 }),
+          h('circle', { cx: 87, cy: 37, r: 7, fill: g.lights[0], opacity: .93, className: 'dct-light' }),
+          h('circle', { cx: 87, cy: 51, r: 7, fill: g.lights[1], opacity: .93, className: 'dct-light', style: { animationDelay: '-1.2s' } }),
+          h('circle', { cx: 87, cy: 65, r: 7, fill: g.lights[2], opacity: .93, className: 'dct-light', style: { animationDelay: '-2.4s' } }),
+          h('circle', { cx: 84, cy: 36, r: .9, fill: '#6f6870' }), h('circle', { cx: 90, cy: 36, r: .9, fill: '#6f6870' }),
+          h('circle', { cx: 84, cy: 50, r: .9, fill: '#6f6870' }), h('circle', { cx: 90, cy: 50, r: .9, fill: '#6f6870' }),
+          h('circle', { cx: 84, cy: 64, r: .9, fill: '#6f6870' }), h('circle', { cx: 90, cy: 64, r: .9, fill: '#6f6870' })));
+        ch.push(h('g', { key: 'side-lights' },
+          h('path', { d: 'M111 0L111 52', stroke: g.leaf2, strokeWidth: .9, opacity: .5 }),
+          gardenLight(111, 58, 4, g.lights[0], '-.5s'), gardenLight(111, 76, 4.4, g.lights[2], '-2s'), gardenLight(111, 94, 3.6, g.lights[1], '-3s')));
+      } else if (id === 'kyou') {
+        const cluster = (x, y, key) => h('g', { key },
+          h('path', { d: `M${x} 0C${x - 6} 24 ${x + 5} 42 ${x} ${y}`, stroke: g.leaf, strokeWidth: 1.4, fill: 'none', opacity: .65 }),
+          gardenLeaf(x - 9, 22, 9, 3.8, -35, g.leaf, '-1s'), gardenLeaf(x + 9, 38, 9, 3.8, 40, g.leaf2, '-2s'),
+          ...Array.from({ length: 8 }, (_, i) => h('ellipse', {
+            key: i, cx: x + (i % 2 ? 3 : -3), cy: 36 + i * 9, rx: 7.4 - i * .48, ry: 4.7,
+            fill: i % 2 ? g.bloom2 : g.bloom, opacity: .85, className: 'dct-sway',
+            style: { animationDelay: `-${(i * .45).toFixed(1)}s`, animationDuration: '9.8s' },
+          })));
+        ch.push(cluster(30, 72, 'wisteria-1'), cluster(74, 58, 'wisteria-2'));
+        ch.push(h('g', { key: 'rain-lights' },
+          h('path', { d: 'M98 0L98 44M110 0L110 66', stroke: g.leaf2, strokeWidth: .9, opacity: .5 }),
+          gardenLight(98, 49, 3.8, g.lights[0], '-.6s'), gardenLight(98, 66, 3.4, g.lights[1], '-2s'),
+          gardenLight(110, 71, 4.2, g.lights[0], '-1.3s'), gardenLight(110, 91, 3.5, g.lights[1], '-3s')));
+      } else if (id === 'ryou') {
+        ch.push(h('g', { key: 'star-branch' },
+          h('path', { d: 'M105 0C95 20 85 48 61 70', fill: 'none', stroke: g.leaf, strokeWidth: 1.4, opacity: .68 }),
+          gardenLeaf(92, 24, 9, 3.7, -42, g.leaf2, '-1s'), gardenLeaf(74, 46, 9, 3.7, -15, g.leaf, '-2s'),
+          gardenFlower(85, 32, 7, g.bloom2, g.center, '-1.5s'), gardenFlower(60, 60, 9.5, g.bloom, g.center, '-3s'),
+          gardenFlower(36, 76, 8, g.bloom2, g.center, '-2s'), gardenFlower(24, 42, 7, g.bloom, g.center, '-4s'),
+          h('path', { d: gardenStarD(49, 34, 10, .28), fill: g.lights[1], opacity: .84, className: 'dct-light', style: { animationDuration: '5.2s' } }),
+          h('path', { d: gardenStarD(20, 58, 6, .3), fill: g.lights[0], opacity: .8, className: 'dct-light', style: { animationDelay: '-1.6s' } }),
+          h('path', { d: gardenStarD(100, 60, 7, .3), fill: g.lights[1], opacity: .8, className: 'dct-light', style: { animationDelay: '-2.6s' } }),
+          gardenLight(108, 82, 4, g.lights[0], '-1s'), gardenLight(96, 96, 3.3, g.lights[1], '-2.5s')));
+      } else if (id === 'tomoyo') {
+        ch.push(h('g', { key: 'snow-branch' },
+          h('path', { d: 'M22 0C32 22 34 45 24 78', fill: 'none', stroke: g.leaf, strokeWidth: 1.6, opacity: .65 }),
+          h('path', { d: 'M31 28C47 26 58 39 62 52', fill: 'none', stroke: g.leaf, strokeWidth: 1.2, opacity: .55 }),
+          gardenLeaf(30, 23, 9, 3.6, -30, g.leaf2, '-1s'), gardenLeaf(45, 38, 9, 3.6, -8, g.leaf2, '-2s'),
+          h('ellipse', { cx: 28, cy: 17, rx: 12, ry: 4.5, fill: g.bloom, opacity: .9, transform: 'rotate(-25 28 17)' }),
+          h('ellipse', { cx: 39, cy: 34, rx: 11, ry: 4.2, fill: g.bloom, opacity: .9, transform: 'rotate(-18 39 34)' }),
+          h('ellipse', { cx: 60, cy: 50, rx: 9, ry: 3.6, fill: g.bloom2, opacity: .9, transform: 'rotate(-12 60 50)' }),
+          gardenFlower(25, 64, 7, g.bloom, g.center, '-2s'), gardenFlower(52, 74, 8, g.bloom2, g.center, '-3s'),
+          h('g', { className: 'dct-light', style: { animationDuration: '5.6s' } },
+            h('path', { d: 'M84 28v18M75 37h18M78 31l12 12M90 31l-12 12', stroke: g.bloom2, strokeWidth: 1.1, opacity: .8, fill: 'none' })),
+          h('g', { className: 'dct-light', style: { animationDelay: '-2s', animationDuration: '5s' } },
+            h('path', { d: 'M104 54v14M97 61h14M99 56l10 10M109 56l-10 10', stroke: g.bloom2, strokeWidth: 1, opacity: .75, fill: 'none' }))));
+        ch.push(h('g', { key: 'ice-lights' },
+          h('path', { d: 'M52 0L52 30M106 0L106 36', stroke: g.leaf2, strokeWidth: .9, opacity: .5 }),
+          gardenLight(52, 36, 4.2, g.lights[0], '-.8s'), gardenLight(52, 54, 3.4, g.lights[1], '-2s'),
+          gardenLight(106, 42, 3.8, g.lights[1], '-1.5s'), gardenLight(106, 60, 3.4, g.lights[0], '-3s')));
+      } else if (id === 'fuko') {
+        ch.push(h('g', { key: 'starfish-charms' },
+          h('path', { d: 'M24 0L24 32M56 0L56 24M90 0L90 42', stroke: g.leaf, strokeWidth: .9, opacity: .55 }),
+          h('path', { d: gardenStarD(24, 43, 11, .5), fill: g.center, opacity: .86, className: 'dct-sway', style: { animationDelay: '-1s', animationDuration: '8s' } }),
+          h('path', { d: gardenStarD(56, 35, 8, .5), fill: g.bloom, opacity: .88, className: 'dct-sway', style: { animationDelay: '-2.5s', animationDuration: '9s' } }),
+          h('path', { d: gardenStarD(90, 54, 9.5, .5), fill: g.center, opacity: .86, className: 'dct-sway', style: { animationDelay: '-.5s', animationDuration: '8.6s' } }),
+          gardenLight(40, 64, 4.4, g.lights[1], '-1s'), gardenLight(70, 78, 4, g.lights[0], '-2s'), gardenLight(108, 80, 4.6, g.lights[2], '-3s'),
+          gardenLeaf(14, 62, 9, 3.8, -30, g.leaf, '-1s'), gardenLeaf(106, 30, 8, 3.4, 28, g.leaf2, '-2s'),
+          gardenFlower(28, 84, 8, g.bloom2, g.center, '-2s'), gardenFlower(104, 30, 6, g.bloom, g.center, '-3s')));
+      } else {
+        ch.push(h('g', { key: 'sakura-branch' },
+          h('path', { d: 'M104 0C92 22 82 44 58 62', fill: 'none', stroke: g.leaf, strokeWidth: 1.5, opacity: .66 }),
+          h('path', { d: 'M92 20C74 26 60 38 44 38', fill: 'none', stroke: g.leaf, strokeWidth: 1.2, opacity: .55 }),
+          gardenLeaf(96, 26, 9, 3.5, -38, g.leaf2, '-1s'), gardenLeaf(66, 44, 9, 3.4, -6, g.leaf, '-2s'),
+          gardenLeaf(46, 34, 8, 3.2, 8, g.leaf2, '-3s'),
+          gardenFlower(84, 34, 13, g.bloom, g.center, '-1s'), gardenFlower(63, 50, 11, g.bloom2, g.center, '-2s'),
+          gardenFlower(100, 55, 9, g.bloom, g.center, '-3s'), gardenFlower(44, 36, 9, g.bloom2, g.center, '-4s'),
+          gardenFlower(24, 66, 8, g.bloom, g.center, '-2s'), gardenFlower(108, 86, 8, g.bloom2, g.center, '-4s'),
+          h('path', { d: 'M72 64C62 56 52 60 42 68', fill: 'none', stroke: g.leaf, strokeWidth: 1, opacity: .45 })));
+        ch.push(h('g', { key: 'sakura-lights' },
+          h('path', { d: 'M108 0L108 28M28 0L28 22', stroke: g.leaf2, strokeWidth: .9, opacity: .5 }),
+          gardenLight(108, 35, 4.4, g.lights[0], '-1s'), gardenLight(108, 54, 3.6, g.lights[1], '-2.4s'), gardenLight(28, 29, 3.8, g.lights[1], '-1.7s')));
+      }
+      return h('div', { className: 'dct-garden dct-garden-top' },
+        h('svg', { viewBox: '0 0 120 170', preserveAspectRatio: 'xMidYMin meet', 'aria-hidden': true, focusable: false, className: 'dct-garden-svg' }, ...ch));
+    }
+
+    function GardenBottom(props) {
+      const id = props.id;
+      const g = gardens[id] || gardens.nagisa;
+      const blades = [[8, 54, -8, '-1s'], [19, 40, 5, '-3s'], [30, 52, -4, '-2s'], [44, 35, 8, '-4s'], [59, 46, -6, '-1.5s'], [74, 42, 5, '-3.5s'], [90, 52, 9, '-2.5s'], [106, 46, -7, '-.5s'], [115, 36, 4, '-4.5s']];
+      const flowers = [];
+      if (id === 'tomoyo') {
+        flowers.push([27, 84, 9, g.bloom, '-1s'], [66, 90, 8, g.bloom2, '-2s'], [100, 83, 7, g.bloom, '-3s']);
+      } else if (id === 'fuko') {
+        flowers.push([25, 88, 9, g.bloom, '-1s'], [90, 86, 8, g.bloom2, '-2.5s']);
+        flowers.push([54, 93, 7, g.center, '-2s']);
+      } else if (id === 'kyou') {
+        flowers.push([28, 86, 8, g.bloom, '-1s'], [70, 90, 9, g.bloom2, '-2s'], [104, 82, 7, g.bloom, '-3s']);
+      } else if (id === 'ryou') {
+        flowers.push([23, 88, 8, g.bloom, '-1s'], [49, 93, 7, g.bloom2, '-2s'], [88, 86, 9, g.bloom, '-3s']);
+      } else if (id === 'sakura') {
+        flowers.push([24, 88, 9, g.bloom, '-1s'], [62, 94, 8, g.bloom2, '-2s'], [98, 85, 7, g.bloom, '-3s']);
+      } else {
+        flowers.push([26, 88, 8, g.bloom, '-1s'], [74, 91, 9, g.bloom2, '-2.5s'], [103, 84, 7, g.bloom, '-3.5s']);
+      }
+      return h('div', { className: 'dct-garden dct-garden-bottom', style: { bottom: 0, height: 'min(21vh, 150px)' } },
+        h('svg', { viewBox: '0 0 120 110', preserveAspectRatio: 'xMidYMax meet', 'aria-hidden': true, focusable: false, className: 'dct-garden-svg' },
+          h('g', { key: 'grass' },
+            ...blades.map(([x, height, lean, delay], i) => h('path', {
+              key: i, d: `M${x} 112Q${x + lean * .4} ${112 - height * .5} ${x + lean} ${112 - height}`,
+              fill: 'none', stroke: i % 2 ? g.leaf2 : g.leaf, strokeWidth: 2.1, strokeLinecap: 'round', opacity: .72,
+              className: 'dct-sway', style: { animationDelay: delay, animationDuration: `${7 + (i % 3) * 1.2}s` },
+            })),
+            h('path', { d: 'M0 109C24 102 48 107 72 103C90 101 108 105 120 102V110H0Z', fill: g.leaf2, opacity: .28 })),
+          h('g', { key: 'flowers' }, ...flowers.map(([x, y, r, petal, delay], i) => h('g', { key: i }, gardenFlower(x, y, r, petal, g.center, delay, '9.2s')))),
+          id === 'fuko' ? h('g', { key: 'sea-stars' },
+            h('path', { d: gardenStarD(40, 96, 5, .5), fill: g.center, opacity: .8, className: 'dct-light' }),
+            h('path', { d: gardenStarD(110, 97, 4.5, .5), fill: g.bloom, opacity: .85, className: 'dct-light', style: { animationDelay: '-1.8s' } }),
+            h('circle', { cx: 78, cy: 18, r: 3.2, fill: g.lights[0], opacity: .75, className: 'dct-light', style: { animationDelay: '-1s' } }),
+            h('circle', { cx: 16, cy: 28, r: 2.4, fill: g.lights[1], opacity: .7, className: 'dct-light', style: { animationDelay: '-2s' } })) : null,
+          h('g', { key: 'ground-dots' },
+            h('circle', { cx: 15, cy: 101, r: 1.5, fill: g.bloom, opacity: .65, className: 'dct-light' }),
+            h('circle', { cx: 47, cy: 104, r: 1.2, fill: g.bloom2, opacity: .7, className: 'dct-light', style: { animationDelay: '-1s' } }),
+            h('circle', { cx: 83, cy: 99, r: 1.4, fill: g.center, opacity: .6, className: 'dct-light', style: { animationDelay: '-2s' } }))));
     }
 
     const defaultPreferences = { theme: 'nagisa', art: true, motion: true, rotate: false, interval: 30, rotateNextAt: 0 };
@@ -795,6 +988,7 @@ window.__ModuleLoader__.load({
       const kicker = tr('routeLabel') + ' ' + route.no;
       const activeLocale = ctxRef && ctxRef.locale && typeof ctxRef.locale.getLocale === 'function' ? ctxRef.locale.getLocale().active : 'zh';
       const vertical = /^(zh|ja|ko)/i.test(activeLocale || 'zh');
+      const garden = gardens[route.id] || gardens.nagisa;
       return h(React.Fragment, null,
         h('div', {
           ref: layerRef, className: 'dct-folio', 'aria-hidden': true, 'data-route': route.id,
@@ -809,6 +1003,8 @@ window.__ModuleLoader__.load({
         h('div', { className: 'dct-rail dct-rail-left' },
           showArt && h('img', { className: 'dct-rail-bg', src: route.backdrop, alt: '', loading: 'eager', decoding: 'async' }),
           h('span', { className: 'dct-rail-glyph', 'aria-hidden': true }, route.glyph),
+          showArt && h(GardenTop, { key: 'garden-top-left', id: route.id }),
+          showArt && h(GardenBottom, { key: 'garden-bottom-left', id: route.id }),
           h('div', { key: route.id, className: 'dct-ribbon' },
             h('span', { className: 'dct-wordmark' }, 'CLANNAD'),
             h('span', { className: 'dct-spine-kicker' }, kicker),
@@ -821,12 +1017,17 @@ window.__ModuleLoader__.load({
             h('span', { className: 'dct-seal', 'aria-hidden': true }, route.glyph),
             h('span', { className: 'dct-tassel', 'aria-hidden': true },
               h('span', { className: 'dct-tassel-cord' }),
-              h('span', { className: 'dct-tassel-tag' }, route.glyph)))),
+              h('span', { className: 'dct-tassel-tag' }, route.glyph))),
+          showArt && h('span', { key: 'scrap-left', className: 'dct-paper-scrap dct-scrap-left-top', 'aria-hidden': true }, garden.scraps[0])),
         h('div', { className: 'dct-rail dct-rail-right' },
           showArt && h('img', { className: 'dct-rail-bg', src: route.backdrop, alt: '', loading: 'eager', decoding: 'async' }),
-          showMotion && h('div', { className: 'dct-rail-particles' }, railParticles(route, 0, 6)),
+          showMotion && h('div', { className: 'dct-rail-particles' }, railParticles(route, 0, 8)),
           h('span', { key: route.id + '-no', className: 'dct-rail-no', 'aria-hidden': true }, route.no),
           showArt && h(Emblem, { className: 'dct-rail-emblem-watermark', kind: route.emblem }),
+          showArt && h(GardenTop, { key: 'garden-top-right', id: route.id }),
+          showArt && h(GardenBottom, { key: 'garden-bottom-right', id: route.id }),
+          showArt && h('span', { key: 'scrap-right-top', className: 'dct-paper-scrap dct-scrap-right-top', 'aria-hidden': true }, garden.scraps[1]),
+          showArt && h('span', { key: 'scrap-right-bottom', className: 'dct-paper-scrap dct-scrap-right-bottom', 'aria-hidden': true }, garden.scraps[2]),
           showArt
             ? h('div', { key: route.id + '-tanzaku', className: 'dct-tanzaku' },
                 h('img', { className: 'dct-tanzaku-art', src: route.plate, alt: '', loading: 'eager', decoding: 'async' }),
