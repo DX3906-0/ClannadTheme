@@ -359,7 +359,7 @@ window.__ModuleLoader__.load({
       .dct-rail-bg { position:absolute; inset:0; z-index:0; width:100%; height:100%; object-fit:cover; object-position:center; opacity:var(--dct-bg-opacity, .46); -webkit-mask-image:radial-gradient(ellipse 92% 82% at 55% 50%, #000 32%, transparent 86%); mask-image:radial-gradient(ellipse 92% 82% at 55% 50%, #000 32%, transparent 86%); -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }
       .dct-rail-left .dct-rail-bg { opacity:calc(var(--dct-bg-opacity, .46) * .46); }
       .dct-rail-no { position:absolute; right:10px; bottom:20px; z-index:0; font-family:var(--dct-font-display); font-size:clamp(42px, 4.4vw, 68px); font-weight:600; line-height:1; letter-spacing:-.04em; color:var(--dsw-alias-brand-primary); opacity:.085; }
-      .dct-rail-glyph { position:absolute; left:50%; top:calc(50% - 178px); z-index:0; transform:translateX(-50%); font-family:var(--dct-font-display); font-size:58px; font-weight:600; line-height:1; color:var(--dsw-alias-brand-primary); opacity:.11; pointer-events:none; }
+      .dct-rail-glyph { position:absolute; left:50%; top:5%; z-index:0; transform:translateX(-50%) rotate(-1.5deg); writing-mode:vertical-rl; text-orientation:upright; white-space:nowrap; font-family:"DCT Shiori Brush","DCT Shiori Display","Noto Serif SC",serif; font-size:clamp(20px, 1.8vw, 25px); font-weight:400; line-height:1.15; letter-spacing:.06em; color:var(--dsw-alias-brand-primary); opacity:.2; -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 9%, #000 72%, transparent 100%); mask-image:linear-gradient(180deg, transparent 0%, #000 9%, #000 72%, transparent 100%); pointer-events:none; text-shadow:0 0 18px color-mix(in srgb, var(--dsw-alias-bg-base) 72%, transparent); }
       .dct-garden { position:absolute; left:0; width:100%; z-index:1; pointer-events:none; }
       .dct-garden-top { top:0; height:min(24vh, 178px); }
       .dct-garden-bottom { bottom:0; height:min(21vh, 150px); }
@@ -369,9 +369,12 @@ window.__ModuleLoader__.load({
       .dct-light { transform-box:fill-box; transform-origin:center; animation:dct-twinkle 4.1s ease-in-out infinite alternate; }
       .dct-paper-scrap { position:absolute; z-index:2; display:flex; align-items:center; justify-content:center; padding:4px 7px 3px; max-width:76px; color:var(--dsw-alias-label-primary); font-family:"DCT Shiori Brush","DCT Shiori Display","Noto Serif SC",serif; font-size:16px; line-height:1.05; letter-spacing:.02em; white-space:nowrap; background:linear-gradient(135deg, var(--dsw-alias-bg-layer-2) 0%, color-mix(in srgb, var(--dsw-alias-bg-layer-2) 82%, var(--dct-route)) 100%); border:1px solid color-mix(in srgb, var(--dct-route) 26%, var(--dsw-alias-border-l2)); box-shadow:0 3px 6px -5px rgba(30,20,35,.42); clip-path:polygon(0 7%, 94% 0, 100% 16%, 97% 82%, 100% 100%, 5% 96%, 0 82%, 2% 20%); transform:rotate(var(--dct-rot, -4deg)); transform-origin:50% -4px; animation:dct-scrap-sway 6.8s ease-in-out infinite alternate; }
       .dct-paper-scrap::before { content:""; position:absolute; top:-4px; left:50%; width:22px; height:7px; transform:translateX(-50%) rotate(2deg); background:color-mix(in srgb, var(--dct-route) 32%, var(--dsw-alias-bg-layer-2)); opacity:.8; }
-      .dct-scrap-left-top { left:2px; top:11%; --dct-rot:-5deg; }
-      .dct-scrap-right-top { right:4px; top:17%; --dct-rot:4deg; }
-      .dct-scrap-right-bottom { right:8px; bottom:15%; --dct-rot:-3deg; }
+      .dct-scrap-left-top { display:block; left:2px; top:13%; padding:11px 5px 7px; writing-mode:vertical-rl; text-orientation:upright; font-size:15px; line-height:1.1; letter-spacing:.05em; --dct-rot:-4deg; clip-path:polygon(0 3%, 92% 0, 100% 7%, 97% 94%, 4% 100%, 0 91%, 3% 48%); }
+      .dct-scrap-left-top::before { width:15px; height:8px; top:-4px; transform:translateX(-50%) rotate(-4deg); }
+      .dct-scrap-right-top { right:2px; top:18%; padding:5px 9px 4px; font-size:17px; --dct-rot:5deg; background:linear-gradient(120deg, color-mix(in srgb, var(--dsw-alias-bg-layer-2) 82%, var(--dct-route)), var(--dsw-alias-bg-layer-2)); clip-path:polygon(3% 6%, 97% 0, 100% 51%, 95% 96%, 4% 100%, 0 63%); }
+      .dct-scrap-right-top::before { width:17px; height:6px; transform:translateX(-50%) rotate(3deg); }
+      .dct-scrap-right-bottom { right:6px; bottom:16%; padding:4px 7px 3px; font-size:13px; --dct-rot:-3deg; background:color-mix(in srgb, var(--dsw-alias-bg-layer-2) 90%, var(--dct-route)); }
+      .dct-scrap-right-bottom::before { width:15px; height:6px; }
       @keyframes dct-sway { from { rotate:-2.2deg; } to { rotate:2.2deg; } }
       @keyframes dct-twinkle { from { opacity:.5; scale:.94; } to { opacity:1; scale:1.06; } }
       @keyframes dct-scrap-sway { from { rotate:-1.5deg; } to { rotate:1.5deg; } }
@@ -554,12 +557,24 @@ window.__ModuleLoader__.load({
       return h('g', null,
         h('circle', { cx, cy, r: radius * 2.1, fill: color, opacity: .17, className: 'dct-light', style: { animationDelay: delay, animationDuration: duration } }),
         h('circle', { cx, cy, r: radius, fill: color, opacity: .92, className: 'dct-light', style: { animationDelay: delay, animationDuration: duration } }),
+        h('circle', { cx, cy, r: radius + .55, fill: 'none', stroke: color, strokeWidth: .55, opacity: .48 }),
         h('circle', { cx: cx - radius * .3, cy: cy - radius * .32, r: radius * .3, fill: '#ffffff', opacity: .55 }));
+    }
+    function gardenDangoBall(cx, cy, radius, fill, rim, delay) {
+      return h('g', { className: 'dct-sway', style: { animationDelay: delay, animationDuration: '8.8s' } },
+        h('ellipse', { cx: cx + .8, cy: cy + 1.2, rx: radius, ry: radius * .98, fill: '#5a3340', opacity: .13 }),
+        h('ellipse', { cx, cy, rx: radius, ry: radius * .96, fill }),
+        h('ellipse', { cx, cy, rx: radius, ry: radius * .96, fill: 'none', stroke: rim, strokeWidth: .7, opacity: .55 }),
+        h('ellipse', { cx: cx - radius * .38, cy: cy - radius * .42, rx: radius * .25, ry: radius * .14, fill: '#ffffff', opacity: .62, transform: `rotate(-28 ${cx - radius * .38} ${cy - radius * .42})` }),
+        h('circle', { cx: cx - 2.8, cy: cy - .6, r: .65, fill: '#6f5862', opacity: .76 }),
+        h('circle', { cx: cx + 2.8, cy: cy - .6, r: .65, fill: '#6f5862', opacity: .76 }),
+        h('path', { d: `M${cx - 1.7} ${cy + 2}Q${cx} ${cy + 3.3} ${cx + 1.7} ${cy + 2}`, fill: 'none', stroke: '#6f5862', strokeWidth: .65, strokeLinecap: 'round', opacity: .62 }));
     }
 
     function GardenTop(props) {
       const id = props.id;
       const g = gardens[id] || gardens.nagisa;
+      const uid = 'dct-dango-' + (props.place || 'left');
       const ch = [];
       if (id === 'nagisa') {
         ch.push(h('g', { key: 'vine' },
@@ -568,14 +583,24 @@ window.__ModuleLoader__.load({
           gardenLeaf(28, 65, 9, 4, -35, g.leaf, '-3s'), gardenLeaf(36, 80, 8, 3.6, 30, g.leaf2, '-4s'),
           gardenFlower(22, 44, 8, g.bloom2, g.center, '-2s'), gardenFlower(38, 70, 11, g.bloom, g.center, '-3s'),
           gardenFlower(20, 86, 7, g.bloom2, g.center, '-4s')));
-        ch.push(h('g', { key: 'dango-string' },
-          h('path', { d: 'M86 0C86 24 89 40 87 58', stroke: g.leaf2, strokeWidth: 1, fill: 'none', opacity: .55 }),
-          h('circle', { cx: 87, cy: 37, r: 7, fill: g.lights[0], opacity: .93, className: 'dct-light' }),
-          h('circle', { cx: 87, cy: 51, r: 7, fill: g.lights[1], opacity: .93, className: 'dct-light', style: { animationDelay: '-1.2s' } }),
-          h('circle', { cx: 87, cy: 65, r: 7, fill: g.lights[2], opacity: .93, className: 'dct-light', style: { animationDelay: '-2.4s' } }),
-          h('circle', { cx: 84, cy: 36, r: .9, fill: '#6f6870' }), h('circle', { cx: 90, cy: 36, r: .9, fill: '#6f6870' }),
-          h('circle', { cx: 84, cy: 50, r: .9, fill: '#6f6870' }), h('circle', { cx: 90, cy: 50, r: .9, fill: '#6f6870' }),
-          h('circle', { cx: 84, cy: 64, r: .9, fill: '#6f6870' }), h('circle', { cx: 90, cy: 64, r: .9, fill: '#6f6870' })));
+        ch.push(h('g', { key: 'dango-lantern' },
+          h('defs', null,
+            h('radialGradient', { id: uid + '-p', cx: '32%', cy: '25%', r: '82%' },
+              h('stop', { offset: '0%', stopColor: '#fff5f6' }), h('stop', { offset: '48%', stopColor: '#f5b5c6' }), h('stop', { offset: '100%', stopColor: '#d97993' })),
+            h('radialGradient', { id: uid + '-c', cx: '32%', cy: '25%', r: '82%' },
+              h('stop', { offset: '0%', stopColor: '#fffaf2' }), h('stop', { offset: '50%', stopColor: '#f7efe0' }), h('stop', { offset: '100%', stopColor: '#dbc8b0' })),
+            h('radialGradient', { id: uid + '-g', cx: '32%', cy: '25%', r: '82%' },
+              h('stop', { offset: '0%', stopColor: '#f3f8eb' }), h('stop', { offset: '50%', stopColor: '#b9d7a4' }), h('stop', { offset: '100%', stopColor: '#83ad80' }))),
+          h('path', { d: 'M86 0C86 14 86 20 86 27', stroke: '#b98f80', strokeWidth: 1.1, fill: 'none', opacity: .8 }),
+          h('circle', { cx: 86, cy: 28.5, r: 2.2, fill: 'none', stroke: '#b98f80', strokeWidth: 1 }),
+          h('ellipse', { cx: 88, cy: 67, rx: 14, ry: 37, fill: '#5a3340', opacity: .085 }),
+          h('path', { d: 'M86 28L86 108', stroke: '#c79a70', strokeWidth: 1.4 }),
+          h('path', { d: 'M83.5 107L86 115L88.5 107Z', fill: '#b98a63', opacity: .8 }),
+          gardenDangoBall(86, 43, 10.8, `url(#${uid}-p)`, '#c56e88', '-1s'),
+          gardenDangoBall(86, 62, 11.2, `url(#${uid}-c)`, '#c6ad8b', '-2s'),
+          gardenDangoBall(86, 81, 10.6, `url(#${uid}-g)`, '#6f936d', '-3s'),
+          h('path', { d: 'M95 35C103 30 111 32 115 39C107 40 101 40 95 35Z', fill: g.leaf, opacity: .82 }),
+          h('path', { d: 'M94 37C98 44 97 50 93 54', stroke: g.leaf, strokeWidth: 1, fill: 'none', opacity: .65 })));
         ch.push(h('g', { key: 'side-lights' },
           h('path', { d: 'M111 0L111 52', stroke: g.leaf2, strokeWidth: .9, opacity: .5 }),
           gardenLight(111, 58, 4, g.lights[0], '-.5s'), gardenLight(111, 76, 4.4, g.lights[2], '-2s'), gardenLight(111, 94, 3.6, g.lights[1], '-3s')));
@@ -1002,8 +1027,8 @@ window.__ModuleLoader__.load({
         },
         h('div', { className: 'dct-rail dct-rail-left' },
           showArt && h('img', { className: 'dct-rail-bg', src: route.backdrop, alt: '', loading: 'eager', decoding: 'async' }),
-          h('span', { className: 'dct-rail-glyph', 'aria-hidden': true }, route.glyph),
-          showArt && h(GardenTop, { key: 'garden-top-left', id: route.id }),
+          h('span', { className: 'dct-rail-glyph', 'aria-hidden': true }, tr(route.tagKey)),
+          showArt && h(GardenTop, { key: 'garden-top-left', id: route.id, place: 'left' }),
           showArt && h(GardenBottom, { key: 'garden-bottom-left', id: route.id }),
           h('div', { key: route.id, className: 'dct-ribbon' },
             h('span', { className: 'dct-wordmark' }, 'CLANNAD'),
@@ -1024,7 +1049,7 @@ window.__ModuleLoader__.load({
           showMotion && h('div', { className: 'dct-rail-particles' }, railParticles(route, 0, 8)),
           h('span', { key: route.id + '-no', className: 'dct-rail-no', 'aria-hidden': true }, route.no),
           showArt && h(Emblem, { className: 'dct-rail-emblem-watermark', kind: route.emblem }),
-          showArt && h(GardenTop, { key: 'garden-top-right', id: route.id }),
+          showArt && h(GardenTop, { key: 'garden-top-right', id: route.id, place: 'right' }),
           showArt && h(GardenBottom, { key: 'garden-bottom-right', id: route.id }),
           showArt && h('span', { key: 'scrap-right-top', className: 'dct-paper-scrap dct-scrap-right-top', 'aria-hidden': true }, garden.scraps[1]),
           showArt && h('span', { key: 'scrap-right-bottom', className: 'dct-paper-scrap dct-scrap-right-bottom', 'aria-hidden': true }, garden.scraps[2]),
