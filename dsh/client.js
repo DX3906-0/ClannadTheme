@@ -280,6 +280,32 @@ window.__ModuleLoader__.load({
       .dct-index-wordmark { font-family:var(--dct-font-display); font-size:11px; font-weight:600; letter-spacing:.15em; color:var(--dsw-alias-brand-primary); }
       .dct-index-sub { font-family:var(--dct-font-display); font-size:10px; letter-spacing:.08em; color:var(--dsw-alias-label-tertiary); }
       .dct-index-head::after { content:""; flex:1; height:1px; background:linear-gradient(90deg, var(--dsw-alias-border-l2), transparent); }
+      .dct-index-stamps { display:flex; align-items:center; gap:5px; margin:-2px 0 1px; }
+      .dct-index-stamp { display:block; width:19px; height:19px; flex:none; color:var(--dsw-alias-label-tertiary); opacity:.46; }
+      .dct-index-stamp.is-on { color:var(--dsw-alias-brand-primary); opacity:1; }
+      .dct-header-seal { display:inline-flex; align-items:center; justify-content:center; flex:none; width:30px; height:30px; margin-right:5px; padding:0; border:1px solid color-mix(in srgb, var(--dct-route) 42%, var(--dsw-alias-border-l2)); border-radius:50%; background:radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--dsw-alias-bg-layer-2) 96%, var(--dct-route)), var(--dsw-alias-bg-layer-1)); color:var(--dct-route); cursor:pointer; box-shadow:inset 0 0 0 2px color-mix(in srgb, var(--dct-route) 9%, transparent); }
+      .dct-header-seal:hover { border-color:var(--dct-route); background:var(--dsw-alias-card-fill-hover); }
+      .dct-header-seal:focus-visible { outline:2px solid var(--dsw-alias-state-business-primary); outline-offset:2px; }
+      .dct-header-seal svg { display:block; width:19px; height:19px; }
+      .dct-hero-mark { display:inline-flex; align-items:center; justify-content:center; flex:none; border:1px solid color-mix(in srgb, var(--dct-route) 40%, var(--dsw-alias-border-l2)); border-radius:28%; background:radial-gradient(circle at 35% 28%, var(--dsw-alias-bg-layer-2), color-mix(in srgb, var(--dsw-alias-bg-layer-1) 90%, var(--dct-route))); color:var(--dct-route); box-shadow:0 5px 12px -10px rgba(30,20,35,.5); }
+      .dct-hero-mark svg { display:block; width:72%; height:72%; }
+      .dct-composer-tag { display:flex; align-items:center; justify-content:center; gap:6px; max-width:100%; margin:0 auto; padding:1px 8px 0; color:var(--dsw-alias-label-tertiary); font-family:var(--dct-font-display); font-size:9px; letter-spacing:.08em; line-height:1.4; white-space:nowrap; opacity:.82; pointer-events:none; }
+      .dct-composer-tag-icon { display:block; flex:none; width:17px; height:17px; color:var(--dsw-alias-brand-primary); }
+      .dct-composer-tag-rule { display:block; width:20px; height:1px; flex:none; background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--dsw-alias-brand-primary) 48%, transparent)); }
+      .dct-composer-tag-rule.is-reverse { transform:scaleX(-1); }
+      .dct-shell-decor { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+      .dct-shell-decor * { pointer-events:none; }
+      .dct-shell-edge { position:absolute; top:0; bottom:0; width:5px; opacity:.72; background:linear-gradient(180deg, color-mix(in srgb, var(--dct-route) 34%, var(--dsw-alias-bg-layer-2)) 0%, color-mix(in srgb, var(--dct-route) 15%, var(--dsw-alias-bg-layer-2)) 48%, color-mix(in srgb, var(--dct-route) 28%, var(--dsw-alias-bg-layer-2)) 100%), repeating-linear-gradient(180deg, transparent 0 33px, color-mix(in srgb, var(--dsw-alias-bg-base) 62%, transparent) 33px 34px); background-size:auto, 100% 100%; }
+      .dct-shell-edge.is-left { left:0; border-right:1px solid color-mix(in srgb, var(--dct-route) 25%, transparent); }
+      .dct-shell-edge.is-right { right:0; border-left:1px solid color-mix(in srgb, var(--dct-route) 25%, transparent); }
+      .dct-shell-stamp { position:absolute; right:16px; bottom:12px; display:flex; align-items:center; gap:6px; padding:4px 9px 4px 7px; border:1px solid color-mix(in srgb, var(--dct-route) 36%, var(--dsw-alias-border-l2)); border-left:3px solid var(--dct-route); border-radius:2px 9px 9px 2px; background:color-mix(in srgb, var(--dsw-alias-bg-layer-2) 93%, transparent); box-shadow:0 5px 12px -10px rgba(30,20,35,.45); transform:rotate(-1.2deg); }
+      .dct-shell-stamp .dct-emblem { width:24px; height:24px; margin:0; color:var(--dct-route); }
+      .dct-shell-stamp-text { display:flex; flex-direction:column; gap:1px; }
+      .dct-shell-stamp-word { font-family:var(--dct-font-display); font-size:8.5px; font-weight:600; letter-spacing:.16em; line-height:1; color:var(--dsw-alias-label-primary); }
+      .dct-shell-stamp-route { font-family:var(--dct-font-display); font-size:6.8px; letter-spacing:.16em; line-height:1.1; color:var(--dsw-alias-label-tertiary); }
+      .dct-shell-orb { position:absolute; border-radius:50%; background:radial-gradient(circle, color-mix(in srgb, var(--dct-route) 38%, transparent) 0%, transparent 70%); animation:dct-float 19s ease-in-out infinite alternate; }
+      @media (max-width: 900px) { .dct-shell-stamp { display:none; } }
+      @media (prefers-reduced-motion: reduce) { .dct-shell-orb { animation:none; } }
       .dct-current-motif svg { display:block; width:100%; height:auto; }
       .dct-current-tag { margin:0; font-size:.78em; line-height:1.45; color:var(--dsw-alias-label-tertiary); }
       .dct-routes { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; align-content:start; }
@@ -311,7 +337,7 @@ window.__ModuleLoader__.load({
       .dct-native { align-self:flex-start; margin-top:2px; padding:5px 2px; border:0; border-radius:6px; background:transparent; color:var(--dsw-alias-label-secondary); font:inherit; font-size:.86em; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
       .dct-native:hover { color:var(--dsw-alias-brand-primary); }
       .dct-route-chip { display:inline-flex; align-items:center; gap:6px; padding:3px 9px 3px 8px; border:1px solid var(--dsw-alias-border-l2); border-left:2px solid var(--dsw-alias-brand-primary); border-radius:2px 7px 7px 2px; background:var(--dsw-alias-bg-layer-1); color:var(--dsw-alias-label-secondary); font-family:var(--dct-font-display); font-size:.78em; line-height:1.4; white-space:nowrap; }
-      .dct-route-chip svg { width:24px; height:10px; color:var(--dct-route); flex:none; }
+      .dct-route-chip .dct-chip-emblem { display:block; width:17px; height:17px; color:var(--dct-route); flex:none; }
       .dct-folio { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
       .dct-folio .dct-rail { position:absolute; top:0; bottom:0; overflow:hidden; visibility:visible; }
       .dct-folio[data-compact="1"] .dct-rail { visibility:hidden; opacity:0; }
@@ -649,6 +675,8 @@ window.__ModuleLoader__.load({
         h('div', { className: 'dct-index-head' },
           h('span', { className: 'dct-index-wordmark' }, 'CLANNAD'),
           h('span', { className: 'dct-index-sub' }, props.t('catalog'))),
+        h('div', { className: 'dct-index-stamps', 'aria-hidden': true },
+          routes.map((route) => h(Emblem, { key: route.id, className: 'dct-index-stamp' + (preferences.theme === route.id ? ' is-on' : ''), kind: route.emblem }))),
         h('p', { className: 'dct-hint' }, props.t('hint')),
         h('div', { className: 'dct-shelf' },
           current
@@ -700,7 +728,7 @@ window.__ModuleLoader__.load({
       const route = findRoute(preferences.theme);
       if (!route) return null;
       return h('span', { className: 'dct-route-chip', style: { '--dct-route': route.decor[scheme] } },
-        h(Motif, { kind: route.motif }),
+        h(Emblem, { className: 'dct-chip-emblem', kind: route.emblem }),
         h('span', null, props.t('routeLabel') + ' ' + route.no + ' · ' + props.t(route.themeKey)));
     }
 
@@ -844,6 +872,82 @@ window.__ModuleLoader__.load({
       h('span', null, tr('routeLabel') + ' ' + route.no + ' · ' + tr(route.themeKey)));
     }
 
+    function ComposerFolioTag(props) {
+      const [preferences] = usePreferences();
+      const compact = useFolioCompact();
+      const colorScheme = props.useTheme((snapshot) => snapshot.active.colorScheme);
+      const tr = useLocaleT();
+      const route = findRoute(preferences.theme);
+      if (compact || !route) return null;
+      return h('div', {
+        className: 'dct-composer-tag', 'aria-hidden': true,
+        style: { '--dct-route': route.decor[colorScheme] || route.decor.light },
+      },
+      h('span', { className: 'dct-composer-tag-rule' }),
+      h(Emblem, { className: 'dct-composer-tag-icon', kind: route.emblem }),
+      h('span', null, 'CLANNAD · ' + tr(route.labelKey) + ' · ' + tr(route.themeKey)),
+      h('span', { className: 'dct-composer-tag-rule is-reverse' }));
+    }
+
+    function HeaderFolioSeal(props) {
+      const [preferences] = usePreferences();
+      const colorScheme = props.useTheme((snapshot) => snapshot.active.colorScheme);
+      const tr = useLocaleT();
+      const route = findRoute(preferences.theme);
+      if (!route) return null;
+      const next = routeAfter(route.id);
+      const label = tr('switchRoute') + tr(next.labelKey);
+      return h('button', {
+        type: 'button', className: 'dct-header-seal', title: label, 'aria-label': label,
+        style: { '--dct-route': route.decor[colorScheme] || route.decor.light },
+        onClick: () => chooseRoute(next.id),
+      }, h(Emblem, { kind: route.emblem }));
+    }
+
+    function HeroFolioMark(props) {
+      const [preferences] = usePreferences();
+      const colorScheme = props.useTheme((snapshot) => snapshot.active.colorScheme);
+      const route = findRoute(preferences.theme);
+      if (!route) return null;
+      const size = typeof props.size === 'number' && Number.isFinite(props.size) ? props.size : 28;
+      return h('span', {
+        className: 'dct-hero-mark', 'aria-hidden': true,
+        style: { width: size + 'px', height: size + 'px', '--dct-route': route.decor[colorScheme] || route.decor.light },
+      }, h(Emblem, { kind: route.emblem }));
+    }
+
+    function ShellFolioDecor(props) {
+      const [preferences] = usePreferences();
+      const colorScheme = props.useTheme((snapshot) => snapshot.active.colorScheme);
+      const route = findRoute(preferences.theme);
+      if (!route) return null;
+      const showMotion = preferences.motion !== false;
+      const orbs = showMotion ? [
+        { left: '8px', top: '24%', size: 14, delay: '-3s', dur: '19s' },
+        { left: '9px', top: '68%', size: 9, delay: '-8s', dur: '23s' },
+        { right: '9px', top: '32%', size: 12, delay: '-5s', dur: '21s' },
+        { right: '8px', top: '78%', size: 8, delay: '-10s', dur: '17s' },
+      ] : [];
+      return h('div', {
+        className: 'dct-shell-decor', 'aria-hidden': true, 'data-route': route.id,
+        style: { '--dct-route': route.decor[colorScheme] || route.decor.light },
+      },
+      h('span', { className: 'dct-shell-edge is-left' }),
+      h('span', { className: 'dct-shell-edge is-right' }),
+      orbs.map((orb, index) => h('span', {
+        key: index, className: 'dct-shell-orb',
+        style: {
+          left: orb.left, right: orb.right, top: orb.top, width: orb.size + 'px', height: orb.size + 'px',
+          animationDelay: orb.delay, animationDuration: orb.dur,
+        },
+      })),
+      h('div', { className: 'dct-shell-stamp' },
+        h(Emblem, { className: 'dct-emblem', kind: route.emblem }),
+        h('span', { className: 'dct-shell-stamp-text' },
+          h('span', { className: 'dct-shell-stamp-word' }, 'CLANNAD'),
+          h('span', { className: 'dct-shell-stamp-route' }, 'ROUTE ' + route.no))));
+    }
+
     return {
       inject: ['theme', 'slots', 'locale'],
       apply(ctx) {
@@ -893,6 +997,10 @@ window.__ModuleLoader__.load({
           registerSlot('conversation.hero.options', { id: 'clannad-theme-route-chip', order: 5, label: () => t('group'), locale: namespace }, RouteChip);
           registerSlot('sidebar.footer.action', { id: 'clannad-route-bookmark', order: 65 }, SidebarRouteBookmark);
           registerSlot('conversation.composer.dock', { id: 'clannad-compact-bookmark', order: 10 }, CompactRouteBookmark);
+          registerSlot('conversation.composer.dock', { id: 'clannad-composer-tag', order: 11 }, ComposerFolioTag);
+          registerSlot('conversation.header.leading', {}, HeaderFolioSeal);
+          registerSlot('conversation.hero.brand.mark', {}, HeroFolioMark);
+          registerSlot('shell.overlay', { id: 'clannad-shell-folio', order: -1 }, ShellFolioDecor);
           return () => {
             for (let i = cleanups.length - 1; i >= 0; i--) cleanups[i]();
             clearRotationTimer();
