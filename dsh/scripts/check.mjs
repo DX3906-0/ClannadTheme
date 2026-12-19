@@ -76,15 +76,16 @@ function applyPlugin(env, onTokens) {
 // Asset budget and references check
 const assetDir = path.join(root, 'lib', 'assets');
 const sourceAssetRefs = [...clientSource.matchAll(/asset\('([^']+)'\)/g)].map((m) => m[1]);
-assert(sourceAssetRefs.length === 13, `expected 13 asset refs, got ${sourceAssetRefs.length}`);
+assert(sourceAssetRefs.length === 19, `expected 19 asset refs, got ${sourceAssetRefs.length}`);
 for (const rel of sourceAssetRefs) {
   const file = path.join(assetDir, rel);
   assert(fs.existsSync(file), `missing asset ${rel}`);
 }
 const sumDir = (dir, ext) => fs.readdirSync(dir).filter((f) => f.endsWith(ext)).reduce((n, f) => n + fs.statSync(path.join(dir, f)).size, 0);
-const budgets = { plates: 70000, thumbs: 14000 };
+const budgets = { plates: 70000, thumbs: 14000, backdrops: 30000 };
 assert(sumDir(path.join(assetDir, 'thumbs')) <= 72000, 'thumbnail total budget exceeded');
 assert(sumDir(path.join(assetDir, 'plates'), '.webp') <= 420000, 'plate total budget exceeded');
+assert(sumDir(path.join(assetDir, 'backdrops'), '.webp') <= 30000, 'backdrop total budget exceeded');
 const fontDir = path.join(assetDir, 'fonts');
 const fontFiles = fs.readdirSync(fontDir);
 assert(fontFiles.some((f) => f.endsWith('.woff2')) && fontFiles.some((f) => /OFL/i.test(f)), 'font or OFL license missing');

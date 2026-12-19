@@ -119,6 +119,7 @@ window.__ModuleLoader__.load({
         decor: { light: '#d96a92', dark: '#f09bb8' },
         plate: asset('plates/nagisa-32fa1a8e55a5.webp'),
         thumb: asset('thumbs/nagisa-a41741f472c1.webp'),
+        backdrop: asset('backdrops/nagisa-3d37fff4b36f.webp'), roman: 'Nagisa Furukawa',
         emblem: 'dango', glyph: '渚',
         light: {
           base: '#f7ece8', surface: '#fcf4f0', raised: '#fffaf7', elevated: '#fffcf9', overlay: '#fff8f4', sidebar: '#f3e6e4',
@@ -136,6 +137,7 @@ window.__ModuleLoader__.load({
         decor: { light: '#9a6ab8', dark: '#c79be6' },
         plate: asset('plates/kyou-fe67f5c2df49.webp'),
         thumb: asset('thumbs/kyou-42d117703f3a.webp'),
+        backdrop: asset('backdrops/kyou-7ad1e031617e.webp'), roman: 'Kyou Fujibayashi',
         emblem: 'violet', glyph: '杏',
         light: {
           base: '#f1ecf7', surface: '#f8f4fc', raised: '#fdfaff', elevated: '#fffcff', overlay: '#f6f0fb', sidebar: '#ece4f4',
@@ -153,6 +155,7 @@ window.__ModuleLoader__.load({
         decor: { light: '#6a8ac8', dark: '#91b6ef' },
         plate: asset('plates/ryou-226d08b3f9d4.webp'),
         thumb: asset('thumbs/ryou-901ec2079f1f.webp'),
+        backdrop: asset('backdrops/ryou-1fa7a655e462.webp'), roman: 'Ryou Fujibayashi',
         emblem: 'star', glyph: '椋',
         light: {
           base: '#edf3f9', surface: '#f5faff', raised: '#fcfdff', elevated: '#fdfeff', overlay: '#f2f8ff', sidebar: '#e8f0f8',
@@ -170,6 +173,7 @@ window.__ModuleLoader__.load({
         decor: { light: '#668fb5', dark: '#8fb8dc' },
         plate: asset('plates/tomoyo-9c8dc6809823.webp'),
         thumb: asset('thumbs/tomoyo-7f0ea5a07487.webp'),
+        backdrop: asset('backdrops/tomoyo-55441c855829.webp'), roman: 'Tomoyo Sakagami',
         emblem: 'snow', glyph: '代',
         light: {
           base: '#edf1f5', surface: '#f6f9fc', raised: '#fcfdfe', elevated: '#fdfeff', overlay: '#f3f7fb', sidebar: '#e8edf2',
@@ -187,6 +191,7 @@ window.__ModuleLoader__.load({
         decor: { light: '#4a9a6a', dark: '#85c79d' },
         plate: asset('plates/fuko-993fb4623148.webp'),
         thumb: asset('thumbs/fuko-6a442142f2d4.webp'),
+        backdrop: asset('backdrops/fuko-1bc00377a74f.webp'), roman: 'Fuko Ibuki',
         emblem: 'starfish', glyph: '風',
         light: {
           base: '#edf4ee', surface: '#f5fbf6', raised: '#fbfefb', elevated: '#fcfffd', overlay: '#f2f9f4', sidebar: '#e7f1ea',
@@ -204,6 +209,7 @@ window.__ModuleLoader__.load({
         decor: { light: '#d96a92', dark: '#f09ab4' },
         plate: asset('plates/sakura-f0e4c5a58af4.webp'),
         thumb: asset('thumbs/sakura-5d8a92dfbef8.webp'),
+        backdrop: asset('backdrops/sakura-e300a08009b6.webp'), roman: 'Sakura Slope',
         emblem: 'sakura', glyph: '桜',
         light: {
           base: '#f7ecee', surface: '#fcf5f6', raised: '#fffafb', elevated: '#fffcfd', overlay: '#fbf2f4', sidebar: '#f4e5e8',
@@ -312,11 +318,18 @@ window.__ModuleLoader__.load({
       .dct-folio .dct-rail-left { left:44px; right:calc(50% + var(--dsh-chat-end-inset, 0px) / 2 + var(--dsh-chat-content-width, 760px) / 2 + 26px); top:50%; bottom:auto; transform:translateY(-50%); display:flex; align-items:center; justify-content:center; overflow:visible; }
       .dct-folio .dct-rail-right { right:12px; left:calc(50% - var(--dsh-chat-end-inset, 0px) / 2 + var(--dsh-chat-content-width, 760px) / 2 + 26px); display:flex; align-items:center; justify-content:center; }
       .dct-rail-right::before { content:""; position:absolute; inset:0; z-index:0; background:linear-gradient(180deg, color-mix(in srgb, var(--dsw-alias-bg-base) 50%, transparent) 0%, color-mix(in srgb, var(--dsw-alias-bg-base) 15%, transparent) 24%, color-mix(in srgb, var(--dsw-alias-bg-base) 15%, transparent) 76%, color-mix(in srgb, var(--dsw-alias-bg-base) 58%, transparent) 100%); }
+      .dct-rail-bg { position:absolute; inset:0; z-index:0; width:100%; height:100%; object-fit:cover; object-position:center; opacity:var(--dct-bg-opacity, .46); -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 17%, #000 83%, transparent 100%); mask-image:linear-gradient(180deg, transparent 0%, #000 17%, #000 83%, transparent 100%); }
+      .dct-rail-left .dct-rail-bg { opacity:calc(var(--dct-bg-opacity, .46) * .46); }
       .dct-rail-no { position:absolute; right:10px; bottom:20px; z-index:0; font-family:var(--dct-font-display); font-size:clamp(42px, 4.4vw, 68px); font-weight:600; line-height:1; letter-spacing:-.04em; color:var(--dsw-alias-brand-primary); opacity:.085; }
+      .dct-rail-glyph { position:absolute; left:50%; top:-64px; z-index:0; transform:translateX(-50%); font-family:var(--dct-font-display); font-size:58px; font-weight:600; line-height:1; color:var(--dsw-alias-brand-primary); opacity:.11; pointer-events:none; }
+      .dct-rail-emblem-watermark { position:absolute; right:-30px; bottom:11%; z-index:0; width:168px; height:168px; transform:rotate(-8deg); color:var(--dsw-alias-brand-primary); opacity:.16; pointer-events:none; }
       .dct-rail-particles { position:absolute; inset:0; z-index:0; overflow:hidden; }
       .dct-ribbon { position:relative; z-index:1; isolation:isolate; display:flex; flex-direction:column; align-items:center; gap:5px; width:80px; max-width:100%; box-sizing:border-box; padding:15px 6px 29px 7px; color:var(--dsw-alias-label-primary); }
       .dct-ribbon::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, color-mix(in srgb, var(--dsw-alias-bg-layer-2) 95%, var(--dsw-alias-brand-primary)) 0%, color-mix(in srgb, var(--dsw-alias-bg-layer-1) 96%, var(--dsw-alias-brand-primary)) 100%), repeating-linear-gradient(180deg, transparent 0 6px, color-mix(in srgb, var(--dsw-alias-brand-primary) 22%, transparent) 6px 7px); background-size:auto, 1px 100%; background-position:0 0, 9px 0; background-repeat:no-repeat; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 34%, var(--dsw-alias-border-l2)); border-left:3px solid var(--dsw-alias-brand-primary); border-radius:2px 6px 6px 2px; clip-path:polygon(0 0, 100% 0, 100% calc(100% - 12px), 50% 100%, 0 calc(100% - 12px)); box-shadow:inset 0 1px 0 rgba(255,255,255,.55); filter:drop-shadow(0 1px 0 color-mix(in srgb, var(--dsw-alias-brand-primary) 30%, transparent)); }
       .dct-ribbon::after { content:""; position:absolute; top:-5px; left:50%; z-index:2; width:38px; height:11px; transform:translateX(-50%) rotate(-2deg); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 28%, var(--dsw-alias-bg-layer-2)); background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.24) 0 3px, transparent 3px 6px); opacity:.88; box-shadow:inset 0 0 0 1px rgba(255,255,255,.32); }
+      .dct-tassel { position:absolute; left:50%; top:100%; z-index:2; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; pointer-events:none; }
+      .dct-tassel-cord { display:block; width:1px; height:22px; background:linear-gradient(180deg, var(--dsw-alias-brand-primary), color-mix(in srgb, var(--dsw-alias-brand-primary) 55%, transparent)); opacity:.65; }
+      .dct-tassel-tag { display:flex; align-items:center; justify-content:center; width:24px; height:26px; margin-top:-1px; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 48%, var(--dsw-alias-border-l2)); border-radius:2px 2px 5px 5px; background:color-mix(in srgb, var(--dsw-alias-bg-layer-2) 94%, var(--dsw-alias-brand-primary)); color:var(--dsw-alias-brand-primary); font-family:var(--dct-font-display); font-size:12px; line-height:1; box-shadow:0 2px 4px -3px rgba(30,20,35,.4); }
       .dct-wordmark { font-family:var(--dct-font-display); font-size:7.5px; font-weight:600; letter-spacing:.06em; line-height:1; color:var(--dsw-alias-brand-primary); opacity:.95; white-space:nowrap; }
       .dct-spine-kicker { color:var(--dsw-alias-brand-primary); font-size:8px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; }
       .dct-ribbon-cols { display:flex; flex-direction:column; align-items:center; gap:4px; width:100%; }
@@ -339,6 +352,9 @@ window.__ModuleLoader__.load({
       .dct-tanzaku-art { display:block; width:100%; height:auto; max-height:min(70vh, 560px); object-fit:contain; filter:drop-shadow(0 9px 13px color-mix(in srgb, var(--dsw-alias-brand-primary) 20%, transparent)); }
       .dct-tanzaku-rule { position:absolute; inset:8px 7px 11px; z-index:1; border:1px solid color-mix(in srgb, var(--dsw-alias-bg-layer-2) 68%, transparent); border-radius:1px; opacity:.72; pointer-events:none; }
       .dct-tanzaku-seal { position:absolute; right:8px; bottom:18px; z-index:2; width:26px; height:26px; display:flex; align-items:center; justify-content:center; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 70%, #ffffff); border-radius:50%; background:color-mix(in srgb, var(--dsw-alias-bg-layer-2) 82%, transparent); color:var(--dsw-alias-brand-primary); font-family:var(--dct-font-display); font-size:12px; line-height:1; }
+      .dct-tanzaku-slip { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; gap:2px; box-sizing:border-box; width:100%; max-width:100%; margin-top:7px; padding:4px 8px 3px; border-top:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 30%, transparent); border-bottom:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 30%, transparent); background:color-mix(in srgb, var(--dsw-alias-bg-layer-2) 76%, transparent); color:var(--dsw-alias-label-secondary); font-family:var(--dct-font-display); transform:rotate(-1.2deg); }
+      .dct-slip-name { font-size:8px; font-weight:600; letter-spacing:.1em; line-height:1.3; text-transform:uppercase; white-space:nowrap; }
+      .dct-slip-route { font-size:6.8px; letter-spacing:.14em; line-height:1.3; text-transform:uppercase; opacity:.74; white-space:nowrap; }
       .dct-sidebar-bookmark { display:inline-flex; align-items:center; justify-content:center; gap:6px; width:32px; height:32px; padding:0; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 45%, var(--dsw-alias-border-l2)); border-radius:50%; background:var(--dsw-alias-bg-layer-1); color:var(--dct-route); font:inherit; cursor:pointer; }
       .dct-sidebar-bookmark.is-wide { width:auto; padding:0 9px 0 6px; border-radius:2px 12px 12px 2px; border-left:3px solid var(--dct-route); }
       .dct-sidebar-bookmark:hover { border-color:var(--dsw-alias-brand-primary); background:var(--dsw-alias-card-fill-hover); }
@@ -757,9 +773,12 @@ window.__ModuleLoader__.load({
           style: {
             '--dct-font-display': '"DCT Shiori Display", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif',
             '--dct-decor': route.decor[colorScheme] || route.decor.light,
+            '--dct-bg-opacity': colorScheme === 'dark' ? '.24' : '.46',
           },
         },
         h('div', { className: 'dct-rail dct-rail-left' },
+          showArt && h('img', { className: 'dct-rail-bg', src: route.backdrop, alt: '', loading: 'eager', decoding: 'async' }),
+          h('span', { className: 'dct-rail-glyph', 'aria-hidden': true }, route.glyph),
           h('div', { key: route.id, className: 'dct-ribbon' },
             h('span', { className: 'dct-wordmark' }, 'CLANNAD'),
             h('span', { className: 'dct-spine-kicker' }, kicker),
@@ -769,15 +788,23 @@ window.__ModuleLoader__.load({
                 h('div', { className: 'dct-spine-title' }, tr(route.themeKey)),
                 h('p', { className: 'dct-spine-tag' }, tr(route.tagKey)))),
             h(Emblem, { className: 'dct-emblem', kind: route.emblem }),
-            h('span', { className: 'dct-seal', 'aria-hidden': true }, route.glyph))),
+            h('span', { className: 'dct-seal', 'aria-hidden': true }, route.glyph),
+            h('span', { className: 'dct-tassel', 'aria-hidden': true },
+              h('span', { className: 'dct-tassel-cord' }),
+              h('span', { className: 'dct-tassel-tag' }, route.glyph)))),
         h('div', { className: 'dct-rail dct-rail-right' },
-          showMotion && h('div', { className: 'dct-rail-particles' }, railParticles(route, 0, 4)),
+          showArt && h('img', { className: 'dct-rail-bg', src: route.backdrop, alt: '', loading: 'eager', decoding: 'async' }),
+          showMotion && h('div', { className: 'dct-rail-particles' }, railParticles(route, 0, 6)),
           h('span', { key: route.id + '-no', className: 'dct-rail-no', 'aria-hidden': true }, route.no),
+          showArt && h(Emblem, { className: 'dct-rail-emblem-watermark', kind: route.emblem }),
           showArt
             ? h('div', { key: route.id + '-tanzaku', className: 'dct-tanzaku' },
                 h('img', { className: 'dct-tanzaku-art', src: route.plate, alt: '', loading: 'eager', decoding: 'async' }),
                 h('span', { className: 'dct-tanzaku-rule', 'aria-hidden': true }),
-                h('span', { className: 'dct-tanzaku-seal', 'aria-hidden': true }, route.glyph))
+                h('span', { className: 'dct-tanzaku-seal', 'aria-hidden': true }, route.glyph),
+                h('div', { className: 'dct-tanzaku-slip' },
+                  h('span', { className: 'dct-slip-name' }, route.roman.toUpperCase()),
+                  h('span', { className: 'dct-slip-route' }, 'CLANNAD · ROUTE ' + route.no)))
             : h(Emblem, { className: 'dct-emblem', kind: route.emblem }))),
         props.children);
     }
