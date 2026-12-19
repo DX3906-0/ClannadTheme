@@ -268,6 +268,14 @@ window.__ModuleLoader__.load({
       fuko: { leaf: '#86b596', leaf2: '#b1d2b4', bloom: '#f2dfaa', bloom2: '#c4e1c0', center: '#f0b97e', lights: ['#f1e0b5', '#b4dbc5', '#f4c58e'], scraps: ['海星', '愿望', '光玉'] },
       sakura: { leaf: '#9bbe97', leaf2: '#c0d8b4', bloom: '#f0a2ba', bloom2: '#f9dbe4', center: '#f2d075', lights: ['#f1b0c3', '#f7de9d'], scraps: ['樱花', '坡道', '春风'] },
     };
+    const artWords = {
+      nagisa: { vertical: { glyph: '暖', caption: 'WARM SUN' }, card: { text: '团子', caption: 'DANGO' }, stamp: { text: '暖阳', caption: 'SUNLIGHT' } },
+      kyou: { vertical: { glyph: '紫', caption: 'VIOLET RAIN' }, card: { text: '紫藤', caption: 'WISTERIA' }, stamp: { text: '雨后', caption: 'AFTER RAIN' } },
+      ryou: { vertical: { glyph: '星', caption: 'STAR NOTES' }, card: { text: '星语', caption: 'WISHES' }, stamp: { text: '晴空', caption: 'CLEAR SKY' } },
+      tomoyo: { vertical: { glyph: '雪', caption: 'WINTER STILL' }, card: { text: '听雪', caption: 'SNOWFALL' }, stamp: { text: '冬晨', caption: 'WINTER' } },
+      fuko: { vertical: { glyph: '愿', caption: 'A WISH' }, card: { text: '海星', caption: 'STARFISH' }, stamp: { text: '光玉', caption: 'LIGHT' } },
+      sakura: { vertical: { glyph: '樱', caption: 'SAKURA' }, card: { text: '坡道', caption: 'THE SLOPE' }, stamp: { text: '春风', caption: 'SPRING' } },
+    };
 
     const fontDisplay = asset('fonts/shiori-title-600.woff2');
     const fontScrap = asset('fonts/shiori-brush-scraps.woff2');
@@ -375,11 +383,27 @@ window.__ModuleLoader__.load({
       .dct-scrap-right-top::before { width:17px; height:6px; transform:translateX(-50%) rotate(3deg); }
       .dct-scrap-right-bottom { right:6px; bottom:16%; padding:4px 7px 3px; font-size:13px; --dct-rot:-3deg; background:color-mix(in srgb, var(--dsw-alias-bg-layer-2) 90%, var(--dct-route)); }
       .dct-scrap-right-bottom::before { width:15px; height:6px; }
+      .dct-art-vertical, .dct-art-card, .dct-art-stamp { position:absolute; z-index:2; box-sizing:border-box; color:var(--dsw-alias-label-primary); border:1px solid color-mix(in srgb, var(--dct-route) 28%, var(--dsw-alias-border-l2)); box-shadow:0 3px 7px -5px rgba(30,20,35,.42); animation:dct-scrap-sway 7.6s ease-in-out infinite alternate; }
+      .dct-art-vertical { left:1px; top:12%; width:44px; height:96px; padding:0; transform:rotate(-4deg); transform-origin:50% -4px; clip-path:polygon(2% 3%,92% 0,100% 8%,97% 92%,90% 100%,5% 97%,0 86%,3% 46%); background:linear-gradient(155deg, color-mix(in srgb,var(--dsw-alias-bg-layer-2) 94%,var(--dct-route)) 0%, var(--dsw-alias-bg-layer-2) 55%, color-mix(in srgb,var(--dsw-alias-bg-layer-1) 88%,var(--dct-route)) 100%); }
+      .dct-art-vertical::before { content:""; position:absolute; top:-4px; left:50%; z-index:3; width:18px; height:8px; transform:translateX(-50%) rotate(-3deg); background:color-mix(in srgb,var(--dct-route) 30%,var(--dsw-alias-bg-layer-2)); opacity:.85; }
+      .dct-art-vertical-glyph { position:absolute; left:4px; top:12px; font-family:"DCT Shiori Brush","DCT Shiori Display",serif; font-size:31px; font-weight:400; line-height:.92; color:var(--dsw-alias-label-primary); text-shadow:2px 1px 0 color-mix(in srgb,var(--dct-route) 27%,transparent); }
+      .dct-art-vertical-caption { position:absolute; right:2px; top:11px; writing-mode:vertical-rl; text-orientation:mixed; max-height:76px; overflow:hidden; font-family:var(--dct-font-display); font-size:5.5px; font-weight:600; letter-spacing:.18em; line-height:1.15; text-transform:uppercase; color:var(--dsw-alias-label-secondary); white-space:nowrap; }
+      .dct-art-vertical-seal { position:absolute; left:4px; bottom:5px; display:flex; align-items:center; justify-content:center; width:15px; height:15px; border:1px solid color-mix(in srgb,var(--dct-route) 60%,var(--dsw-alias-border-l2)); border-radius:50%; color:var(--dct-route); font-family:"DCT Shiori Brush",serif; font-size:10px; line-height:1; opacity:.85; }
+      .dct-art-card { right:-1px; top:17%; width:82px; height:53px; padding:5px 6px 4px 8px; overflow:hidden; transform:rotate(4deg); transform-origin:50% -4px; clip-path:polygon(1% 6%,96% 0,100% 14%,97% 93%,91% 100%,3% 96%,0 81%,2% 44%); background:linear-gradient(140deg, var(--dsw-alias-bg-layer-2) 0%, color-mix(in srgb,var(--dsw-alias-bg-layer-2) 86%,var(--dct-route)) 100%); }
+      .dct-art-card::before { content:""; position:absolute; top:-3px; left:16px; width:24px; height:7px; transform:rotate(-3deg); background:color-mix(in srgb,var(--dct-route) 30%,var(--dsw-alias-bg-layer-2)); opacity:.82; }
+      .dct-art-card-number { position:absolute; right:3px; bottom:-4px; z-index:0; font-family:var(--dct-font-display); font-size:27px; font-weight:600; line-height:1; letter-spacing:-.04em; color:var(--dct-route); opacity:.15; }
+      .dct-art-card-text { position:relative; z-index:1; display:block; font-family:"DCT Shiori Brush","DCT Shiori Display",serif; font-size:25px; line-height:1; letter-spacing:-.02em; color:var(--dsw-alias-label-primary); text-shadow:2px 1px 0 color-mix(in srgb,var(--dct-route) 26%,transparent); }
+      .dct-art-card-caption { position:relative; z-index:1; display:block; margin-top:1px; font-family:var(--dct-font-display); font-size:5.8px; font-weight:600; letter-spacing:.19em; line-height:1.2; text-transform:uppercase; color:var(--dsw-alias-label-secondary); white-space:nowrap; }
+      .dct-art-card-rule { position:relative; z-index:1; display:block; width:24px; height:1px; margin-top:3px; background:linear-gradient(90deg,var(--dct-route),transparent); opacity:.55; }
+      .dct-art-stamp { right:5px; bottom:15%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; width:46px; height:46px; border-radius:50%; transform:rotate(-6deg); transform-origin:50% -4px; background:radial-gradient(circle at 35% 30%, var(--dsw-alias-bg-layer-2), color-mix(in srgb,var(--dsw-alias-bg-layer-1) 88%,var(--dct-route))); }
+      .dct-art-stamp::before { content:""; position:absolute; inset:3px; border:1px dashed color-mix(in srgb,var(--dct-route) 48%,var(--dsw-alias-border-l2)); border-radius:50%; opacity:.65; }
+      .dct-art-stamp-word { position:relative; z-index:1; font-family:"DCT Shiori Brush","DCT Shiori Display",serif; font-size:15.5px; line-height:1; letter-spacing:.01em; color:var(--dsw-alias-label-primary); text-shadow:1px 1px 0 color-mix(in srgb,var(--dct-route) 28%,transparent); }
+      .dct-art-stamp-caption { position:relative; z-index:1; font-family:var(--dct-font-display); font-size:5.2px; font-weight:600; letter-spacing:.13em; line-height:1; text-transform:uppercase; color:var(--dsw-alias-label-secondary); white-space:nowrap; }
       @keyframes dct-sway { from { rotate:-2.2deg; } to { rotate:2.2deg; } }
       @keyframes dct-twinkle { from { opacity:.5; scale:.94; } to { opacity:1; scale:1.06; } }
       @keyframes dct-scrap-sway { from { rotate:-1.5deg; } to { rotate:1.5deg; } }
-      .dct-folio[data-paused="1"] .dct-sway, .dct-folio[data-paused="1"] .dct-light, .dct-folio[data-paused="1"] .dct-paper-scrap { animation-play-state:paused; }
-      @media (prefers-reduced-motion: reduce) { .dct-sway, .dct-light, .dct-paper-scrap { animation:none; } }
+      .dct-folio[data-paused="1"] .dct-sway, .dct-folio[data-paused="1"] .dct-light, .dct-folio[data-paused="1"] .dct-art-vertical, .dct-folio[data-paused="1"] .dct-art-card, .dct-folio[data-paused="1"] .dct-art-stamp { animation-play-state:paused; }
+      @media (prefers-reduced-motion: reduce) { .dct-sway, .dct-light, .dct-art-vertical, .dct-art-card, .dct-art-stamp { animation:none; } }
       .dct-rail-emblem-watermark { position:absolute; right:-30px; bottom:11%; z-index:0; width:168px; height:168px; transform:rotate(-8deg); color:var(--dsw-alias-brand-primary); opacity:.16; pointer-events:none; }
       .dct-rail-particles { position:absolute; inset:0; z-index:1; overflow:hidden; }
       .dct-ribbon { position:relative; z-index:1; isolation:isolate; display:flex; flex-direction:column; align-items:center; gap:5px; width:80px; max-width:100%; box-sizing:border-box; padding:15px 6px 29px 7px; color:var(--dsw-alias-label-primary); }
@@ -569,6 +593,24 @@ window.__ModuleLoader__.load({
         h('circle', { cx: cx - 2.8, cy: cy - .6, r: .65, fill: '#6f5862', opacity: .76 }),
         h('circle', { cx: cx + 2.8, cy: cy - .6, r: .65, fill: '#6f5862', opacity: .76 }),
         h('path', { d: `M${cx - 1.7} ${cy + 2}Q${cx} ${cy + 3.3} ${cx + 1.7} ${cy + 2}`, fill: 'none', stroke: '#6f5862', strokeWidth: .65, strokeLinecap: 'round', opacity: .62 }));
+    }
+    function ArtWordVertical(props) {
+      return h('div', { className: 'dct-art-vertical', 'aria-hidden': true },
+        h('span', { className: 'dct-art-vertical-glyph' }, props.glyph),
+        h('span', { className: 'dct-art-vertical-caption' }, props.caption),
+        h('span', { className: 'dct-art-vertical-seal' }, props.seal));
+    }
+    function ArtWordCard(props) {
+      return h('div', { className: 'dct-art-card', 'aria-hidden': true },
+        h('span', { className: 'dct-art-card-number' }, props.no),
+        h('span', { className: 'dct-art-card-text' }, props.text),
+        h('span', { className: 'dct-art-card-caption' }, props.caption),
+        h('span', { className: 'dct-art-card-rule' }));
+    }
+    function ArtWordStamp(props) {
+      return h('div', { className: 'dct-art-stamp', 'aria-hidden': true },
+        h('span', { className: 'dct-art-stamp-word' }, props.text),
+        h('span', { className: 'dct-art-stamp-caption' }, props.caption));
     }
 
     function GardenTop(props) {
@@ -1013,7 +1055,7 @@ window.__ModuleLoader__.load({
       const kicker = tr('routeLabel') + ' ' + route.no;
       const activeLocale = ctxRef && ctxRef.locale && typeof ctxRef.locale.getLocale === 'function' ? ctxRef.locale.getLocale().active : 'zh';
       const vertical = /^(zh|ja|ko)/i.test(activeLocale || 'zh');
-      const garden = gardens[route.id] || gardens.nagisa;
+      const art = artWords[route.id] || artWords.nagisa;
       return h(React.Fragment, null,
         h('div', {
           ref: layerRef, className: 'dct-folio', 'aria-hidden': true, 'data-route': route.id,
@@ -1021,6 +1063,7 @@ window.__ModuleLoader__.load({
           'data-vertical': vertical ? '1' : '0',
           style: {
             '--dct-font-display': '"DCT Shiori Display", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif',
+            '--dct-route': route.decor[colorScheme] || route.decor.light,
             '--dct-decor': route.decor[colorScheme] || route.decor.light,
             '--dct-bg-opacity': colorScheme === 'dark' ? '.24' : '.46',
           },
@@ -1043,7 +1086,7 @@ window.__ModuleLoader__.load({
             h('span', { className: 'dct-tassel', 'aria-hidden': true },
               h('span', { className: 'dct-tassel-cord' }),
               h('span', { className: 'dct-tassel-tag' }, route.glyph))),
-          showArt && h('span', { key: 'scrap-left', className: 'dct-paper-scrap dct-scrap-left-top', 'aria-hidden': true }, garden.scraps[0])),
+          showArt && h(ArtWordVertical, { key: 'art-vertical', glyph: art.vertical.glyph, caption: art.vertical.caption, seal: route.glyph })),
         h('div', { className: 'dct-rail dct-rail-right' },
           showArt && h('img', { className: 'dct-rail-bg', src: route.backdrop, alt: '', loading: 'eager', decoding: 'async' }),
           showMotion && h('div', { className: 'dct-rail-particles' }, railParticles(route, 0, 8)),
@@ -1051,8 +1094,8 @@ window.__ModuleLoader__.load({
           showArt && h(Emblem, { className: 'dct-rail-emblem-watermark', kind: route.emblem }),
           showArt && h(GardenTop, { key: 'garden-top-right', id: route.id, place: 'right' }),
           showArt && h(GardenBottom, { key: 'garden-bottom-right', id: route.id }),
-          showArt && h('span', { key: 'scrap-right-top', className: 'dct-paper-scrap dct-scrap-right-top', 'aria-hidden': true }, garden.scraps[1]),
-          showArt && h('span', { key: 'scrap-right-bottom', className: 'dct-paper-scrap dct-scrap-right-bottom', 'aria-hidden': true }, garden.scraps[2]),
+          showArt && h(ArtWordCard, { key: 'art-card', no: route.no, text: art.card.text, caption: art.card.caption }),
+          showArt && h(ArtWordStamp, { key: 'art-stamp', text: art.stamp.text, caption: art.stamp.caption }),
           showArt
             ? h('div', { key: route.id + '-tanzaku', className: 'dct-tanzaku' },
                 h('img', { className: 'dct-tanzaku-art', src: route.plate, alt: '', loading: 'eager', decoding: 'async' }),
