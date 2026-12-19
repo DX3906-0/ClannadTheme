@@ -76,14 +76,23 @@ function applyPlugin(env, onTokens) {
 // Asset budget and references check
 const assetDir = path.join(root, 'lib', 'assets');
 const sourceAssetRefs = [...clientSource.matchAll(/asset\('([^']+)'\)/g)].map((m) => m[1]);
-assert(sourceAssetRefs.length === 18, `expected 18 asset refs, got ${sourceAssetRefs.length}`);
+assert(sourceAssetRefs.length === 13, `expected 13 asset refs, got ${sourceAssetRefs.length}`);
 for (const rel of sourceAssetRefs) {
   const file = path.join(assetDir, rel);
   assert(fs.existsSync(file), `missing asset ${rel}`);
 }
-const sumDir = (dir) => fs.readdirSync(dir).filter((f) => f.endsWith('.webp')).reduce((n, f) => n + fs.statSync(path.join(dir, f)).size, 0);
-const budgets = { hero: 250000, portraits: 60000, thumbs: 14000 };
+const sumDir = (dir, ext) => fs.readdirSync(dir).filter((f) => f.endsWith(ext)).reduce((n, f) => n + fs.statSync(path.join(dir, f)).size, 0);
+const budgets = { plates: 70000, thumbs: 14000 };
 assert(sumDir(path.join(assetDir, 'thumbs')) <= 72000, 'thumbnail total budget exceeded');
+assert(sumDir(path.join(assetDir, 'plates'), '.webp') <= 420000, 'plate total budget exceeded');
+const fontDir = path.join(assetDir, 'fonts');
+const fontFiles = fs.readdirSync(fontDir);
+assert(fontFiles.some((f) => f.endsWith('.woff2')) && fontFiles.some((f) => /OFL/i.test(f)), 'font or OFL license missing');
+for (const file of fontFiles.filter((f) => f.endsWith('.woff2'))) {
+  const size = fs.statSync(path.join(fontDir, file)).size;
+  assert(size <= 45000, `font subset too large: ${file} ${size}`);
+}
+assert(!fs.existsSync(path.join(assetDir, 'hero')) && !fs.existsSync(path.join(assetDir, 'portraits')), 'obsolete hero/portraits assets should be removed');
 for (const key of routes) {
   for (const dir of Object.keys(budgets)) {
     const files = fs.readdirSync(path.join(assetDir, dir)).filter((f) => f.startsWith(key + '-'));
