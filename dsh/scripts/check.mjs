@@ -76,7 +76,7 @@ function applyPlugin(env, onTokens) {
 // Asset budget and references check
 const assetDir = path.join(root, 'lib', 'assets');
 const sourceAssetRefs = [...clientSource.matchAll(/asset\('([^']+)'\)/g)].map((m) => m[1]);
-assert(sourceAssetRefs.length === 20, `expected 20 asset refs, got ${sourceAssetRefs.length}`);
+assert(sourceAssetRefs.length === 21, `expected 21 asset refs, got ${sourceAssetRefs.length}`);
 for (const rel of sourceAssetRefs) {
   const file = path.join(assetDir, rel);
   assert(fs.existsSync(file), `missing asset ${rel}`);
@@ -94,6 +94,10 @@ for (const file of fontFiles.filter((f) => f.endsWith('.woff2'))) {
   assert(size <= 45000, `font subset too large: ${file} ${size}`);
 }
 assert(sumDir(fontDir, '.woff2') <= 65000, 'font total budget exceeded');
+const textureDir = path.join(assetDir, 'textures');
+const textureFiles = fs.readdirSync(textureDir).filter((f) => f.endsWith('.png'));
+assert(textureFiles.length === 1 && textureFiles[0] === 'paper-grain.png', 'expected paper-grain.png texture tile');
+assert(fs.statSync(path.join(textureDir, textureFiles[0])).size <= 20000, 'paper texture tile too large');
 assert(!fs.existsSync(path.join(assetDir, 'hero')) && !fs.existsSync(path.join(assetDir, 'portraits')), 'obsolete hero/portraits assets should be removed');
 for (const key of routes) {
   for (const dir of Object.keys(budgets)) {

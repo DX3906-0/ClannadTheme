@@ -279,6 +279,7 @@ window.__ModuleLoader__.load({
 
     const fontDisplay = asset('fonts/shiori-title-600.woff2');
     const fontScrap = asset('fonts/shiori-brush-scraps.woff2');
+    const paperGrain = asset('textures/paper-grain.png');
     const themeCss = `
       @font-face { font-family:"DCT Shiori Display"; src:url("${fontDisplay}") format("woff2"); font-style:normal; font-weight:600; font-display:swap; }
       @font-face { font-family:"DCT Shiori Brush"; src:url("${fontScrap}") format("woff2"); font-style:normal; font-weight:400; font-display:swap; }
@@ -315,6 +316,7 @@ window.__ModuleLoader__.load({
       .dct-composer-tag-rule.is-reverse { transform:rotate(198deg); }
       .dct-shell-decor { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
       .dct-shell-decor * { pointer-events:none; }
+      .dct-grain-layer { position:absolute; inset:0; z-index:0; pointer-events:none; background-image:url("${paperGrain}"); background-repeat:repeat; background-size:176px 176px; opacity:.72; }
       .dct-shell-edge { position:absolute; top:0; bottom:0; width:5px; opacity:.72; background:linear-gradient(180deg, color-mix(in srgb, var(--dct-route) 34%, var(--dsw-alias-bg-layer-2)) 0%, color-mix(in srgb, var(--dct-route) 15%, var(--dsw-alias-bg-layer-2)) 48%, color-mix(in srgb, var(--dct-route) 28%, var(--dsw-alias-bg-layer-2)) 100%), repeating-linear-gradient(180deg, transparent 0 33px, color-mix(in srgb, var(--dsw-alias-bg-base) 62%, transparent) 33px 34px); background-size:auto, 100% 100%; }
       .dct-shell-edge.is-left { left:0; border-right:1px solid color-mix(in srgb, var(--dct-route) 25%, transparent); }
       .dct-shell-edge.is-right { right:0; border-left:1px solid color-mix(in srgb, var(--dct-route) 25%, transparent); }
@@ -359,6 +361,7 @@ window.__ModuleLoader__.load({
       .dct-route-chip { display:inline-flex; align-items:center; gap:6px; padding:3px 9px 3px 8px; border:1px solid var(--dsw-alias-border-l2); border-left:2px solid var(--dsw-alias-brand-primary); border-radius:2px 7px 7px 2px; background:var(--dsw-alias-bg-layer-1); color:var(--dsw-alias-label-secondary); font-family:var(--dct-font-display); font-size:.78em; line-height:1.4; white-space:nowrap; }
       .dct-route-chip .dct-chip-emblem { display:block; width:17px; height:17px; color:var(--dct-route); flex:none; }
       .dct-folio { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+      .dct-page-rules { position:absolute; top:0; bottom:0; z-index:0; left:calc(50% - var(--dsh-chat-end-inset, 0px) / 2 - var(--dsh-chat-content-width, 760px) / 2); width:var(--dsh-chat-content-width, 760px); pointer-events:none; background-image:repeating-linear-gradient(180deg, transparent 0 31px, color-mix(in srgb, var(--dsw-alias-label-primary) 6%, transparent) 31px 32px); background-position:0 9px; border-left:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 9%, transparent); border-right:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 7%, transparent); -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 4%, #000 93%, transparent 100%); mask-image:linear-gradient(180deg, transparent 0%, #000 4%, #000 93%, transparent 100%); }
       .dct-folio .dct-rail { position:absolute; top:0; bottom:0; overflow:hidden; visibility:visible; }
       .dct-folio[data-compact="1"] .dct-rail { visibility:hidden; opacity:0; }
       .dct-folio .dct-rail-left { left:44px; right:calc(50% + var(--dsh-chat-end-inset, 0px) / 2 + var(--dsh-chat-content-width, 760px) / 2 + 26px); top:0; bottom:0; transform:none; display:flex; align-items:center; justify-content:center; overflow:visible; }
@@ -1070,6 +1073,7 @@ window.__ModuleLoader__.load({
             '--dct-bg-opacity': colorScheme === 'dark' ? '.24' : '.46',
           },
         },
+        h('div', { className: 'dct-page-rules', 'aria-hidden': true }),
         h('div', { className: 'dct-rail dct-rail-left' },
           showArt && h('img', { className: 'dct-rail-bg', src: route.backdrop, alt: '', loading: 'eager', decoding: 'async' }),
           h('span', { className: 'dct-rail-glyph', 'aria-hidden': true }, tr(route.tagKey)),
@@ -1205,6 +1209,7 @@ window.__ModuleLoader__.load({
         className: 'dct-shell-decor', 'aria-hidden': true, 'data-route': route.id,
         style: { '--dct-route': route.decor[colorScheme] || route.decor.light },
       },
+      h('span', { className: 'dct-grain-layer' }),
       h('span', { className: 'dct-shell-edge is-left' }),
       h('span', { className: 'dct-shell-edge is-right' }),
       orbs.map((orb, index) => h('span', {
