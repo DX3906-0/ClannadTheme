@@ -362,6 +362,9 @@ window.__ModuleLoader__.load({
       .dct-route-chip .dct-chip-emblem { display:block; width:17px; height:17px; color:var(--dct-route); flex:none; }
       .dct-folio { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
       .dct-page-rules { position:absolute; top:0; bottom:0; z-index:0; left:calc(50% - var(--dsh-chat-end-inset, 0px) / 2 - var(--dsh-chat-content-width, 760px) / 2); width:var(--dsh-chat-content-width, 760px); pointer-events:none; background-image:repeating-linear-gradient(180deg, transparent 0 31px, color-mix(in srgb, var(--dsw-alias-label-primary) 10%, transparent) 31px 32px); background-position:0 9px; border-left:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 13%, transparent); border-right:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 10%, transparent); -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 4%, #000 93%, transparent 100%); mask-image:linear-gradient(180deg, transparent 0%, #000 4%, #000 93%, transparent 100%); }
+      .dct-page-logo { position:absolute; top:28px; right:calc(50% + var(--dsh-chat-end-inset, 0px) / 2 - var(--dsh-chat-content-width, 760px) / 2 + 26px); z-index:0; width:clamp(120px, 15vw, 188px); pointer-events:none; color:var(--dsw-alias-label-primary); opacity:.052; }
+      .dct-clannad-logo { display:block; width:100%; height:auto; }
+      .dct-folio[data-hero="1"] .dct-page-logo { top:44px; width:clamp(150px, 18vw, 226px); opacity:.078; }
       .dct-folio .dct-rail { position:absolute; top:0; bottom:0; overflow:hidden; visibility:visible; }
       .dct-folio[data-compact="1"] .dct-rail { visibility:hidden; opacity:0; }
       .dct-folio .dct-rail-left { left:44px; right:calc(50% + var(--dsh-chat-end-inset, 0px) / 2 + var(--dsh-chat-content-width, 760px) / 2 + 26px); top:0; bottom:0; transform:none; display:flex; align-items:center; justify-content:center; overflow:visible; }
@@ -404,11 +407,14 @@ window.__ModuleLoader__.load({
       .dct-art-stamp::after { content:""; position:absolute; inset:4px; border-radius:50%; pointer-events:none; background:radial-gradient(circle at 72% 26%, color-mix(in srgb,var(--dct-route) 30%,transparent) 0 1px, transparent 1.5px), radial-gradient(circle at 22% 70%, color-mix(in srgb,var(--dct-route) 22%,transparent) 0 1px, transparent 1.6px), radial-gradient(circle at 60% 86%, color-mix(in srgb,var(--dct-route) 18%,transparent) 0 1px, transparent 1.5px); opacity:.75; }
       .dct-art-stamp-word { position:relative; z-index:1; font-family:"DCT Shiori Brush","DCT Shiori Display",serif; font-size:15.5px; line-height:1; letter-spacing:.01em; color:var(--dsw-alias-label-primary); text-shadow:1px 1px 0 color-mix(in srgb,var(--dct-route) 28%,transparent); }
       .dct-art-stamp-caption { position:relative; z-index:1; font-family:var(--dct-font-display); font-size:5.5px; font-weight:600; letter-spacing:.1em; line-height:1; text-transform:uppercase; color:var(--dsw-alias-label-secondary); white-space:nowrap; }
+      .dct-logo-sticker { position:absolute; left:2px; bottom:23%; z-index:2; box-sizing:border-box; width:78px; padding:5px 6px 4px; display:flex; align-items:center; justify-content:center; color:#2b2629; border:1px solid color-mix(in srgb,var(--dct-route) 28%, #d9c6cc); background:linear-gradient(135deg, #fffdf8 0%, color-mix(in srgb,#fbf3ee 86%,var(--dct-route)) 100%); clip-path:polygon(1% 7%,96% 0,100% 13%,97% 92%,89% 100%,3% 96%,0 84%,2% 47%); filter:drop-shadow(0 2px 2px rgba(40,25,35,.16)) drop-shadow(0 6px 7px rgba(40,25,35,.07)); transform:rotate(-2.5deg); animation:dct-scrap-sway 7.8s ease-in-out infinite alternate; }
+      .dct-logo-sticker::before { content:""; position:absolute; top:-4px; left:50%; z-index:3; width:24px; height:8px; transform:translateX(-50%) rotate(-2deg); background:color-mix(in srgb,var(--dct-route) 30%,#fffaf3); opacity:.86; }
+      .dct-logo-sticker .dct-clannad-logo { display:block; width:100%; height:auto; }
       @keyframes dct-sway { from { rotate:-2.2deg; } to { rotate:2.2deg; } }
       @keyframes dct-twinkle { from { opacity:.5; scale:.94; } to { opacity:1; scale:1.06; } }
       @keyframes dct-scrap-sway { from { rotate:-1.5deg; } to { rotate:1.5deg; } }
-      .dct-folio[data-paused="1"] .dct-sway, .dct-folio[data-paused="1"] .dct-light, .dct-folio[data-paused="1"] .dct-art-vertical, .dct-folio[data-paused="1"] .dct-art-card, .dct-folio[data-paused="1"] .dct-art-stamp { animation-play-state:paused; }
-      @media (prefers-reduced-motion: reduce) { .dct-sway, .dct-light, .dct-art-vertical, .dct-art-card, .dct-art-stamp { animation:none; } }
+      .dct-folio[data-paused="1"] .dct-sway, .dct-folio[data-paused="1"] .dct-light, .dct-folio[data-paused="1"] .dct-art-vertical, .dct-folio[data-paused="1"] .dct-art-card, .dct-folio[data-paused="1"] .dct-art-stamp, .dct-folio[data-paused="1"] .dct-logo-sticker { animation-play-state:paused; }
+      @media (prefers-reduced-motion: reduce) { .dct-sway, .dct-light, .dct-art-vertical, .dct-art-card, .dct-art-stamp, .dct-logo-sticker { animation:none; } }
       .dct-rail-emblem-watermark { position:absolute; right:-22px; bottom:12%; z-index:0; width:146px; height:146px; transform:rotate(-8deg); color:var(--dsw-alias-brand-primary); opacity:.115; pointer-events:none; }
       .dct-rail-particles { position:absolute; inset:0; z-index:1; overflow:hidden; }
       .dct-ribbon { position:relative; z-index:1; isolation:isolate; display:flex; flex-direction:column; align-items:center; gap:5px; width:80px; max-width:100%; box-sizing:border-box; padding:15px 6px 29px 7px; color:var(--dsw-alias-label-primary); }
@@ -628,6 +634,33 @@ window.__ModuleLoader__.load({
           return h('circle', { key: 's' + i, cx: +(32 + Math.cos(a) * 6.5).toFixed(1), cy: +(32 + Math.sin(a) * 6.5).toFixed(1), r: .75, fill: '#fff4d0', opacity: .8, stroke: 'none' });
         }),
         h('path', { d: 'M12 16c3-4 7-3 6 1M50 48c4-2 7 1 4 4', opacity: .45 }));
+    }
+
+    function ClannadWordmark() {
+      const blossom = (cx, cy, r, key) => h('g', { key, transform: `translate(${cx} ${cy})` },
+        ...[0, 72, 144, 216, 288].map((a) => h('ellipse', { key: a, cx: 0, cy: -r * .62, rx: r * .44, ry: r * .6, fill: a === 0 ? '#f4b5c8' : '#f0a5bd', opacity: .85, transform: `rotate(${a})` })),
+        h('circle', { r: r * .22, fill: '#f5d27a', opacity: .9 }));
+      const kana = [
+        ['ku', 110, 'M4 2C4 8 2 13 -1 17M4 6H16C15 13 10 18 3 21'],
+        ['ra', 135, 'M2 3H17M4 9H18C17 16 12 20 4 22'],
+        ['na', 160, 'M1 8H20M11 1V21M11 10C9 15 5 19 1 21'],
+        ['do', 185, 'M8 2V21M13 2L16 6M17 10L14 13'],
+      ];
+      return h('svg', { viewBox: '0 0 300 124', className: 'dct-clannad-logo', 'aria-hidden': true, focusable: false, fill: 'none' },
+        h('path', { d: 'M3 23C10 12 21 9 33 5', stroke: '#b78a99', strokeWidth: 1.1, opacity: .6, strokeLinecap: 'round' }),
+        h('path', { d: 'M11 15C5 14 1 17 2 23C8 23 11 20 11 15Z', fill: '#aabf9d', opacity: .72 }),
+        blossom(13, 8, 4.2, 'b1'), blossom(26, 4.6, 3.4, 'b2'), blossom(34, 12, 2.8, 'b3'),
+        h('g', { stroke: 'currentColor', strokeWidth: 2.7, strokeLinecap: 'round', strokeLinejoin: 'round' },
+          h('path', { transform: 'translate(24 37)', d: 'M29 7C24 2 15 0 8 5C2 10 0 18 0 24C0 32 5 39 14 42C21 44 28 42 30 37' }),
+          h('path', { transform: 'translate(60 37)', d: 'M2 0V42H25' }),
+          h('path', { transform: 'translate(92 37)', d: 'M0 42L17 0L34 42M7 27H27' }),
+          h('path', { transform: 'translate(133 37)', d: 'M0 42V0L33 42V0' }),
+          h('path', { transform: 'translate(174 37)', d: 'M0 42V0L33 42V0' }),
+          h('path', { transform: 'translate(215 37)', d: 'M0 42L17 0L34 42M7 27H27' }),
+          h('path', { transform: 'translate(257 37)', d: 'M0 0V42H13C24 42 32 34 32 21C32 8 24 0 12 0Z' })),
+        h('g', { stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' },
+          h('path', { d: 'M80 104H98M216 104H234' }),
+          ...kana.map(([key, x, d]) => h('path', { key, transform: `translate(${x} 92)`, d }))));
     }
 
     function gardenStarD(cx, cy, radius, inner = .44) {
@@ -1242,6 +1275,7 @@ window.__ModuleLoader__.load({
           },
         },
         h('div', { className: 'dct-page-rules', 'aria-hidden': true }),
+        h('div', { className: 'dct-page-logo', 'aria-hidden': true }, h(ClannadWordmark, null)),
         h('div', { className: 'dct-rail dct-rail-left' },
           showArt && h('img', { className: 'dct-rail-bg', src: route.backdrop, alt: '', loading: 'eager', decoding: 'async' }),
           h('span', { className: 'dct-rail-glyph', 'aria-hidden': true }, tr(route.tagKey)),
@@ -1260,7 +1294,9 @@ window.__ModuleLoader__.load({
             h('span', { className: 'dct-tassel', 'aria-hidden': true },
               h('span', { className: 'dct-tassel-cord' }),
               h('span', { className: 'dct-tassel-tag' }, route.glyph))),
-          showArt && h(ArtWordVertical, { key: 'art-vertical', glyph: art.vertical.glyph, caption: art.vertical.caption, seal: route.glyph })),
+          showArt && h(ArtWordVertical, { key: 'art-vertical', glyph: art.vertical.glyph, caption: art.vertical.caption, seal: route.glyph }),
+          h('div', { key: 'logo-sticker', className: 'dct-logo-sticker', 'aria-hidden': true },
+            h(ClannadWordmark, null))),
         h('div', { className: 'dct-rail dct-rail-right' },
           showArt && h('img', { className: 'dct-rail-bg', src: route.backdrop, alt: '', loading: 'eager', decoding: 'async' }),
           showMotion && h('div', { className: 'dct-rail-particles' }, railParticles(route, 0, 8)),
