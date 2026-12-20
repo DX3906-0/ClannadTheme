@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-clannad-theme",
-  "version": "7.2.0",
+  "version": "7.3.0",
   "private": true,
   "type": "module",
   "description": "Shiori: a CLANNAD visual-novel stationery theme for DSH with route bookmarks, illustrated tanzaku plates, paper palettes and rotation.",

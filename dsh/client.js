@@ -387,24 +387,24 @@ window.__ModuleLoader__.load({
       .dct-art-vertical { left:1px; top:12%; width:44px; height:96px; padding:0; transform:rotate(-4deg); transform-origin:50% -4px; clip-path:polygon(2% 3%,92% 0,100% 8%,97% 92%,90% 100%,5% 97%,0 86%,3% 46%); background:linear-gradient(155deg, color-mix(in srgb,var(--dsw-alias-bg-layer-2) 94%,var(--dct-route)) 0%, var(--dsw-alias-bg-layer-2) 55%, color-mix(in srgb,var(--dsw-alias-bg-layer-1) 88%,var(--dct-route)) 100%); }
       .dct-art-vertical::before { content:""; position:absolute; top:-4px; left:50%; z-index:3; width:18px; height:8px; transform:translateX(-50%) rotate(-3deg); background:color-mix(in srgb,var(--dct-route) 30%,var(--dsw-alias-bg-layer-2)); opacity:.85; }
       .dct-art-vertical-glyph { position:absolute; left:4px; top:12px; font-family:"DCT Shiori Brush","DCT Shiori Display",serif; font-size:31px; font-weight:400; line-height:.92; color:var(--dsw-alias-label-primary); text-shadow:2px 1px 0 color-mix(in srgb,var(--dct-route) 27%,transparent); }
-      .dct-art-vertical-caption { position:absolute; right:2px; top:11px; writing-mode:vertical-rl; text-orientation:mixed; max-height:76px; overflow:hidden; font-family:var(--dct-font-display); font-size:5.5px; font-weight:600; letter-spacing:.18em; line-height:1.15; text-transform:uppercase; color:var(--dsw-alias-label-secondary); white-space:nowrap; }
+      .dct-art-vertical-caption { position:absolute; right:2px; top:11px; writing-mode:vertical-rl; text-orientation:mixed; max-height:82px; overflow:hidden; font-family:var(--dct-font-display); font-size:5.8px; font-weight:600; letter-spacing:.16em; line-height:1.15; text-transform:uppercase; color:var(--dsw-alias-label-secondary); white-space:nowrap; }
       .dct-art-vertical-seal { position:absolute; left:4px; bottom:5px; display:flex; align-items:center; justify-content:center; width:15px; height:15px; border:1px solid color-mix(in srgb,var(--dct-route) 60%,var(--dsw-alias-border-l2)); border-radius:50%; color:var(--dct-route); font-family:"DCT Shiori Brush",serif; font-size:10px; line-height:1; opacity:.85; }
       .dct-art-card { right:-1px; top:17%; width:82px; height:53px; padding:5px 6px 4px 8px; overflow:hidden; transform:rotate(4deg); transform-origin:50% -4px; clip-path:polygon(1% 6%,96% 0,100% 14%,97% 93%,91% 100%,3% 96%,0 81%,2% 44%); background:linear-gradient(140deg, var(--dsw-alias-bg-layer-2) 0%, color-mix(in srgb,var(--dsw-alias-bg-layer-2) 86%,var(--dct-route)) 100%); }
       .dct-art-card::before { content:""; position:absolute; top:-3px; left:16px; width:24px; height:7px; transform:rotate(-3deg); background:color-mix(in srgb,var(--dct-route) 30%,var(--dsw-alias-bg-layer-2)); opacity:.82; }
       .dct-art-card-number { position:absolute; right:3px; bottom:-4px; z-index:0; font-family:var(--dct-font-display); font-size:27px; font-weight:600; line-height:1; letter-spacing:-.04em; color:var(--dct-route); opacity:.15; }
       .dct-art-card-text { position:relative; z-index:1; display:block; font-family:"DCT Shiori Brush","DCT Shiori Display",serif; font-size:25px; line-height:1; letter-spacing:-.02em; color:var(--dsw-alias-label-primary); text-shadow:2px 1px 0 color-mix(in srgb,var(--dct-route) 26%,transparent); }
-      .dct-art-card-caption { position:relative; z-index:1; display:block; margin-top:1px; font-family:var(--dct-font-display); font-size:5.8px; font-weight:600; letter-spacing:.19em; line-height:1.2; text-transform:uppercase; color:var(--dsw-alias-label-secondary); white-space:nowrap; }
+      .dct-art-card-caption { position:relative; z-index:1; display:block; margin-top:1px; font-family:var(--dct-font-display); font-size:6.3px; font-weight:600; letter-spacing:.17em; line-height:1.2; text-transform:uppercase; color:var(--dsw-alias-label-secondary); white-space:nowrap; }
       .dct-art-card-rule { position:relative; z-index:1; display:block; width:24px; height:1px; margin-top:3px; background:linear-gradient(90deg,var(--dct-route),transparent); opacity:.55; }
       .dct-art-stamp { right:5px; bottom:15%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; width:46px; height:46px; border-radius:50%; transform:rotate(-6deg); transform-origin:50% -4px; background:radial-gradient(circle at 35% 30%, var(--dsw-alias-bg-layer-2), color-mix(in srgb,var(--dsw-alias-bg-layer-1) 88%,var(--dct-route))); }
       .dct-art-stamp::before { content:""; position:absolute; inset:3px; border:1px dashed color-mix(in srgb,var(--dct-route) 48%,var(--dsw-alias-border-l2)); border-radius:50%; opacity:.65; }
       .dct-art-stamp-word { position:relative; z-index:1; font-family:"DCT Shiori Brush","DCT Shiori Display",serif; font-size:15.5px; line-height:1; letter-spacing:.01em; color:var(--dsw-alias-label-primary); text-shadow:1px 1px 0 color-mix(in srgb,var(--dct-route) 28%,transparent); }
-      .dct-art-stamp-caption { position:relative; z-index:1; font-family:var(--dct-font-display); font-size:5.2px; font-weight:600; letter-spacing:.13em; line-height:1; text-transform:uppercase; color:var(--dsw-alias-label-secondary); white-space:nowrap; }
+      .dct-art-stamp-caption { position:relative; z-index:1; font-family:var(--dct-font-display); font-size:5.5px; font-weight:600; letter-spacing:.1em; line-height:1; text-transform:uppercase; color:var(--dsw-alias-label-secondary); white-space:nowrap; }
       @keyframes dct-sway { from { rotate:-2.2deg; } to { rotate:2.2deg; } }
       @keyframes dct-twinkle { from { opacity:.5; scale:.94; } to { opacity:1; scale:1.06; } }
       @keyframes dct-scrap-sway { from { rotate:-1.5deg; } to { rotate:1.5deg; } }
       .dct-folio[data-paused="1"] .dct-sway, .dct-folio[data-paused="1"] .dct-light, .dct-folio[data-paused="1"] .dct-art-vertical, .dct-folio[data-paused="1"] .dct-art-card, .dct-folio[data-paused="1"] .dct-art-stamp { animation-play-state:paused; }
       @media (prefers-reduced-motion: reduce) { .dct-sway, .dct-light, .dct-art-vertical, .dct-art-card, .dct-art-stamp { animation:none; } }
-      .dct-rail-emblem-watermark { position:absolute; right:-30px; bottom:11%; z-index:0; width:168px; height:168px; transform:rotate(-8deg); color:var(--dsw-alias-brand-primary); opacity:.16; pointer-events:none; }
+      .dct-rail-emblem-watermark { position:absolute; right:-22px; bottom:12%; z-index:0; width:146px; height:146px; transform:rotate(-8deg); color:var(--dsw-alias-brand-primary); opacity:.115; pointer-events:none; }
       .dct-rail-particles { position:absolute; inset:0; z-index:1; overflow:hidden; }
       .dct-ribbon { position:relative; z-index:1; isolation:isolate; display:flex; flex-direction:column; align-items:center; gap:5px; width:80px; max-width:100%; box-sizing:border-box; padding:15px 6px 29px 7px; color:var(--dsw-alias-label-primary); }
       .dct-ribbon::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, color-mix(in srgb, var(--dsw-alias-bg-layer-2) 95%, var(--dsw-alias-brand-primary)) 0%, color-mix(in srgb, var(--dsw-alias-bg-layer-1) 96%, var(--dsw-alias-brand-primary)) 100%), repeating-linear-gradient(180deg, transparent 0 6px, color-mix(in srgb, var(--dsw-alias-brand-primary) 22%, transparent) 6px 7px); background-size:auto, 1px 100%; background-position:0 0, 9px 0; background-repeat:no-repeat; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 34%, var(--dsw-alias-border-l2)); border-left:3px solid var(--dsw-alias-brand-primary); border-radius:2px 6px 6px 2px; clip-path:polygon(0 0, 100% 0, 100% calc(100% - 12px), 50% 100%, 0 calc(100% - 12px)); box-shadow:inset 0 1px 0 rgba(255,255,255,.55); filter:drop-shadow(0 1px 0 color-mix(in srgb, var(--dsw-alias-brand-primary) 30%, transparent)); }
@@ -711,7 +711,8 @@ window.__ModuleLoader__.load({
           gardenLight(108, 35, 4.4, g.lights[0], '-1s'), gardenLight(108, 54, 3.6, g.lights[1], '-2.4s'), gardenLight(28, 29, 3.8, g.lights[1], '-1.7s')));
       }
       return h('div', { className: 'dct-garden dct-garden-top' },
-        h('svg', { viewBox: '0 0 120 170', preserveAspectRatio: 'xMidYMin meet', 'aria-hidden': true, focusable: false, className: 'dct-garden-svg' }, ...ch));
+        h('svg', { viewBox: '0 0 120 170', preserveAspectRatio: 'xMidYMin meet', 'aria-hidden': true, focusable: false, className: 'dct-garden-svg' },
+          h('g', { transform: props.place === 'right' ? 'translate(120 0) scale(-1 1)' : undefined }, ...ch)));
     }
 
     function GardenBottom(props) {
@@ -735,6 +736,7 @@ window.__ModuleLoader__.load({
       }
       return h('div', { className: 'dct-garden dct-garden-bottom', style: { bottom: 0, height: 'min(21vh, 150px)' } },
         h('svg', { viewBox: '0 0 120 110', preserveAspectRatio: 'xMidYMax meet', 'aria-hidden': true, focusable: false, className: 'dct-garden-svg' },
+          h('g', { transform: props.place === 'right' ? 'translate(120 0) scale(-1 1)' : undefined },
           h('g', { key: 'grass' },
             ...blades.map(([x, height, lean, delay], i) => h('path', {
               key: i, d: `M${x} 112Q${x + lean * .4} ${112 - height * .5} ${x + lean} ${112 - height}`,
@@ -751,7 +753,7 @@ window.__ModuleLoader__.load({
           h('g', { key: 'ground-dots' },
             h('circle', { cx: 15, cy: 101, r: 1.5, fill: g.bloom, opacity: .65, className: 'dct-light' }),
             h('circle', { cx: 47, cy: 104, r: 1.2, fill: g.bloom2, opacity: .7, className: 'dct-light', style: { animationDelay: '-1s' } }),
-            h('circle', { cx: 83, cy: 99, r: 1.4, fill: g.center, opacity: .6, className: 'dct-light', style: { animationDelay: '-2s' } }))));
+            h('circle', { cx: 83, cy: 99, r: 1.4, fill: g.center, opacity: .6, className: 'dct-light', style: { animationDelay: '-2s' } })))));
     }
 
     const defaultPreferences = { theme: 'nagisa', art: true, motion: true, rotate: false, interval: 30, rotateNextAt: 0 };
@@ -1072,7 +1074,7 @@ window.__ModuleLoader__.load({
           showArt && h('img', { className: 'dct-rail-bg', src: route.backdrop, alt: '', loading: 'eager', decoding: 'async' }),
           h('span', { className: 'dct-rail-glyph', 'aria-hidden': true }, tr(route.tagKey)),
           showArt && h(GardenTop, { key: 'garden-top-left', id: route.id, place: 'left' }),
-          showArt && h(GardenBottom, { key: 'garden-bottom-left', id: route.id }),
+          showArt && h(GardenBottom, { key: 'garden-bottom-left', id: route.id, place: 'left' }),
           h('div', { key: route.id, className: 'dct-ribbon' },
             h('span', { className: 'dct-wordmark' }, 'CLANNAD'),
             h('span', { className: 'dct-spine-kicker' }, kicker),
@@ -1093,7 +1095,7 @@ window.__ModuleLoader__.load({
           h('span', { key: route.id + '-no', className: 'dct-rail-no', 'aria-hidden': true }, route.no),
           showArt && h(Emblem, { className: 'dct-rail-emblem-watermark', kind: route.emblem }),
           showArt && h(GardenTop, { key: 'garden-top-right', id: route.id, place: 'right' }),
-          showArt && h(GardenBottom, { key: 'garden-bottom-right', id: route.id }),
+          showArt && h(GardenBottom, { key: 'garden-bottom-right', id: route.id, place: 'right' }),
           showArt && h(ArtWordCard, { key: 'art-card', no: route.no, text: art.card.text, caption: art.card.caption }),
           showArt && h(ArtWordStamp, { key: 'art-stamp', text: art.stamp.text, caption: art.stamp.caption }),
           showArt
