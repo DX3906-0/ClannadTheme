@@ -316,7 +316,7 @@ window.__ModuleLoader__.load({
       .dct-composer-tag-rule.is-reverse { transform:rotate(198deg); }
       .dct-shell-decor { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
       .dct-shell-decor * { pointer-events:none; }
-      .dct-grain-layer { position:absolute; inset:0; z-index:0; pointer-events:none; background-image:url("${paperGrain}"); background-repeat:repeat; background-size:176px 176px; opacity:.72; }
+      .dct-grain-layer { position:absolute; inset:0; z-index:0; pointer-events:none; background-image:url("${paperGrain}"); background-repeat:repeat; background-size:168px 168px; opacity:.9; }
       .dct-shell-edge { position:absolute; top:0; bottom:0; width:5px; opacity:.72; background:linear-gradient(180deg, color-mix(in srgb, var(--dct-route) 34%, var(--dsw-alias-bg-layer-2)) 0%, color-mix(in srgb, var(--dct-route) 15%, var(--dsw-alias-bg-layer-2)) 48%, color-mix(in srgb, var(--dct-route) 28%, var(--dsw-alias-bg-layer-2)) 100%), repeating-linear-gradient(180deg, transparent 0 33px, color-mix(in srgb, var(--dsw-alias-bg-base) 62%, transparent) 33px 34px); background-size:auto, 100% 100%; }
       .dct-shell-edge.is-left { left:0; border-right:1px solid color-mix(in srgb, var(--dct-route) 25%, transparent); }
       .dct-shell-edge.is-right { right:0; border-left:1px solid color-mix(in srgb, var(--dct-route) 25%, transparent); }
@@ -361,7 +361,7 @@ window.__ModuleLoader__.load({
       .dct-route-chip { display:inline-flex; align-items:center; gap:6px; padding:3px 9px 3px 8px; border:1px solid var(--dsw-alias-border-l2); border-left:2px solid var(--dsw-alias-brand-primary); border-radius:2px 7px 7px 2px; background:var(--dsw-alias-bg-layer-1); color:var(--dsw-alias-label-secondary); font-family:var(--dct-font-display); font-size:.78em; line-height:1.4; white-space:nowrap; }
       .dct-route-chip .dct-chip-emblem { display:block; width:17px; height:17px; color:var(--dct-route); flex:none; }
       .dct-folio { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
-      .dct-page-rules { position:absolute; top:0; bottom:0; z-index:0; left:calc(50% - var(--dsh-chat-end-inset, 0px) / 2 - var(--dsh-chat-content-width, 760px) / 2); width:var(--dsh-chat-content-width, 760px); pointer-events:none; background-image:repeating-linear-gradient(180deg, transparent 0 31px, color-mix(in srgb, var(--dsw-alias-label-primary) 6%, transparent) 31px 32px); background-position:0 9px; border-left:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 9%, transparent); border-right:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 7%, transparent); -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 4%, #000 93%, transparent 100%); mask-image:linear-gradient(180deg, transparent 0%, #000 4%, #000 93%, transparent 100%); }
+      .dct-page-rules { position:absolute; top:0; bottom:0; z-index:0; left:calc(50% - var(--dsh-chat-end-inset, 0px) / 2 - var(--dsh-chat-content-width, 760px) / 2); width:var(--dsh-chat-content-width, 760px); pointer-events:none; background-image:repeating-linear-gradient(180deg, transparent 0 31px, color-mix(in srgb, var(--dsw-alias-label-primary) 10%, transparent) 31px 32px); background-position:0 9px; border-left:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 13%, transparent); border-right:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 10%, transparent); -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 4%, #000 93%, transparent 100%); mask-image:linear-gradient(180deg, transparent 0%, #000 4%, #000 93%, transparent 100%); }
       .dct-folio .dct-rail { position:absolute; top:0; bottom:0; overflow:hidden; visibility:visible; }
       .dct-folio[data-compact="1"] .dct-rail { visibility:hidden; opacity:0; }
       .dct-folio .dct-rail-left { left:44px; right:calc(50% + var(--dsh-chat-end-inset, 0px) / 2 + var(--dsh-chat-content-width, 760px) / 2 + 26px); top:0; bottom:0; transform:none; display:flex; align-items:center; justify-content:center; overflow:visible; }
@@ -386,7 +386,7 @@ window.__ModuleLoader__.load({
       .dct-scrap-right-top::before { width:17px; height:6px; transform:translateX(-50%) rotate(3deg); }
       .dct-scrap-right-bottom { right:6px; bottom:16%; padding:4px 7px 3px; font-size:13px; --dct-rot:-3deg; background:color-mix(in srgb, var(--dsw-alias-bg-layer-2) 90%, var(--dct-route)); }
       .dct-scrap-right-bottom::before { width:15px; height:6px; }
-      .dct-art-vertical, .dct-art-card, .dct-art-stamp { position:absolute; z-index:2; box-sizing:border-box; color:var(--dsw-alias-label-primary); border:1px solid color-mix(in srgb, var(--dct-route) 28%, var(--dsw-alias-border-l2)); box-shadow:0 3px 7px -5px rgba(30,20,35,.42); animation:dct-scrap-sway 7.6s ease-in-out infinite alternate; }
+      .dct-art-vertical, .dct-art-card, .dct-art-stamp { position:absolute; z-index:2; box-sizing:border-box; color:var(--dsw-alias-label-primary); border:1px solid color-mix(in srgb, var(--dct-route) 28%, var(--dsw-alias-border-l2)); box-shadow:0 3px 7px -5px rgba(30,20,35,.42); filter:drop-shadow(0 2px 2px rgba(40,25,35,.16)) drop-shadow(0 6px 7px rgba(40,25,35,.06)); animation:dct-scrap-sway 7.6s ease-in-out infinite alternate; }
       .dct-art-vertical { left:1px; top:12%; width:44px; height:96px; padding:0; transform:rotate(-4deg); transform-origin:50% -4px; clip-path:polygon(2% 3%,92% 0,100% 8%,97% 92%,90% 100%,5% 97%,0 86%,3% 46%); background:linear-gradient(155deg, color-mix(in srgb,var(--dsw-alias-bg-layer-2) 94%,var(--dct-route)) 0%, var(--dsw-alias-bg-layer-2) 55%, color-mix(in srgb,var(--dsw-alias-bg-layer-1) 88%,var(--dct-route)) 100%); }
       .dct-art-vertical::before { content:""; position:absolute; top:-4px; left:50%; z-index:3; width:18px; height:8px; transform:translateX(-50%) rotate(-3deg); background:color-mix(in srgb,var(--dct-route) 30%,var(--dsw-alias-bg-layer-2)); opacity:.85; }
       .dct-art-vertical-glyph { position:absolute; left:4px; top:12px; font-family:"DCT Shiori Brush","DCT Shiori Display",serif; font-size:31px; font-weight:400; line-height:.92; color:var(--dsw-alias-label-primary); text-shadow:2px 1px 0 color-mix(in srgb,var(--dct-route) 27%,transparent); }
@@ -394,12 +394,14 @@ window.__ModuleLoader__.load({
       .dct-art-vertical-seal { position:absolute; left:4px; bottom:5px; display:flex; align-items:center; justify-content:center; width:15px; height:15px; border:1px solid color-mix(in srgb,var(--dct-route) 60%,var(--dsw-alias-border-l2)); border-radius:50%; color:var(--dct-route); font-family:"DCT Shiori Brush",serif; font-size:10px; line-height:1; opacity:.85; }
       .dct-art-card { right:-1px; top:17%; width:82px; height:53px; padding:5px 6px 4px 8px; overflow:hidden; transform:rotate(4deg); transform-origin:50% -4px; clip-path:polygon(1% 6%,96% 0,100% 14%,97% 93%,91% 100%,3% 96%,0 81%,2% 44%); background:linear-gradient(140deg, var(--dsw-alias-bg-layer-2) 0%, color-mix(in srgb,var(--dsw-alias-bg-layer-2) 86%,var(--dct-route)) 100%); }
       .dct-art-card::before { content:""; position:absolute; top:-3px; left:16px; width:24px; height:7px; transform:rotate(-3deg); background:color-mix(in srgb,var(--dct-route) 30%,var(--dsw-alias-bg-layer-2)); opacity:.82; }
+      .dct-art-card::after { content:""; position:absolute; right:-1px; bottom:-1px; z-index:2; width:13px; height:13px; background:linear-gradient(135deg, transparent 48%, color-mix(in srgb,var(--dsw-alias-bg-layer-1) 78%,var(--dct-route)) 50%); opacity:.9; }
       .dct-art-card-number { position:absolute; right:3px; bottom:-4px; z-index:0; font-family:var(--dct-font-display); font-size:27px; font-weight:600; line-height:1; letter-spacing:-.04em; color:var(--dct-route); opacity:.15; }
-      .dct-art-card-text { position:relative; z-index:1; display:block; font-family:"DCT Shiori Brush","DCT Shiori Display",serif; font-size:25px; line-height:1; letter-spacing:-.02em; color:var(--dsw-alias-label-primary); text-shadow:2px 1px 0 color-mix(in srgb,var(--dct-route) 26%,transparent); }
+      .dct-art-card-text { position:relative; z-index:1; display:block; font-family:"DCT Shiori Brush","DCT Shiori Display",serif; font-size:25px; line-height:1; letter-spacing:-.02em; color:var(--dsw-alias-label-primary); background:linear-gradient(160deg, var(--dsw-alias-label-primary) 18%, color-mix(in srgb,var(--dsw-alias-label-primary) 62%,var(--dct-route)) 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(1px 1px 0 color-mix(in srgb,var(--dct-route) 30%,transparent)); }
       .dct-art-card-caption { position:relative; z-index:1; display:block; margin-top:1px; font-family:var(--dct-font-display); font-size:6.3px; font-weight:600; letter-spacing:.17em; line-height:1.2; text-transform:uppercase; color:var(--dsw-alias-label-secondary); white-space:nowrap; }
       .dct-art-card-rule { position:relative; z-index:1; display:block; width:24px; height:1px; margin-top:3px; background:linear-gradient(90deg,var(--dct-route),transparent); opacity:.55; }
       .dct-art-stamp { right:5px; bottom:15%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; width:46px; height:46px; border-radius:50%; transform:rotate(-6deg); transform-origin:50% -4px; background:radial-gradient(circle at 35% 30%, var(--dsw-alias-bg-layer-2), color-mix(in srgb,var(--dsw-alias-bg-layer-1) 88%,var(--dct-route))); }
       .dct-art-stamp::before { content:""; position:absolute; inset:3px; border:1px dashed color-mix(in srgb,var(--dct-route) 48%,var(--dsw-alias-border-l2)); border-radius:50%; opacity:.65; }
+      .dct-art-stamp::after { content:""; position:absolute; inset:4px; border-radius:50%; pointer-events:none; background:radial-gradient(circle at 72% 26%, color-mix(in srgb,var(--dct-route) 30%,transparent) 0 1px, transparent 1.5px), radial-gradient(circle at 22% 70%, color-mix(in srgb,var(--dct-route) 22%,transparent) 0 1px, transparent 1.6px), radial-gradient(circle at 60% 86%, color-mix(in srgb,var(--dct-route) 18%,transparent) 0 1px, transparent 1.5px); opacity:.75; }
       .dct-art-stamp-word { position:relative; z-index:1; font-family:"DCT Shiori Brush","DCT Shiori Display",serif; font-size:15.5px; line-height:1; letter-spacing:.01em; color:var(--dsw-alias-label-primary); text-shadow:1px 1px 0 color-mix(in srgb,var(--dct-route) 28%,transparent); }
       .dct-art-stamp-caption { position:relative; z-index:1; font-family:var(--dct-font-display); font-size:5.5px; font-weight:600; letter-spacing:.1em; line-height:1; text-transform:uppercase; color:var(--dsw-alias-label-secondary); white-space:nowrap; }
       @keyframes dct-sway { from { rotate:-2.2deg; } to { rotate:2.2deg; } }
@@ -565,27 +567,53 @@ window.__ModuleLoader__.load({
       return 'M' + pts.join('L') + 'Z';
     }
     function gardenFlower(cx, cy, radius, petal, centerColor, delay = '0s', duration = '8.5s') {
+      const R = radius * .86;
       const petals = [];
       for (let i = 0; i < 5; i++) {
-        const a = -Math.PI / 2 + i * 2 * Math.PI / 5;
-        petals.push(h('circle', {
-          key: i, cx: +(cx + Math.cos(a) * radius * .58).toFixed(1), cy: +(cy + Math.sin(a) * radius * .58).toFixed(1),
-          r: +(radius * .48).toFixed(1), fill: petal, opacity: .9,
-        }));
+        petals.push(h('g', { key: i, transform: `rotate(${i * 72} ${cx} ${cy})` },
+          h('path', {
+            d: `M${cx} ${cy - R * .12}C${cx - R * .62} ${cy - R * .34} ${cx - R * .68} ${cy - R * 1.12} ${cx} ${cy - R * 1.34}C${cx + R * .68} ${cy - R * 1.12} ${cx + R * .62} ${cy - R * .34} ${cx} ${cy - R * .12}Z`,
+            fill: petal, opacity: .89, stroke: '#5a3340', strokeWidth: .35, strokeOpacity: .14,
+          }),
+          h('path', { d: `M${cx} ${cy - R * .3}Q${cx - R * .13} ${cy - R * .7} ${cx} ${cy - R * 1.06}`, fill: 'none', stroke: '#ffffff', strokeWidth: .38, opacity: .34 }),
+          h('path', { d: `M${cx - R * .13} ${cy - R * .48}Q${cx + R * .08} ${cy - R * .76} ${cx + R * .25} ${cy - R * 1.02}`, fill: 'none', stroke: '#5a3340', strokeWidth: .3, opacity: .18 })));
+      }
+      const stamens = [];
+      for (let i = 0; i < 5; i++) {
+        const a = -Math.PI / 2 + i * 2 * Math.PI / 5 + Math.PI / 5;
+        const sx = +(cx + Math.cos(a) * R * .48).toFixed(1);
+        const sy = +(cy + Math.sin(a) * R * .48).toFixed(1);
+        stamens.push(h('line', { key: 's' + i, x1: cx, y1: cy, x2: sx, y2: sy, stroke: centerColor, strokeWidth: .5, opacity: .72 }));
+        stamens.push(h('circle', { key: 'd' + i, cx: sx, cy: sy, r: +(R * .085).toFixed(2), fill: '#fff8e8', stroke: centerColor, strokeWidth: .3, opacity: .92 }));
       }
       return h('g', { className: 'dct-sway', style: { animationDelay: delay, animationDuration: duration } },
-        ...petals, h('circle', { cx, cy, r: +(radius * .24).toFixed(1), fill: centerColor, opacity: .96 }));
+        h('circle', { cx, cy, r: +(R * 1.95).toFixed(1), fill: petal, opacity: .085 }),
+        ...petals,
+        h('circle', { cx, cy, r: +(R * .33).toFixed(1), fill: centerColor, opacity: .95 }),
+        h('circle', { cx: +(cx - R * .09).toFixed(1), cy: +(cy - R * .11).toFixed(1), r: +(R * .13).toFixed(1), fill: '#ffffff', opacity: .32 }),
+        ...stamens);
     }
     function gardenLeaf(cx, cy, rx, ry, rot, fill, delay = '0s', duration = '9.5s') {
+      const d = `M${cx - rx} ${cy}C${cx - rx * .35} ${cy - ry * 1.25} ${cx + rx * .55} ${cy - ry * 1.15} ${cx + rx} ${cy}C${cx + rx * .5} ${cy + ry * 1.15} ${cx - rx * .25} ${cy + ry * 1.25} ${cx - rx} ${cy}Z`;
       return h('g', { transform: `rotate(${rot} ${cx} ${cy})` },
-        h('ellipse', { cx, cy, rx, ry, fill, opacity: .8, className: 'dct-sway', style: { animationDelay: delay, animationDuration: duration } }));
+        h('g', { className: 'dct-sway', style: { animationDelay: delay, animationDuration: duration } },
+          h('path', { d, fill, opacity: .88, stroke: '#2f3a2c', strokeWidth: .35, strokeOpacity: .2 }),
+          h('path', { d: `M${cx - rx * .72} ${cy}Q${cx - rx * .05} ${cy - ry * .2} ${cx + rx * .72} ${cy}`, fill: 'none', stroke: '#31402d', strokeWidth: .45, opacity: .28 }),
+          h('path', { d: `M${cx - rx * .35} ${cy}L${cx - rx * .05} ${cy - ry * .55}M${cx + rx * .1} ${cy - ry * .04}L${cx + rx * .36} ${cy - ry * .5}M${cx - rx * .05} ${cy + ry * .06}L${cx + rx * .18} ${cy + ry * .5}`, fill: 'none', stroke: '#31402d', strokeWidth: .35, opacity: .2 }),
+          h('ellipse', { cx: cx - rx * .25, cy: cy - ry * .35, rx: rx * .32, ry: ry * .2, fill: '#ffffff', opacity: .18 })));
     }
     function gardenLight(cx, cy, radius, color, delay = '0s', duration = '4.2s') {
+      const r = radius;
       return h('g', null,
-        h('circle', { cx, cy, r: radius * 2.1, fill: color, opacity: .17, className: 'dct-light', style: { animationDelay: delay, animationDuration: duration } }),
-        h('circle', { cx, cy, r: radius, fill: color, opacity: .92, className: 'dct-light', style: { animationDelay: delay, animationDuration: duration } }),
-        h('circle', { cx, cy, r: radius + .55, fill: 'none', stroke: color, strokeWidth: .55, opacity: .48 }),
-        h('circle', { cx: cx - radius * .3, cy: cy - radius * .32, r: radius * .3, fill: '#ffffff', opacity: .55 }));
+        h('circle', { cx, cy, r: r * 2.25, fill: color, opacity: .13, className: 'dct-light', style: { animationDelay: delay, animationDuration: duration } }),
+        h('path', { d: `M${cx - r * .46} ${cy - r * 1.2}H${cx + r * .46}`, stroke: '#8a6f60', strokeWidth: .65, opacity: .55, strokeLinecap: 'round' }),
+        h('path', { d: `M${cx} ${cy - r * 1.15}C${cx + r * .92} ${cy - r * 1.02} ${cx + r * .92} ${cy + r * 1.02} ${cx} ${cy + r * 1.15}C${cx - r * .92} ${cy + r * 1.02} ${cx - r * .92} ${cy - r * 1.02} ${cx} ${cy - r * 1.15}Z`, fill: color, opacity: .9, className: 'dct-light', style: { animationDelay: delay, animationDuration: duration } }),
+        h('path', { d: `M${cx - r * .38} ${cy - r * .88}Q${cx - r * .72} ${cy} ${cx - r * .38} ${cy + r * .88}M${cx + r * .38} ${cy - r * .88}Q${cx + r * .72} ${cy} ${cx + r * .38} ${cy + r * .88}`, fill: 'none', stroke: '#7c4e5e', strokeWidth: .42, opacity: .27 }),
+        h('path', { d: `M${cx - r * .12} ${cy - r * 1.08}Q${cx - r * .28} ${cy} ${cx - r * .12} ${cy + r * 1.08}M${cx + r * .12} ${cy - r * 1.08}Q${cx + r * .28} ${cy} ${cx + r * .12} ${cy + r * 1.08}`, fill: 'none', stroke: '#7c4e5e', strokeWidth: .34, opacity: .19 }),
+        h('ellipse', { cx: cx - r * .34, cy: cy - r * .45, rx: r * .22, ry: r * .38, fill: '#ffffff', opacity: .46, transform: `rotate(-18 ${cx - r * .34} ${cy - r * .45})` }),
+        h('path', { d: `M${cx - r * .3} ${cy + r * 1.16}H${cx + r * .3}`, stroke: '#8a6f60', strokeWidth: .65, opacity: .55, strokeLinecap: 'round' }),
+        h('path', { d: `M${cx} ${cy + r * 1.2}V${cy + r * 1.62}`, stroke: '#b48b75', strokeWidth: .45, opacity: .5 }),
+        h('circle', { cx, cy: cy + r * 1.72, r: r * .13, fill: '#b48b75', opacity: .5 }));
     }
     function gardenDangoBall(cx, cy, radius, fill, rim, delay) {
       return h('g', { className: 'dct-sway', style: { animationDelay: delay, animationDuration: '8.8s' } },
