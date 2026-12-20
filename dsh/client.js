@@ -453,7 +453,7 @@ window.__ModuleLoader__.load({
       .dct-sidebar-bookmark svg { display:block; width:22px; height:22px; flex:none; color:currentColor; }
       .dct-sidebar-bookmark-label { color:var(--dsw-alias-label-primary); font-family:var(--dct-font-display); font-size:12px; font-weight:600; white-space:nowrap; }
       .dct-compact-bookmark { display:flex; align-items:center; gap:6px; margin:2px auto 0; padding:4px 11px 4px 8px; border:1px solid var(--dsw-alias-border-l2); border-left:3px solid var(--dct-route); border-radius:2px 8px 8px 2px; background:var(--dsw-alias-bg-layer-1); color:var(--dsw-alias-label-secondary); font-family:var(--dct-font-display); font-size:11px; font-weight:600; line-height:1.4; white-space:nowrap; cursor:pointer; }
-      .dct-compact-bookmark svg { display:block; width:22px; height:10px; flex:none; color:var(--dct-route); }
+      .dct-compact-bookmark svg { display:block; width:18px; height:18px; flex:none; color:var(--dct-route); }
       .dct-compact-bookmark:hover { border-color:var(--dsw-alias-brand-primary); color:var(--dsw-alias-label-primary); }
       .dct-particle { position:absolute; display:block; pointer-events:none; opacity:0; animation-iteration-count:infinite; animation-timing-function:linear; will-change:transform, opacity; }
       .dct-particle.petal { border-radius:80% 0 80% 0; background:var(--dct-decor); animation-name:dct-fall; }
@@ -505,25 +505,61 @@ window.__ModuleLoader__.load({
     }
 
     function Emblem(props) {
-      const common = { viewBox: '0 0 64 64', fill: 'none', stroke: 'currentColor', strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: false, className: props.className };
       const k = props.kind;
+      const reactId = typeof React.useId === 'function' ? React.useId() : '';
+      const uid = 'dct-' + (String(reactId).replace(/[^a-zA-Z0-9_-]/g, '') || k || 'x');
+      const common = { viewBox: '0 0 64 64', fill: 'none', stroke: 'currentColor', strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: false, className: props.className };
       if (k === 'dango') {
         return h('svg', common,
-          h('path', { d: 'M32 8v48' }),
-          h('circle', { cx: 32, cy: 21, r: 9, fill: '#f2a9bd' }),
-          h('circle', { cx: 32, cy: 36, r: 9, fill: '#fff8ee' }),
-          h('circle', { cx: 32, cy: 51, r: 9, fill: '#a9d3a2' }),
-          h('circle', { cx: 29, cy: 20, r: 1, fill: 'currentColor', stroke: 'none' }),
-          h('circle', { cx: 35, cy: 20, r: 1, fill: 'currentColor', stroke: 'none' }));
+          h('defs', null,
+            h('radialGradient', { id: uid + 'p', cx: '32%', cy: '25%', r: '82%' },
+              h('stop', { offset: '0%', stopColor: '#fff5f6' }), h('stop', { offset: '48%', stopColor: '#f6b6c7' }), h('stop', { offset: '100%', stopColor: '#d97893' })),
+            h('radialGradient', { id: uid + 'c', cx: '32%', cy: '25%', r: '82%' },
+              h('stop', { offset: '0%', stopColor: '#fffaf2' }), h('stop', { offset: '50%', stopColor: '#f7efe0' }), h('stop', { offset: '100%', stopColor: '#dbc8b0' })),
+            h('radialGradient', { id: uid + 'g', cx: '32%', cy: '25%', r: '82%' },
+              h('stop', { offset: '0%', stopColor: '#f3f8eb' }), h('stop', { offset: '50%', stopColor: '#b9d7a4' }), h('stop', { offset: '100%', stopColor: '#83ad80' }))),
+          h('path', { d: 'M32 5v54', stroke: '#c79a70', strokeWidth: 1.25 }),
+          h('path', { d: 'M29 59l3 6 3-6z', fill: '#b98a63', stroke: 'none' }),
+          h('ellipse', { cx: 33.4, cy: 31, rx: 10, ry: 25, fill: '#5a3340', opacity: .08, stroke: 'none' }),
+          h('circle', { cx: 32, cy: 18, r: 8.5, fill: `url(#${uid}p)`, stroke: '#c56e88', strokeWidth: .7, strokeOpacity: .55 }),
+          h('circle', { cx: 32, cy: 31, r: 8.8, fill: `url(#${uid}c)`, stroke: '#c6ad8b', strokeWidth: .7, strokeOpacity: .55 }),
+          h('circle', { cx: 32, cy: 44, r: 8.3, fill: `url(#${uid}g)`, stroke: '#6f936d', strokeWidth: .7, strokeOpacity: .55 }),
+          h('ellipse', { cx: 28.6, cy: 14.4, rx: 2.5, ry: 1.3, fill: '#ffffff', opacity: .62, transform: 'rotate(-28 28.6 14.4)' }),
+          h('ellipse', { cx: 28.5, cy: 27.3, rx: 2.6, ry: 1.35, fill: '#ffffff', opacity: .62, transform: 'rotate(-28 28.5 27.3)' }),
+          h('ellipse', { cx: 28.7, cy: 40.4, rx: 2.4, ry: 1.3, fill: '#ffffff', opacity: .58, transform: 'rotate(-28 28.7 40.4)' }),
+          h('circle', { cx: 29, cy: 18, r: .9, fill: '#6f5862', stroke: 'none', opacity: .75 }), h('circle', { cx: 35, cy: 18, r: .9, fill: '#6f5862', stroke: 'none', opacity: .75 }),
+          h('path', { d: 'M30 21Q32 22.7 34 21', fill: 'none', stroke: '#6f5862', strokeWidth: .65, strokeLinecap: 'round', opacity: .62 }),
+          h('circle', { cx: 29, cy: 31, r: .9, fill: '#6f5862', stroke: 'none', opacity: .75 }), h('circle', { cx: 35, cy: 31, r: .9, fill: '#6f5862', stroke: 'none', opacity: .75 }),
+          h('path', { d: 'M30 34Q32 35.7 34 34', fill: 'none', stroke: '#6f5862', strokeWidth: .65, strokeLinecap: 'round', opacity: .62 }),
+          h('circle', { cx: 29, cy: 44, r: .9, fill: '#6f5862', stroke: 'none', opacity: .75 }), h('circle', { cx: 35, cy: 44, r: .9, fill: '#6f5862', stroke: 'none', opacity: .75 }),
+          h('path', { d: 'M30 47Q32 48.7 34 47', fill: 'none', stroke: '#6f5862', strokeWidth: .65, strokeLinecap: 'round', opacity: .62 }),
+          h('path', { d: 'M41 11C47 7 54 8 58 13C52 15 46 15 41 11Z', fill: '#8fb689', opacity: .8, stroke: 'none' }),
+          h('path', { d: 'M40 13C44 17 44 21 41 24', fill: 'none', stroke: '#8fb689', strokeWidth: 1, opacity: .55 }));
       }
       if (k === 'violet') {
+        const violet = (cx, cy, r, key) => h('g', { key, transform: `translate(${cx} ${cy})` },
+          ...[0, 72, 144, 216, 288].map((a) => h('path', {
+            key: a, transform: `rotate(${a})`,
+            d: `M0 ${-r * .15}C${-r * .56} ${-r * .4} ${-r * .52} ${-r * .92} 0 ${-r * 1.12}C${r * .52} ${-r * .92} ${r * .56} ${-r * .4} 0 ${-r * .15}Z`,
+            fill: 'currentColor', opacity: .32, stroke: 'none',
+          })),
+          ...[36, 108, 180, 252, 324].map((a) => h('path', {
+            key: 'i' + a, transform: `rotate(${a})`,
+            d: `M0 ${-r * .14}C${-r * .3} ${-r * .3} ${-r * .28} ${-r * .66} 0 ${-r * .8}C${r * .28} ${-r * .66} ${r * .3} ${-r * .3} 0 ${-r * .14}Z`,
+            fill: '#ffffff', opacity: .25, stroke: 'none',
+          })),
+          h('circle', { r: r * .25, fill: '#f4d77e', stroke: 'none' }),
+          h('circle', { cx: -r * .08, cy: -r * .08, r: r * .09, fill: '#ffffff', stroke: 'none', opacity: .8 }));
         return h('svg', common,
-          h('circle', { cx: 24, cy: 20, r: 8, fill: 'currentColor', opacity: .23 }),
-          h('circle', { cx: 38, cy: 24, r: 8, fill: 'currentColor', opacity: .23 }),
-          h('circle', { cx: 36, cy: 38, r: 8, fill: 'currentColor', opacity: .23 }),
-          h('circle', { cx: 21, cy: 36, r: 8, fill: 'currentColor', opacity: .23 }),
-          h('circle', { cx: 29, cy: 29, r: 4.5, fill: '#f5d67a', stroke: 'none' }),
-          h('path', { d: 'M46 8L38 22M54 16L45 31M55 33L49 44', opacity: .65 }));
+          h('path', { d: 'M25 7C24 19 30 28 37 36', fill: 'none', stroke: '#8b9c8e', strokeWidth: 1.2, opacity: .55 }),
+          h('path', { d: 'M31 19C25 15 20 18 19 23C25 24 29 23 31 19Z', fill: '#90ad93', opacity: .55, stroke: 'none' }),
+          h('path', { d: 'M23 31C18 29 13 33 13 38C18 38 22 36 23 31Z', fill: '#a6bf9d', opacity: .5, stroke: 'none' }),
+          h('path', { d: 'M47 2C46 8 48 12 47 17', fill: 'none', stroke: '#9f86b5', strokeWidth: 1, opacity: .55 }),
+          ...Array.from({ length: 7 }, (_, i) => h('g', { key: 'w' + i },
+            h('ellipse', { cx: 46 + (i % 2 ? 3 : -2), cy: 9 + i * 4.7, rx: 6.2 - i * .45, ry: 3.7, fill: i % 2 ? 'currentColor' : '#c7b1e2', opacity: i % 2 ? .35 : .7, transform: `rotate(${i % 2 ? 18 : -12} ${46 + (i % 2 ? 3 : -2)} ${9 + i * 4.7})` }),
+            h('ellipse', { cx: 45 + (i % 2 ? 1 : -1), cy: 8 + i * 4.7, rx: 1.5, ry: .7, fill: '#ffffff', opacity: .4, stroke: 'none' }))),
+          h('path', { d: 'M13 13L10 21M20 9L18 15M55 42L52 50', stroke: '#8d9cbb', strokeWidth: .8, opacity: .45, strokeLinecap: 'round' }),
+          violet(26, 43, 12, 'v1'), violet(43, 34, 8, 'v2'));
       }
       if (k === 'star') {
         return h('svg', common,
@@ -537,32 +573,61 @@ window.__ModuleLoader__.load({
           h('circle', { cx: 14, cy: 48, r: 1.3, fill: 'currentColor', stroke: 'none' }));
       }
       if (k === 'snow') {
+        const arms = [];
+        for (let i = 0; i < 6; i++) {
+          arms.push(h('g', { key: i, transform: `rotate(${i * 60} 32 32)` },
+            h('path', { d: 'M32 32V9', strokeWidth: 1.5, opacity: .9 }),
+            h('path', { d: 'M32 16l-4.2-4.2M32 16l4.2-4.2M32 23l-5-5M32 23l5-5M32 30l-3-3M32 30l3-3', strokeWidth: 1, opacity: .78 }),
+            h('path', { d: 'M32 6l2.2 4-2.2 5-2.2-5z', fill: 'currentColor', stroke: 'none', opacity: .72 }),
+            h('circle', { cx: 32, cy: 11, r: .9, fill: 'currentColor', stroke: 'none', opacity: .65 })));
+        }
         return h('svg', common,
-          h('path', { d: 'M32 8v48M11 20l42 24M53 20L11 44' }),
-          h('path', { d: 'M27 12l5 5 5-5M27 52l5-5 5 5M15 17l6 1 1-6M47 42l-1 6-6-1M49 17l-1 6 6 1M15 42l6-1 1 6', opacity: .75 }),
-          h('circle', { cx: 32, cy: 32, r: 3.5, fill: '#ffffff', opacity: .8 }));
+          h('circle', { cx: 32, cy: 32, r: 20, strokeDasharray: '1.4 4.2', opacity: .4 }),
+          h('g', { stroke: 'currentColor', strokeWidth: 3.2, opacity: .1, fill: 'none' }, h('path', { d: 'M32 8v48M11 20l42 24M53 20L11 44' })),
+          ...arms,
+          h('path', { d: 'M32 25.5l5.6 3.2v6.6L32 38.5l-5.6-3.2v-6.6z', fill: '#ffffff', fillOpacity: .3, stroke: 'currentColor', strokeWidth: 1.1 }),
+          h('circle', { cx: 32, cy: 32, r: 3, fill: '#ffffff', opacity: .8 }),
+          h('circle', { cx: 50, cy: 12, r: 1.6, fill: 'currentColor', stroke: 'none', opacity: .65 }),
+          h('circle', { cx: 11, cy: 50, r: 1.4, fill: 'currentColor', stroke: 'none', opacity: .55 }));
       }
       if (k === 'starfish') {
+        const arms = [];
+        for (let i = 0; i < 5; i++) {
+          const dots = [];
+          for (let j = 0; j < 4; j++) dots.push(h('circle', { key: j, cx: 32, cy: 28 - j * 3.3, r: .65 + j * .04, fill: '#fff4d8', stroke: 'none', opacity: .78 }));
+          arms.push(h('g', { key: i, transform: `rotate(${i * 72} 32 32)` },
+            h('path', { d: 'M32 31C27.5 28 25.5 22 27 16.5C28.5 12 30.7 10.4 32 9.5C33.3 10.4 35.5 12 37 16.5C38.5 22 36.5 28 32 31Z', fill: '#efbf84', opacity: .92, stroke: '#9b7650', strokeWidth: .6, strokeOpacity: .4 }),
+            h('path', { d: 'M32 29V13', stroke: '#fff4d8', strokeWidth: .7, opacity: .45 }),
+            ...dots));
+        }
         return h('svg', common,
-          h('circle', { cx: 32, cy: 32, r: 19, fill: '#efbf84', opacity: .1, stroke: 'none' }),
-          h('path', { d: 'M32 12c3 7 6 10 14 11-6 4-8 7-8 16-4-6-8-6-12 0 0-9-2-12-8-16 8-1 11-4 14-11z', fill: '#efbf84', opacity: .9, stroke: '#9b7650', strokeWidth: .6, strokeOpacity: .4 }),
-          h('path', { d: 'M32 17c1.5 4 3 6.6 7 8.5-4 2-5.3 4.7-5.7 10', fill: 'none', stroke: '#fff4d8', strokeWidth: .8, opacity: .5 }),
-          h('circle', { cx: 32, cy: 27, r: 1.5, fill: 'currentColor', stroke: 'none' }),
-          h('circle', { cx: 27, cy: 33, r: 1.3, fill: 'currentColor', stroke: 'none' }),
-          h('circle', { cx: 37, cy: 33, r: 1.3, fill: 'currentColor', stroke: 'none' }),
-          h('circle', { cx: 29, cy: 22, r: .9, fill: '#fff4d8', stroke: 'none', opacity: .8 }),
-          h('circle', { cx: 35, cy: 20, r: .8, fill: '#fff4d8', stroke: 'none', opacity: .75 }),
+          h('circle', { cx: 32, cy: 32, r: 21, fill: '#efbf84', opacity: .08, stroke: 'none' }),
+          ...arms,
+          h('circle', { cx: 32, cy: 32, r: 5.2, fill: '#f8dba0', opacity: .5, stroke: 'none' }),
+          h('circle', { cx: 30.6, cy: 30.4, r: 1.6, fill: '#ffffff', opacity: .5, stroke: 'none' }),
           h('circle', { cx: 48, cy: 14, r: 5.5, fill: '#f8e2a0', stroke: 'none', opacity: .75 }),
           h('circle', { cx: 14, cy: 48, r: 2, fill: '#f8e2a0', stroke: 'none', opacity: .65 }));
       }
+      const petals = [];
+      for (let i = 0; i < 5; i++) {
+        petals.push(h('g', { key: i, transform: `rotate(${i * 72} 32 32)` },
+          h('path', { d: 'M32 33C27.5 29.5 25 23 26.5 17.5C27.8 13.2 30 10.5 31.2 13.5L32 16L32.8 13.5C34 10.5 36.2 13.2 37.5 17.5C39 23 36.5 29.5 32 33Z', fill: i % 2 ? '#f4adc0' : '#f1a1b9', opacity: .88, stroke: '#b56b80', strokeWidth: .45, strokeOpacity: .35 }),
+          h('path', { d: 'M32 28.5C30.5 25.5 30 22 31 19', fill: 'none', stroke: '#ffffff', strokeWidth: .65, opacity: .4 }),
+          h('path', { d: 'M32 27.5L32 17', fill: 'none', stroke: '#c17288', strokeWidth: .35, opacity: .25 })));
+      }
       return h('svg', common,
-        h('circle', { cx: 32, cy: 20, r: 8, fill: '#f2a9bd', opacity: .8, stroke: 'none' }),
-        h('circle', { cx: 43, cy: 28, r: 8, fill: '#f2a9bd', opacity: .8, stroke: 'none' }),
-        h('circle', { cx: 39, cy: 41, r: 8, fill: '#f2a9bd', opacity: .8, stroke: 'none' }),
-        h('circle', { cx: 25, cy: 41, r: 8, fill: '#f2a9bd', opacity: .8, stroke: 'none' }),
-        h('circle', { cx: 21, cy: 28, r: 8, fill: '#f2a9bd', opacity: .8, stroke: 'none' }),
-        h('circle', { cx: 32, cy: 32, r: 4.5, fill: '#f4d574', stroke: 'none' }),
-        h('path', { d: 'M12 16c3-4 7-3 6 1M50 48c4-2 7 1 4 4', opacity: .6 }));
+        h('path', { d: 'M14 50C10 42 12 35 15 31M48 50C52 43 51 36 47 32', fill: 'none', stroke: '#9dbb92', strokeWidth: 1.2, opacity: .55 }),
+        h('path', { d: 'M17 42C12 42 8 46 8 50C14 50 18 47 17 42Z', fill: '#a9c49d', opacity: .55, stroke: 'none' }),
+        h('path', { d: 'M45 40C51 38 56 42 56 47C50 48 46 45 45 40Z', fill: '#b6cfa8', opacity: .5, stroke: 'none' }),
+        h('circle', { cx: 32, cy: 32, r: 18, fill: '#f1a1b9', opacity: .08, stroke: 'none' }),
+        ...petals,
+        h('circle', { cx: 32, cy: 32, r: 4.2, fill: '#f4d574', opacity: .95, stroke: 'none' }),
+        h('circle', { cx: 32, cy: 32, r: 1.7, fill: '#fff5c9', opacity: .8, stroke: 'none' }),
+        ...Array.from({ length: 8 }, (_, i) => {
+          const a = i * Math.PI / 4;
+          return h('circle', { key: 's' + i, cx: +(32 + Math.cos(a) * 6.5).toFixed(1), cy: +(32 + Math.sin(a) * 6.5).toFixed(1), r: .75, fill: '#fff4d0', opacity: .8, stroke: 'none' });
+        }),
+        h('path', { d: 'M12 16c3-4 7-3 6 1M50 48c4-2 7 1 4 4', opacity: .45 }));
     }
 
     function gardenStarD(cx, cy, radius, inner = .44) {
@@ -676,6 +741,20 @@ window.__ModuleLoader__.load({
         h('circle', { cx: cx - R * .1, cy: cy - R * .12, r: R * .15, fill: '#ffffff', opacity: .42 }),
         h('circle', { cx: cx + R * .92, cy: cy - R * .9, r: .6, fill: '#fff4db', opacity: .8, className: 'dct-light' }));
     }
+    function gardenSnowCrystal(cx, cy, R, color, delay = '0s', duration = '5.4s') {
+      const arms = [];
+      for (let i = 0; i < 6; i++) {
+        arms.push(h('g', { key: i, transform: `rotate(${i * 60} ${cx} ${cy})` },
+          h('path', { d: `M${cx} ${cy + R * .18}V${cy - R}`, stroke: color, strokeWidth: +(R * .12).toFixed(2), strokeLinecap: 'round', fill: 'none' }),
+          h('path', { d: `M${cx} ${cy - R * .42}l${-R * .32} ${-R * .32}M${cx} ${cy - R * .42}l${R * .32} ${-R * .32}M${cx} ${cy - R * .7}l${-R * .22} ${-R * .22}M${cx} ${cy - R * .7}l${R * .22} ${-R * .22}`, stroke: color, strokeWidth: +(R * .06).toFixed(2), opacity: .78, strokeLinecap: 'round', fill: 'none' }),
+          h('path', { d: `M${cx} ${cy - R * 1.06}l${R * .12} ${R * .24}l${-R * .12} ${R * .24}l${-R * .12} ${-R * .24}z`, fill: color, opacity: .65, stroke: 'none' })));
+      }
+      return h('g', { className: 'dct-light', style: { animationDelay: delay, animationDuration: duration } },
+        h('circle', { cx, cy, r: R * 1.35, fill: color, opacity: .12, stroke: 'none' }),
+        ...arms,
+        h('circle', { cx, cy, r: R * .2, fill: '#ffffff', opacity: .7, stroke: 'none' }),
+        h('circle', { cx: cx + R * 1.3, cy: cy - R * 1.1, r: R * .1, fill: color, opacity: .7, stroke: 'none' }));
+    }
     function ArtWordVertical(props) {
       return h('div', { className: 'dct-art-vertical', 'aria-hidden': true },
         h('span', { className: 'dct-art-vertical-glyph' }, props.glyph),
@@ -732,11 +811,13 @@ window.__ModuleLoader__.load({
         const cluster = (x, y, key) => h('g', { key },
           h('path', { d: `M${x} 0C${x - 6} 24 ${x + 5} 42 ${x} ${y}`, stroke: g.leaf, strokeWidth: 1.4, fill: 'none', opacity: .65 }),
           gardenLeaf(x - 9, 22, 9, 3.8, -35, g.leaf, '-1s'), gardenLeaf(x + 9, 38, 9, 3.8, 40, g.leaf2, '-2s'),
-          ...Array.from({ length: 8 }, (_, i) => h('ellipse', {
-            key: i, cx: x + (i % 2 ? 3 : -3), cy: 36 + i * 9, rx: 7.4 - i * .48, ry: 4.7,
-            fill: i % 2 ? g.bloom2 : g.bloom, opacity: .85, className: 'dct-sway',
-            style: { animationDelay: `-${(i * .45).toFixed(1)}s`, animationDuration: '9.8s' },
-          })));
+          ...Array.from({ length: 16 }, (_, k) => {
+            const row = Math.floor(k / 2); const side = k % 2 ? 1 : -1; const w = 7.2 - row * .44; const yy = 36 + row * 8.8 + (side > 0 ? 1.5 : 0);
+            return h('g', { key: k, className: 'dct-sway', style: { animationDelay: `-${(k * .23).toFixed(1)}s`, animationDuration: '9.8s' } },
+              h('ellipse', { cx: x + side * 3, cy: yy, rx: w * .7, ry: 4.2, fill: side > 0 ? g.bloom2 : g.bloom, opacity: .84, transform: `rotate(${side * 18} ${x + side * 3} ${yy})` }),
+              h('ellipse', { cx: x + side * 2.4, cy: yy - 1.4, rx: w * .33, ry: 1.55, fill: '#ffffff', opacity: .28, stroke: 'none' }),
+              h('path', { d: `M${x + side * 2 - 1} ${yy + .4}Q${x + side * 2} ${yy + 2} ${x + side * 2 + 1} ${yy + .5}`, fill: 'none', stroke: '#6f4c8f', strokeWidth: .35, opacity: .25 }));
+          }));
         ch.push(cluster(30, 72, 'wisteria-1'), cluster(74, 58, 'wisteria-2'));
         ch.push(h('g', { key: 'rain-lights' },
           h('path', { d: 'M98 0L98 44M110 0L110 66', stroke: g.leaf2, strokeWidth: .9, opacity: .5 }),
@@ -761,10 +842,8 @@ window.__ModuleLoader__.load({
           h('ellipse', { cx: 39, cy: 34, rx: 11, ry: 4.2, fill: g.bloom, opacity: .9, transform: 'rotate(-18 39 34)' }),
           h('ellipse', { cx: 60, cy: 50, rx: 9, ry: 3.6, fill: g.bloom2, opacity: .9, transform: 'rotate(-12 60 50)' }),
           gardenFlower(25, 64, 7, g.bloom, g.center, '-2s'), gardenFlower(52, 74, 8, g.bloom2, g.center, '-3s'),
-          h('g', { className: 'dct-light', style: { animationDuration: '5.6s' } },
-            h('path', { d: 'M84 28v18M75 37h18M78 31l12 12M90 31l-12 12', stroke: g.bloom2, strokeWidth: 1.1, opacity: .8, fill: 'none' })),
-          h('g', { className: 'dct-light', style: { animationDelay: '-2s', animationDuration: '5s' } },
-            h('path', { d: 'M104 54v14M97 61h14M99 56l10 10M109 56l-10 10', stroke: g.bloom2, strokeWidth: 1, opacity: .75, fill: 'none' }))));
+          gardenSnowCrystal(84, 37, 11, g.bloom2, '0s', '5.6s'),
+          gardenSnowCrystal(104, 61, 8, g.bloom2, '-2s', '5.2s')));
         ch.push(h('g', { key: 'ice-lights' },
           h('path', { d: 'M52 0L52 30M106 0L106 36', stroke: g.leaf2, strokeWidth: .9, opacity: .5 }),
           gardenLight(52, 36, 4.2, g.lights[0], '-.8s'), gardenLight(52, 54, 3.4, g.lights[1], '-2s'),
@@ -820,11 +899,21 @@ window.__ModuleLoader__.load({
         h('svg', { viewBox: '0 0 120 110', preserveAspectRatio: 'xMidYMax meet', 'aria-hidden': true, focusable: false, className: 'dct-garden-svg' },
           h('g', { transform: props.place === 'right' ? 'translate(120 0) scale(-1 1)' : undefined },
           h('g', { key: 'grass' },
-            ...blades.map(([x, height, lean, delay], i) => h('path', {
-              key: i, d: `M${x} 112Q${x + lean * .4} ${112 - height * .5} ${x + lean} ${112 - height}`,
-              fill: 'none', stroke: i % 2 ? g.leaf2 : g.leaf, strokeWidth: 2.1, strokeLinecap: 'round', opacity: .72,
-              className: 'dct-sway', style: { animationDelay: delay, animationDuration: `${7 + (i % 3) * 1.2}s` },
-            })),
+            ...blades.map(([x, height, lean, delay], i) => h('g', {
+              key: i, className: 'dct-sway', style: { animationDelay: delay, animationDuration: `${7 + (i % 3) * 1.2}s` },
+            },
+            h('path', {
+              d: `M${x} 112Q${x + lean * .4} ${112 - height * .5} ${x + lean} ${112 - height}`,
+              fill: 'none', stroke: i % 2 ? g.leaf2 : g.leaf, strokeWidth: 2.3, strokeLinecap: 'round', opacity: .72,
+            }),
+            h('path', {
+              d: `M${x + (lean >= 0 ? -.7 : .7)} 111Q${x + lean * .32} ${112 - height * .5} ${x + lean * .94} ${112 - height * .95}`,
+              fill: 'none', stroke: '#ffffff', strokeWidth: .55, strokeLinecap: 'round', opacity: .26,
+            }),
+            h('path', {
+              d: `M${x + 3} 112Q${x + 3 + lean * .45} ${112 - height * .45} ${x + 3 + lean * .82} ${112 - height * .68}`,
+              fill: 'none', stroke: g.leaf2, strokeWidth: 1.15, strokeLinecap: 'round', opacity: .48,
+            }))),
             h('path', { d: 'M0 109C24 102 48 107 72 103C90 101 108 105 120 102V110H0Z', fill: g.leaf2, opacity: .28 })),
           h('g', { key: 'flowers' }, ...flowers.map(([x, y, r, petal, delay], i) => h('g', { key: i }, gardenFlower(x, y, r, petal, g.center, delay, '9.2s')))),
           id === 'fuko' ? h('g', { key: 'sea-stars' },
@@ -1224,7 +1313,7 @@ window.__ModuleLoader__.load({
         title: label, 'aria-label': label, style: { '--dct-route': route.decor[colorScheme] || route.decor.light },
         onClick: () => chooseRoute(next.id),
       },
-      h(Motif, { kind: route.motif }),
+      h(Emblem, { kind: route.emblem }),
       h('span', null, tr('routeLabel') + ' ' + route.no + ' · ' + tr(route.themeKey)));
     }
 
