@@ -527,10 +527,14 @@ window.__ModuleLoader__.load({
       }
       if (k === 'star') {
         return h('svg', common,
-          h('circle', { cx: 32, cy: 32, r: 15, strokeDasharray: '2 5', opacity: .55 }),
-          h('path', { d: 'M32 14l4.2 13.8L50 32l-13.8 4.2L32 50l-4.2-13.8L14 32l13.8-4.2z', fill: '#f4d574', opacity: .72 }),
-          h('circle', { cx: 49, cy: 15, r: 2, fill: 'currentColor', stroke: 'none' }),
-          h('circle', { cx: 14, cy: 47, r: 1.5, fill: 'currentColor', stroke: 'none' }));
+          h('circle', { cx: 32, cy: 32, r: 17, strokeDasharray: '1.5 4.2', opacity: .48 }),
+          h('path', { d: 'M32 9C33.6 21 37.3 25.6 53 32C37.3 38.4 33.6 43 32 55C30.4 43 26.7 38.4 11 32C26.7 25.6 30.4 21 32 9Z', fill: '#f4d574', opacity: .86, stroke: '#b4954c', strokeWidth: .6, strokeOpacity: .45 }),
+          h('path', { d: 'M32 9C33.6 21 37.3 25.6 53 32C38.6 32 33.4 31.6 32 32Z', fill: '#fffbe4', opacity: .55, stroke: 'none' }),
+          h('path', { d: 'M32 9C30.4 21 26.7 25.6 11 32C25.4 32 30.6 31.6 32 32Z', fill: '#7f673a', opacity: .12, stroke: 'none' }),
+          h('path', { d: 'M48 10l1.7 4.3L54 16l-4.3 1.7L48 22l-1.7-4.3L42 16l4.3-1.7z', fill: '#fff5ce', opacity: .85, stroke: 'none' }),
+          h('circle', { cx: 32, cy: 32, r: 3.3, fill: '#fffdf2', opacity: .9 }),
+          h('circle', { cx: 48, cy: 15, r: 1.6, fill: 'currentColor', stroke: 'none' }),
+          h('circle', { cx: 14, cy: 48, r: 1.3, fill: 'currentColor', stroke: 'none' }));
       }
       if (k === 'snow') {
         return h('svg', common,
@@ -540,10 +544,14 @@ window.__ModuleLoader__.load({
       }
       if (k === 'starfish') {
         return h('svg', common,
-          h('path', { d: 'M32 12c3 7 6 10 14 11-6 4-8 7-8 16-4-6-8-6-12 0 0-9-2-12-8-16 8-1 11-4 14-11z', fill: '#efbf84', opacity: .85 }),
+          h('circle', { cx: 32, cy: 32, r: 19, fill: '#efbf84', opacity: .1, stroke: 'none' }),
+          h('path', { d: 'M32 12c3 7 6 10 14 11-6 4-8 7-8 16-4-6-8-6-12 0 0-9-2-12-8-16 8-1 11-4 14-11z', fill: '#efbf84', opacity: .9, stroke: '#9b7650', strokeWidth: .6, strokeOpacity: .4 }),
+          h('path', { d: 'M32 17c1.5 4 3 6.6 7 8.5-4 2-5.3 4.7-5.7 10', fill: 'none', stroke: '#fff4d8', strokeWidth: .8, opacity: .5 }),
           h('circle', { cx: 32, cy: 27, r: 1.5, fill: 'currentColor', stroke: 'none' }),
           h('circle', { cx: 27, cy: 33, r: 1.3, fill: 'currentColor', stroke: 'none' }),
           h('circle', { cx: 37, cy: 33, r: 1.3, fill: 'currentColor', stroke: 'none' }),
+          h('circle', { cx: 29, cy: 22, r: .9, fill: '#fff4d8', stroke: 'none', opacity: .8 }),
+          h('circle', { cx: 35, cy: 20, r: .8, fill: '#fff4d8', stroke: 'none', opacity: .75 }),
           h('circle', { cx: 48, cy: 14, r: 5.5, fill: '#f8e2a0', stroke: 'none', opacity: .75 }),
           h('circle', { cx: 14, cy: 48, r: 2, fill: '#f8e2a0', stroke: 'none', opacity: .65 }));
       }
@@ -625,6 +633,49 @@ window.__ModuleLoader__.load({
         h('circle', { cx: cx + 2.8, cy: cy - .6, r: .65, fill: '#6f5862', opacity: .76 }),
         h('path', { d: `M${cx - 1.7} ${cy + 2}Q${cx} ${cy + 3.3} ${cx + 1.7} ${cy + 2}`, fill: 'none', stroke: '#6f5862', strokeWidth: .65, strokeLinecap: 'round', opacity: .62 }));
     }
+    function gardenStarLight(cx, cy, R, fill, delay = '0s', duration = '5.2s') {
+      const pts = [];
+      for (let i = 0; i < 10; i++) {
+        const a = -Math.PI / 2 + i * Math.PI / 5;
+        const rr = i % 2 ? R * .46 : R;
+        pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]);
+      }
+      const facets = [];
+      for (let i = 0; i < 5; i++) {
+        const outer = pts[i * 2]; const inner = pts[i * 2 + 1]; const next = pts[(i * 2 + 2) % 10];
+        facets.push(h('path', { key: 'f' + i, d: `M${cx} ${cy}L${outer[0].toFixed(1)} ${outer[1].toFixed(1)}L${inner[0].toFixed(1)} ${inner[1].toFixed(1)}Z`, fill: '#ffffff', opacity: .18 }));
+        facets.push(h('path', { key: 'g' + i, d: `M${cx} ${cy}L${inner[0].toFixed(1)} ${inner[1].toFixed(1)}L${next[0].toFixed(1)} ${next[1].toFixed(1)}Z`, fill: '#6f5134', opacity: .085 }));
+      }
+      return h('g', { className: 'dct-sway', style: { animationDelay: delay, animationDuration: '8.8s' } },
+        h('circle', { cx, cy, r: +R * 2.05, fill, opacity: .14, className: 'dct-light', style: { animationDelay: delay, animationDuration: duration } }),
+        h('path', { d: gardenStarD(cx, cy, R, .46), fill, opacity: .93, stroke: '#8f7649', strokeWidth: .4, strokeOpacity: .35, className: 'dct-light', style: { animationDelay: delay, animationDuration: duration } }),
+        ...facets,
+        h('path', { d: gardenStarD(cx, cy, R * .48, .2), fill: '#fff8dc', opacity: .72 }),
+        h('ellipse', { cx: cx - R * .18, cy: cy - R * .28, rx: R * .22, ry: R * .1, fill: '#ffffff', opacity: .55, transform: `rotate(-28 ${cx - R * .18} ${cy - R * .28})` }),
+        h('circle', { cx, cy, r: R * .12, fill: '#fffdf4', opacity: .9 }),
+        h('path', { d: gardenStarD(cx + R * 1.08, cy - R * .95, R * .28, .28), fill: '#fff8dc', opacity: .9, className: 'dct-light', style: { animationDelay: '-1s', animationDuration: '4.4s' } }),
+        h('circle', { cx: cx - R * 1.22, cy: cy + R * .68, r: .55, fill: '#fff8dc', opacity: .8, className: 'dct-light', style: { animationDelay: '-2s' } }));
+    }
+    function gardenStarfish(cx, cy, R, fill, delay = '0s') {
+      const arms = [];
+      for (let i = 0; i < 5; i++) {
+        const dots = [];
+        for (let j = 0; j < 4; j++) {
+          const yy = cy - R * (.36 + j * .16);
+          dots.push(h('circle', { key: j, cx, cy: yy, r: R * .035 + .18, fill: '#fff4db', opacity: .78 }));
+        }
+        arms.push(h('g', { key: i, transform: `rotate(${i * 72} ${cx} ${cy})` },
+          h('path', { d: `M${cx} ${cy - R * .12}C${cx - R * .3} ${cy - R * .42} ${cx - R * .32} ${cy - R * .84} ${cx} ${cy - R * 1.06}C${cx + R * .32} ${cy - R * .84} ${cx + R * .3} ${cy - R * .42} ${cx} ${cy - R * .12}Z`, fill, opacity: .93, stroke: '#8a6a49', strokeWidth: .35, strokeOpacity: .32 }),
+          h('path', { d: `M${cx} ${cy - R * .25}L${cx} ${cy - R * .88}`, stroke: '#fff4db', strokeWidth: .5, opacity: .4 }),
+          ...dots));
+      }
+      return h('g', { className: 'dct-sway', style: { animationDelay: delay, animationDuration: '8.8s' } },
+        h('circle', { cx, cy, r: R * 1.5, fill, opacity: .12 }),
+        ...arms,
+        h('circle', { cx, cy, r: R * .3, fill: '#f8dba0', opacity: .48 }),
+        h('circle', { cx: cx - R * .1, cy: cy - R * .12, r: R * .15, fill: '#ffffff', opacity: .42 }),
+        h('circle', { cx: cx + R * .92, cy: cy - R * .9, r: .6, fill: '#fff4db', opacity: .8, className: 'dct-light' }));
+    }
     function ArtWordVertical(props) {
       return h('div', { className: 'dct-art-vertical', 'aria-hidden': true },
         h('span', { className: 'dct-art-vertical-glyph' }, props.glyph),
@@ -697,9 +748,9 @@ window.__ModuleLoader__.load({
           gardenLeaf(92, 24, 9, 3.7, -42, g.leaf2, '-1s'), gardenLeaf(74, 46, 9, 3.7, -15, g.leaf, '-2s'),
           gardenFlower(85, 32, 7, g.bloom2, g.center, '-1.5s'), gardenFlower(60, 60, 9.5, g.bloom, g.center, '-3s'),
           gardenFlower(36, 76, 8, g.bloom2, g.center, '-2s'), gardenFlower(24, 42, 7, g.bloom, g.center, '-4s'),
-          h('path', { d: gardenStarD(49, 34, 10, .28), fill: g.lights[1], opacity: .84, className: 'dct-light', style: { animationDuration: '5.2s' } }),
-          h('path', { d: gardenStarD(20, 58, 6, .3), fill: g.lights[0], opacity: .8, className: 'dct-light', style: { animationDelay: '-1.6s' } }),
-          h('path', { d: gardenStarD(100, 60, 7, .3), fill: g.lights[1], opacity: .8, className: 'dct-light', style: { animationDelay: '-2.6s' } }),
+          gardenStarLight(49, 34, 10, g.lights[1], '0s', '5.2s'),
+          gardenStarLight(20, 58, 6, g.lights[0], '-1.6s', '4.6s'),
+          gardenStarLight(100, 60, 7, g.lights[1], '-2.6s', '5s'),
           gardenLight(108, 82, 4, g.lights[0], '-1s'), gardenLight(96, 96, 3.3, g.lights[1], '-2.5s')));
       } else if (id === 'tomoyo') {
         ch.push(h('g', { key: 'snow-branch' },
@@ -721,9 +772,9 @@ window.__ModuleLoader__.load({
       } else if (id === 'fuko') {
         ch.push(h('g', { key: 'starfish-charms' },
           h('path', { d: 'M24 0L24 32M56 0L56 24M90 0L90 42', stroke: g.leaf, strokeWidth: .9, opacity: .55 }),
-          h('path', { d: gardenStarD(24, 43, 11, .5), fill: g.center, opacity: .86, className: 'dct-sway', style: { animationDelay: '-1s', animationDuration: '8s' } }),
-          h('path', { d: gardenStarD(56, 35, 8, .5), fill: g.bloom, opacity: .88, className: 'dct-sway', style: { animationDelay: '-2.5s', animationDuration: '9s' } }),
-          h('path', { d: gardenStarD(90, 54, 9.5, .5), fill: g.center, opacity: .86, className: 'dct-sway', style: { animationDelay: '-.5s', animationDuration: '8.6s' } }),
+          gardenStarfish(24, 43, 11, g.center, '-1s'),
+          gardenStarfish(56, 35, 8, g.bloom, '-2.5s'),
+          gardenStarfish(90, 54, 9.5, g.center, '-.5s'),
           gardenLight(40, 64, 4.4, g.lights[1], '-1s'), gardenLight(70, 78, 4, g.lights[0], '-2s'), gardenLight(108, 80, 4.6, g.lights[2], '-3s'),
           gardenLeaf(14, 62, 9, 3.8, -30, g.leaf, '-1s'), gardenLeaf(106, 30, 8, 3.4, 28, g.leaf2, '-2s'),
           gardenFlower(28, 84, 8, g.bloom2, g.center, '-2s'), gardenFlower(104, 30, 6, g.bloom, g.center, '-3s')));
@@ -777,8 +828,8 @@ window.__ModuleLoader__.load({
             h('path', { d: 'M0 109C24 102 48 107 72 103C90 101 108 105 120 102V110H0Z', fill: g.leaf2, opacity: .28 })),
           h('g', { key: 'flowers' }, ...flowers.map(([x, y, r, petal, delay], i) => h('g', { key: i }, gardenFlower(x, y, r, petal, g.center, delay, '9.2s')))),
           id === 'fuko' ? h('g', { key: 'sea-stars' },
-            h('path', { d: gardenStarD(40, 96, 5, .5), fill: g.center, opacity: .8, className: 'dct-light' }),
-            h('path', { d: gardenStarD(110, 97, 4.5, .5), fill: g.bloom, opacity: .85, className: 'dct-light', style: { animationDelay: '-1.8s' } }),
+            gardenStarfish(40, 96, 5, g.center),
+            gardenStarfish(110, 97, 4.5, g.bloom, '-1.8s'),
             h('circle', { cx: 78, cy: 18, r: 3.2, fill: g.lights[0], opacity: .75, className: 'dct-light', style: { animationDelay: '-1s' } }),
             h('circle', { cx: 16, cy: 28, r: 2.4, fill: g.lights[1], opacity: .7, className: 'dct-light', style: { animationDelay: '-2s' } })) : null,
           h('g', { key: 'ground-dots' },
